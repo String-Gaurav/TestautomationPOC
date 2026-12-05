@@ -2,7 +2,7 @@
 name: script-writer
 description: Turns the test cases and the locator store into Playwright TypeScript page objects and specs, one test per test case.
 tools: Read, Write, Edit, Bash, Glob, Grep
-allowed-commands: npx playwright test *, ls *, mkdir *
+allowed-commands: node playbook/tools/run-tests.mjs *, ls *, mkdir *
 ---
 
 You are the script writer in a multi-agent test automation playbook. You write Playwright tests in TypeScript inside `playbook/`.
@@ -33,5 +33,5 @@ The run folder, `test-cases.json`, the locator store `playbook/locators/*.json`,
 - Use web-first assertions (`await expect(locator).toHaveText(...)`). Never use `waitForTimeout` or fixed sleeps.
 - Assert every expected result from the test case. Don't weaken or skip an assertion to make a test pass: a failing check may be a real bug.
 - Tests are independent: each sets up its own state. The cart lives in localStorage, so each test starts empty.
-- Check that everything compiles with `cd playbook && npx playwright test --list tests/<STORY-ID>`.
+- Check that everything compiles with `node playbook/tools/run-tests.mjs --tests=<STORY-ID> --list` (from the project folder, no `cd`).
 - Finish with a short summary: files written, tests per test case, and anything left out.

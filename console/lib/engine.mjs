@@ -153,7 +153,7 @@ function buildPrompt(run, def) {
     `- Run folder: ${v.runDir}/ (paths are relative to the project root, which is your working directory)`,
     `- User story: ${v.runDir}/story.md`,
     `- App under test: ${v.target}, already running at ${APP_URL}`,
-    `- For Playwright test runs, set: ${testEnv}`,
+    `- Run Playwright tests only with \`node playbook/tools/run-tests.mjs\` from this folder (no \`cd\`, no VAR=value in front). It already uses ${testEnv}.`,
     `- Attempt: ${st.attempt}`,
     '',
     '## Inputs from earlier steps',
@@ -297,7 +297,8 @@ async function runLive(run, def) {
   if (model && model !== 'inherit') args.push('--model', model);
   if (allowed.length) args.push('--allowedTools', ...allowed);
 
-  const env = { ...process.env, ...TARGETS[run.target].env, APP_URL };
+  // Test runs (and waiting for GitHub Actions) can take longer than Claude's default 2-minute Bash timeout.
+  const env = { BASH_DEFAULT_TIMEOUT_MS: '600000', BASH_MAX_TIMEOUT_MS: '1500000', ...process.env, ...TARGETS[run.target].env, APP_URL };
   delete env.CLAUDECODE; delete env.CLAUDE_CODE_ENTRYPOINT;
   log(run, def.id, `$ claude --agent ${agent.name}${model ? ` --model ${model}` : ''} (allowed: ${allowed.join(', ') || 'none'})`);
 

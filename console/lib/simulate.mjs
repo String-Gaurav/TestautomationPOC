@@ -10,9 +10,9 @@ export const SIM_LINES = {
   'qa-lead': ['→ Read story.md', '→ Read poc/shoplab/seed.mjs', 'Found the acceptance criteria and the pages involved.', '→ Write plan.md'],
   'test-case-writer': ['→ Read plan.md', 'Drafting positive, negative and edge cases…', '→ Write test-cases.json', '→ Write test-cases.md'],
   'locator-scout': ['→ Bash node playbook/tools/scan.mjs /login', '→ Bash node playbook/tools/scan.mjs /cart --setup …/cart-with-items.mjs', 'Picked role-based locators; each matches exactly 1 element.', '→ Bash node playbook/tools/verify-locators.mjs', '→ Write locator-report.md'],
-  'script-writer': ['→ Read test-cases.json', '→ Read playbook/locators/*.json', '→ Write playbook/pages/CartPage.ts', '→ Write playbook/tests/<story>/cart.spec.ts', '→ Bash npx playwright test --list', '→ Write scripts-report.md'],
-  'code-reviewer': ['→ Read playbook/tests/<story>/cart.spec.ts', 'Checking traceability, assertions, locators and waits…', '→ Bash npx playwright test tests/<story>', '→ Write review.md'],
-  'pipeline-runner': ['→ Write .github/workflows/playbook.yml (exists, unchanged)', '→ Bash npx playwright test tests/<story>', 'Collecting results, screenshots and traces…', '→ Write results/summary.md'],
+  'script-writer': ['→ Read test-cases.json', '→ Read playbook/locators/*.json', '→ Write playbook/pages/CartPage.ts', '→ Write playbook/tests/<story>/cart.spec.ts', '→ Bash node playbook/tools/run-tests.mjs --tests=<story> --list', '→ Write scripts-report.md'],
+  'code-reviewer': ['→ Read playbook/tests/<story>/cart.spec.ts', 'Checking traceability, assertions, locators and waits…', '→ Bash node playbook/tools/run-tests.mjs --tests=<story>', '→ Write review.md'],
+  'pipeline-runner': ['→ Read .github/workflows/playbook.yml (exists, unchanged)', '→ Bash node playbook/tools/run-tests.mjs --tests=<story>', 'Collecting results, screenshots and traces…', '→ Bash node playbook/tools/github-run.mjs --story=<story> … (simulated: nothing pushed)', '→ Write results/summary.md'],
   'defect-triager': ['→ Read results/results.json', 'Rerunning failed tests once to rule out flakiness…', 'Classifying failures…', '→ Write triage.md', '→ Write defects-draft.json'],
 };
 
@@ -97,6 +97,11 @@ export function simulateOutputs({ run, def, attempt, runDir, targetEnv, targetLa
         content = `# Results: ${run.id}\n\n${BANNER}App: ${targetLabel}\n\nPassed ${3 - fails.length} · Failed ${fails.length} · Skipped 0\n\n` +
           (fails.length ? '## Failures\n\n' + fails.map(f => `- ${f}`).join('\n') + '\n' : 'All tests passed.\n');
         summary = `Simulated pipeline run on ${targetLabel}: ${3 - fails.length} passed, ${fails.length} failed.`;
+        break;
+      }
+      case 'results/github/summary.md': {
+        const failed = (bugs.has('B01') ? 1 : 0) + (bugs.has('CX9') ? 1 : 0);
+        content = `# GitHub Actions run: ${run.id} on ${targetLabel}\n\n${BANNER}Nothing was pushed and GitHub didn't run. In Live mode, step 6 runs \`node playbook/tools/github-run.mjs\`, which puts this run's link and results here.\n\n- Result: **${failed ? 'failure' : 'success'}** (${3 - failed} passed, ${failed} failed)\n- Same results as the local run.\n`;
         break;
       }
       case 'triage.md':

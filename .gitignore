@@ -11,3 +11,6 @@ playbook/runs/*/logs/
 
 # Personal Claude Code settings
 .claude/settings.local.json
+
+# Reports downloaded from GitHub Actions by playbook/tools/github-run.mjs
+playbook/runs/*/results/github/report/
