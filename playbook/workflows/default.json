@@ -54,8 +54,8 @@
       "agent": "pipeline-runner",
       "after": ["review"],
       "approval": true,
-      "outputs": ["results/summary.md", "results/", ".github/workflows/playbook.yml"],
-      "task": "Make sure the CI files exist, then run the {{storyId}} tests the way CI does and collect the results. Don't push to GitHub."
+      "outputs": ["results/summary.md", "results/github/summary.md", "results/", ".github/workflows/playbook.yml"],
+      "task": "Make sure the CI files exist, then run the {{storyId}} tests the way CI does and collect the results.\nThen run the same tests on GitHub Actions with this exact command (use a 20-minute timeout):\nnode playbook/tools/github-run.mjs --story={{storyId}} --release={{release}} --switches={{switches}} --out={{runDir}}/results/github\nIn results/summary.md, compare your Mac's results with GitHub's and give the GitHub run link."
     },
     {
       "id": "triage",
