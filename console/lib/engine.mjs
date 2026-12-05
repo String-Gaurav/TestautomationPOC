@@ -44,10 +44,14 @@ export function loadRuns() {
         st.error = 'The console was restarted while this step was running. Click Retry.';
       }
     }
+    run.title = cleanTitle(run.title);
     updateStatus(run);
     runs.set(run.id, run);
   }
 }
+
+// "Title: Shopper logs in" or "# Shopper logs in" → "Shopper logs in"
+const cleanTitle = t => String(t || '').replace(/^\s*#+\s*/, '').replace(/^\s*(title|story|user story)\s*:\s*/i, '').trim().slice(0, 80);
 
 function save(run) {
   run.updatedAt = now();
@@ -165,13 +169,31 @@ function buildPrompt(run, def) {
     '## Task',
     fill(def.task, v),
   ];
+  if (st.fromSample) {
+    lines.push('', '## Earlier files are samples',
+      'This run was simulated before it switched to Live. The files already in the run folder from earlier attempts are fixed sample content, not real work. Don\'t reuse them: write your outputs from the story and the inputs of earlier steps.');
+  } else if (st.attempt > 1) {
+    lines.push('', '## This step ran before',
+      `This is attempt ${st.attempt}. Your earlier output files may still be there. Read them first, then update them: they must match the current inputs from earlier steps (those may have changed) and handle every feedback item below. Keep what is still right.`);
+  }
   if (st.feedback.length) {
     lines.push('', '## Feedback to address (oldest first; fix all of it)');
     for (const f of st.feedback) {
       lines.push(`- From ${f.auto ? 'the automatic review loop' : 'the human reviewer'} (at step "${byId[f.from]?.title || f.from}"): ${f.text}`);
     }
   }
-  lines.push('', 'When you are done, reply with a 3–6 line summary of what you produced and anything the human should check before approving.');
+  // Feedback the human wrote while looking at THIS step's output but sent to an earlier step.
+  // The earlier step got it; this step must see it too, or the request gets lost on the way back.
+  const raisedHere = run.steps.filter(s => s.id !== def.id)
+    .flatMap(s => (run.state[s.id]?.feedback || []).filter(f => f.from === def.id && !f.auto).map(f => ({ ...f, to: s.title })));
+  if (raisedHere.length) {
+    lines.push('', '## Feedback the human gave on your earlier output',
+      'It was sent to an earlier step, which has redone its work. Your output must handle it too:');
+    for (const f of raisedHere) lines.push(`- (sent to "${f.to}"): ${f.text}`);
+  }
+  const humanFeedback = st.feedback.some(f => !f.auto) || raisedHere.length;
+  lines.push('', 'When you are done, reply with a 3–6 line summary of what you produced and anything the human should check before approving.'
+    + (humanFeedback ? ' Then list each feedback item and say in one line how you handled it.' : ''));
   return lines.join('\n');
 }
 
@@ -408,6 +430,7 @@ function finish(run, def, { ok, summary, error, cost, turns }) {
     return schedule(run);
   }
   st.summary = summary || '';
+  if (run.mode === 'live') st.fromSample = false; // its outputs are real work now
   st.cost = (st.cost || 0) + (cost || 0);
   st.turns = turns || 0;
   log(run, def.id, '✓ Finished');
@@ -510,7 +533,7 @@ export function createRun(body) {
 
   const target = TARGETS[body.target] ? body.target : 'v1';
   const mode = body.mode === 'live' ? 'live' : 'simulate';
-  const title = String(body.title || '').trim() || story.split('\n')[0].slice(0, 80);
+  const title = cleanTitle(String(body.title || '').trim() || story.split('\n').find(l => l.trim()) || id);
   const run = {
     id, title, createdAt: now(), updatedAt: now(), mode, target,
     model: ['sonnet', 'opus', 'haiku', 'fable'].includes(body.model) ? body.model : '',
@@ -549,6 +572,12 @@ export function stepAction(run, stepId, action, body = {}) {
       const toDef = run.steps.find(s => s.id === to);
       const text = String(body.feedback || '').trim() || 'Please redo this step.';
       history(run, stepId, 'sent back by you', `to "${toDef.title}": ${short(text, 200)}`);
+      if (body.live && run.mode !== 'live') {
+        // Simulate can't act on feedback. Keep the feedback and redo the whole run with Claude.
+        run.state[to].feedback.push({ at: now(), from: stepId, auto: false, text });
+        switchToLive(run);
+        break;
+      }
       return sendBack(run, stepId, to, text);
     }
     case 'retry':
@@ -587,9 +616,24 @@ export function runAction(run, action) {
       }
       history(run, null, 'stopped');
       break;
+    case 'live': switchToLive(run); break;
     default: throw new HttpError(404, `Unknown action "${action}".`);
   }
   schedule(run);
+}
+
+/** A simulated run becomes Live: every step runs again with Claude. Feedback already given is kept. */
+function switchToLive(run) {
+  if (run.mode === 'live') throw new HttpError(409, 'This run is already Live.');
+  run.mode = 'live';
+  run.paused = false;
+  run.stopped = false;
+  for (const def of run.steps) {
+    const st = run.state[def.id];
+    if (st.status === 'running') kill(run, def.id);
+    Object.assign(st, { status: 'pending', skipGateOnce: false, note: null, fromSample: st.attempt > 0 });
+  }
+  history(run, null, 'switched to Live', 'every step runs again with Claude; your feedback is kept');
 }
 
 export function runFiles(run) {
@@ -605,4 +649,80 @@ export function runFiles(run) {
   };
   if (fs.existsSync(base)) walk(base, 0);
   return files;
+}
+
+// ---------- report (what the Report view and a step's Result tab show) ----------
+
+const stripAnsi = s => String(s).replace(/\u001b\[[0-9;]*m/g, '');
+const tcId = title => (String(title).match(/\bTC-\d+\b/) || [])[0] || null;
+
+function readRel(rel, limit = 300_000) {
+  const abs = path.join(ROOT, rel);
+  if (!fs.existsSync(abs) || !fs.statSync(abs).isFile()) return null;
+  const t = fs.readFileSync(abs, 'utf8');
+  return t.length > limit ? `${t.slice(0, limit)}\n\n… (cut: the file is longer)` : t;
+}
+
+function readJSONRel(rel) {
+  const t = readRel(rel, Infinity);
+  if (t == null) return null;
+  try { return JSON.parse(t); } catch (e) { return { invalid: `${rel} is not valid JSON: ${e.message}` }; }
+}
+
+/** A Playwright JSON report as a flat list of tests. Screenshot and trace paths point at the copies in the run folder. */
+function playwrightTests(report, evidenceDir) {
+  if (!Array.isArray(report?.suites)) return [];
+  const artifacts = path.join(ROOT, 'playbook', 'test-results', 'artifacts') + path.sep;
+  const tests = [];
+  const walk = (suite, titles) => {
+    const here = suite.title && !/\.(ts|js)$/.test(suite.title) ? [...titles, suite.title] : titles;
+    for (const spec of suite.specs || []) {
+      for (const t of spec.tests || []) {
+        const results = t.results || [];
+        const last = results.at(-1) || {};
+        const err = results.map(r => r.error?.message || r.errors?.[0]?.message).filter(Boolean).at(-1);
+        const evidence = [];
+        for (const a of last.attachments || []) {
+          if (!a.path?.startsWith(artifacts) || !['screenshot', 'trace', 'video'].includes(a.name)) continue;
+          const rel = `${evidenceDir}/${a.path.slice(artifacts.length).split(path.sep).join('/')}`;
+          if (fs.existsSync(path.join(ROOT, rel))) evidence.push({ kind: a.name, path: rel });
+        }
+        tests.push({
+          id: tcId(spec.title), title: spec.title, suite: here.join(' › '), file: spec.file, line: spec.line,
+          status: t.status === 'expected' ? 'passed' : t.status === 'unexpected' ? 'failed' : t.status,
+          duration: last.duration || 0,
+          error: err ? stripAnsi(err).split('\n').filter(l => l.trim()).slice(0, 8).join('\n') : null,
+          evidence,
+        });
+      }
+    }
+    for (const s of suite.suites || []) walk(s, here);
+  };
+  for (const s of report.suites) walk(s, []);
+  return tests;
+}
+
+export function runReport(run) {
+  const dir = runDir(run);
+  const has = rel => fs.existsSync(path.join(ROOT, rel));
+  const docs = {};
+  if (has(dir)) for (const f of fs.readdirSync(path.join(ROOT, dir)).sort()) if (f.endsWith('.md')) docs[f] = readRel(`${dir}/${f}`);
+  for (const f of ['results/summary.md', 'results/github/summary.md']) { const t = readRel(`${dir}/${f}`); if (t != null) docs[f] = t; }
+
+  const local = readJSONRel(`${dir}/results/results.json`);
+  const gh = readJSONRel(`${dir}/results/github/github.json`);
+  const html = rel => (has(rel) ? rel : null);
+  return {
+    id: run.id, mode: run.mode, target: TARGETS[run.target]?.label || run.target,
+    docs,
+    cases: readJSONRel(`${dir}/test-cases.json`),
+    local: !local ? null : local.invalid ? { invalid: local.invalid }
+      : { tests: playwrightTests(local, `${dir}/results/evidence`), html: html(`${dir}/results/html/index.html`), at: local.stats?.startTime || null },
+    github: !gh ? null : gh.invalid ? { invalid: gh.invalid } : {
+      url: gh.url, conclusion: gh.conclusion, branch: gh.branch, commit: gh.commit, at: gh.finishedAt,
+      tests: (gh.tests || []).map(t => ({ ...t, id: tcId(t.title) })), html: html(`${dir}/results/github/report/results/html/index.html`),
+    },
+    drafts: readJSONRel(`${dir}/defects-draft.json`),
+    defects: listDefects().filter(d => d.run === run.id),
+  };
 }

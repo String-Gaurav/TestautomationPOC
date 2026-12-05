@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { ROOT } from './store.mjs';
 
-const BANNER = '> **Simulated output.** No agent ran; this is sample content so you can try the workflow.\n\n';
+const BANNER = '> **Simulated output.** No agent ran. This is fixed sample content: it does not follow your story or your feedback.\n\n';
 
 export const SIM_LINES = {
   'qa-lead': ['→ Read story.md', '→ Read poc/shoplab/seed.mjs', 'Found the acceptance criteria and the pages involved.', '→ Write plan.md'],
@@ -49,6 +49,7 @@ export function simulateOutputs({ run, def, attempt, runDir, targetEnv, targetLa
   const bugs = bugsFor(targetEnv);
   const story = fs.existsSync(path.join(ROOT, runDir, 'story.md')) ? fs.readFileSync(path.join(ROOT, runDir, 'story.md'), 'utf8') : '';
   const written = [];
+  const feedback = feedbackFor(run, def);
   let summary = `Simulated ${def.agent}: wrote sample outputs.`;
 
   for (const out of def.outputs || []) {
@@ -123,8 +124,19 @@ export function simulateOutputs({ run, def, attempt, runDir, targetEnv, targetLa
       default:
         content = name.endsWith('.json') ? '{ "simulated": true }\n' : `# ${name}\n\n${BANNER}`;
     }
+    if (feedback.length && name.endsWith('.md')) content += feedbackNote(feedback);
     write(rel, content);
     written.push(name);
   }
+  if (feedback.length) summary += `\nYour feedback reached this step (${feedback.length}), but Simulate can't act on it: the sample is the same as before. Click "Redo in Live" to have Claude do it.`;
   return summary + (written.length ? `\nFiles: ${written.join(', ')}` : '');
 }
+
+// Feedback for this step: sent to it, or written while looking at it and sent to an earlier step.
+function feedbackFor(run, def) {
+  const own = (run.state[def.id]?.feedback || []).filter(f => !f.auto);
+  const raised = run.steps.filter(s => s.id !== def.id).flatMap(s => (run.state[s.id]?.feedback || []).filter(f => f.from === def.id && !f.auto));
+  return [...own, ...raised].map(f => f.text);
+}
+
+const feedbackNote = list => `\n## Your feedback\n\n> **Not acted on.** In Simulate no agent reads feedback, so this sample didn't change. Click **Redo in Live** at the top of the run and Claude will act on it.\n\n${list.map(t => `- ${t.replace(/\n+/g, ' ')}`).join('\n')}\n`;

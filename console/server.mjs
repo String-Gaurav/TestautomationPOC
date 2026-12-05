@@ -13,7 +13,7 @@ import {
 } from './lib/store.mjs';
 import {
   TARGETS, APP_URL, onBroadcast, loadRuns, listRuns, getRun, createRun, stepAction, runAction,
-  readLog, runFiles, appStatus, ensureApp, stopApp, claudeStatus, checkClaude, shutdown,
+  readLog, runFiles, runReport, appStatus, ensureApp, stopApp, claudeStatus, checkClaude, shutdown,
 } from './lib/engine.mjs';
 
 const PORT = Number(process.env.CONSOLE_PORT || 4300);
@@ -119,13 +119,14 @@ async function api(req, res, url) {
   if ((p = m('POST', /^\/api\/runs$/))) return json(res, 201, createRun(await readBody(req)));
   if ((p = m('GET', /^\/api\/runs\/([\w-]+)$/))) return json(res, 200, getRun(p[1]));
   if ((p = m('GET', /^\/api\/runs\/([\w-]+)\/files$/))) return json(res, 200, runFiles(getRun(p[1])));
+  if ((p = m('GET', /^\/api\/runs\/([\w-]+)\/report$/))) return json(res, 200, runReport(getRun(p[1])));
   if ((p = m('GET', /^\/api\/runs\/([\w-]+)\/log\/([\w-]+)$/))) return json(res, 200, readLog(getRun(p[1]), p[2]));
   if ((p = m('POST', /^\/api\/runs\/([\w-]+)\/steps\/([\w-]+)\/(approve|reject|retry|skip)$/))) {
     const run = getRun(p[1]);
     stepAction(run, p[2], p[3], await readBody(req));
     return json(res, 200, run);
   }
-  if ((p = m('POST', /^\/api\/runs\/([\w-]+)\/(pause|resume|stop)$/))) {
+  if ((p = m('POST', /^\/api\/runs\/([\w-]+)\/(pause|resume|stop|live)$/))) {
     const run = getRun(p[1]);
     await readBody(req);
     runAction(run, p[2]);

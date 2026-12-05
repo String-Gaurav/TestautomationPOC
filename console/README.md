@@ -12,7 +12,7 @@ Then open <http://localhost:4300>. It needs no `npm install`; only the playbook 
 
 | Tab | What you do there |
 |---|---|
-| **Runs** | Paste a user story, pick the app version and **Simulate** or **Live**, and start. Each step shows its live log, summary and output files. At an approval gate you **Approve and continue** or **Send back** with feedback, to this step or any earlier one; every step after it then runs again. You can also pause, stop, retry or skip. |
+| **Runs** | Paste a user story, pick the app version and **Simulate** or **Live**, and start. Each step's **Result** tab shows what it made (the plan, the test cases as a table, the test results, the drafted bugs), next to its live log and files. **Report** at the top shows the whole run on one page: story, test cases with their pass or fail on this Mac and on GitHub, failures with screenshots, and defects. At an approval gate you **Approve and continue** or **Send back** with feedback, to this step or any earlier one; every step after it then runs again. You can also pause, stop, retry or skip. |
 | **Workflow** | The flow diagram. Click a step to change its agent, task, **Runs after** (order; steps after the same step run side by side), approval gate, expected outputs and automatic send-back. Add, delete and reorder steps. Saved in `playbook/workflows/*.json`. |
 | **Agents** | Each agent's instructions, model, tools and the shell commands it may run. Saved in `.claude/agents/*.md`, so Claude Code uses the same agents. |
 | **Defects** | Bugs published when you approve a triage step. Change their status here. Saved in `playbook/defects/defects.json`, with fields that map onto Jira. |
@@ -21,8 +21,10 @@ The two buttons at the top right start or stop ShopLab (the app under test, on p
 
 ## Simulate and Live
 
-- **Simulate** writes clearly marked sample files and uses no Claude. Use it to try the workflow, approvals and send-backs.
+- **Simulate** writes the same fixed sample files every time and uses no Claude. Use it to try the workflow and the buttons. The samples don't follow your story, and **feedback changes nothing**: no agent reads it. Click **Redo in Live** at the top of a run (or tick the Live box when you send back) to run every step again with Claude, keeping the feedback you gave.
 - **Live** starts each agent with `claude -p --agent <name>` in this folder. Edits are auto-accepted, and only the commands listed for that agent are allowed; anything else is blocked. Claude Code must be signed in: run `claude` in Terminal and type `/login`.
+
+When you send work back, the agent gets your feedback in its prompt, together with its earlier output to update. If you write the feedback on one step but send it to an earlier one (for example, at the test cases you send "cover negative cases" to the plan), both steps get it. The agent's summary then says how it handled each item.
 
 Agents run tests with `node playbook/tools/run-tests.mjs --tests=<STORY-ID>`, never with `cd playbook && SHOPLAB_RELEASE=… npx playwright test`: Claude Code blocks commands that start with `cd` chains or `VAR=value` settings, and nobody is there to approve them. The tool takes the ShopLab version from the console.
 

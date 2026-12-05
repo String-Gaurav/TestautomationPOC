@@ -20,7 +20,8 @@ const RUN_STATUS = {
 const S = {
   tab: 'runs', meta: { targets: {}, appUrl: '' }, agents: [], workflows: [],
   wfId: 'default', wf: null, wfDirty: false, wfSel: null, wfErrors: [],
-  runs: [], runId: null, run: null, newRun: false, stepSel: null, stepPinned: false, runTab: 'log', logs: {}, reject: null, panelStale: false,
+  runs: [], runId: null, run: null, newRun: false, stepSel: null, stepPinned: false, runTab: 'log', runTabPinned: false, logs: {}, reject: null, panelStale: false,
+  runView: 'steps', report: null, reportLoading: null, open: new Set(),
   agentSel: null, agentDraft: null, agentNew: false, agentDirty: false,
   defects: [], defectFilter: 'all',
   app: null, claude: null, claudeChecking: false,
@@ -295,6 +296,11 @@ function renderRunMain() {
   const el = $('#run-main');
   if (!el) return;
   if (S.newRun || !S.run) { el.innerHTML = newRunForm(); return; }
+  if (S.runView === 'report') {
+    el.innerHTML = `<div class="run-wrap">${runHead()}<div class="report" id="report">${reportHTML()}</div></div>`;
+    ensureReport();
+    return;
+  }
   el.innerHTML = `<div class="run-wrap">${runHead()}<div class="run-body">
       <div class="run-flow" id="run-flow">${flowHTML(S.run.steps, { state: S.run.state, selected: S.stepSel })}</div>
       <div class="step-panel" id="step-panel">${stepPanel()}</div></div></div>`;
@@ -318,8 +324,8 @@ function newRunForm() {
     </div>
     <div class="field"><span>How the agents run</span>
       <div class="mode-cards">
-        <label class="mode-card"><input type="radio" name="mode" value="simulate" checked><div><b>Simulate</b><small>Try the flow, approvals and send-backs with sample outputs. Doesn't use Claude.</small></div></label>
-        <label class="mode-card"><input type="radio" name="mode" value="live"><div><b>Live</b><small>Real agents run with Claude Code: they write files and run Playwright. Uses your Claude plan.</small></div></label>
+        <label class="mode-card"><input type="radio" name="mode" value="simulate" ${c?.ok ? '' : 'checked'}><div><b>Simulate</b><small>Fixed sample outputs, to try the flow and the buttons. They don't follow your story, and feedback changes nothing. Doesn't use Claude.</small></div></label>
+        <label class="mode-card"><input type="radio" name="mode" value="live" ${c?.ok ? 'checked' : ''}><div><b>Live</b><small>Real agents run with Claude Code: they read your story, act on your feedback, write files and run Playwright. Uses your Claude plan.</small></div></label>
       </div>
     </div>
     ${c?.checked && !c.ok ? `<div class="notice">Claude isn't signed in, so live runs will fail. ${esc(c.message)}</div>` : ''}
@@ -339,8 +345,12 @@ function runHead() {
       <h2>${esc(r.title)}</h2>
     </div>
     <div class="row wrap">
+      <div class="view-switch" role="tablist" aria-label="View">
+        <button role="tab" aria-selected="${S.runView === 'steps'}" class="${S.runView === 'steps' ? 'active' : ''}" data-action="run-view" data-view="steps">Steps</button>
+        <button role="tab" aria-selected="${S.runView === 'report'}" class="${S.runView === 'report' ? 'active' : ''}" data-action="run-view" data-view="report">Report</button>
+      </div>
       ${chip(RUN_STATUS[r.status] || [r.status, ''])}${r.paused && r.status !== 'paused' ? '<span class="chip">Paused</span>' : ''}
-      <button class="btn small" data-action="view-file" data-path="playbook/runs/${esc(r.id)}/story.md">Story</button>
+      ${r.mode !== 'live' ? '<button class="btn small" data-action="run-live" title="Run every step again with Claude, from step 1. Feedback you gave is kept.">Redo in Live</button>' : ''}
       ${r.paused || r.stopped ? '<button class="btn small" data-action="run-resume">Resume</button>'
         : !finished ? '<button class="btn small" data-action="run-pause" title="Let running steps finish, but start no new ones">Pause</button>' : ''}
       ${!r.stopped && !finished ? '<button class="btn small danger" data-action="run-stop" title="Stop running agents now">Stop</button>' : ''}
@@ -351,10 +361,13 @@ function rejectForm(def) {
   if (S.reject?.step !== def.id) return '';
   const anc = ancestorsOf(S.run.steps, def.id);
   const targets = [def, ...S.run.steps.filter(s => anc.has(s.id))];
+  const sim = S.run.mode !== 'live';
   return `<div class="box" style="margin-top:12px">
-    <label class="field"><span>What should change?</span><textarea id="reject-text" rows="4" placeholder="Be specific. The agent gets this text as feedback.">${esc(S.reject.text)}</textarea></label>
+    ${sim ? `<div class="notice">This is a <b>Simulate</b> run. No agent reads feedback here, so the step comes back with the same sample files.</div>` : ''}
+    <label class="field"><span>What should change?</span><textarea id="reject-text" rows="4" placeholder="Be specific, for example: add negative cases for an empty cart and a wrong quantity.">${esc(S.reject.text)}</textarea></label>
     <label class="field"><span>Send to</span><select id="reject-target">${targets.map(s => `<option value="${esc(s.id)}" ${S.reject.target === s.id ? 'selected' : ''}>${s.id === def.id ? 'This step: redo it' : `${esc(s.title)} (${esc(s.agent)})`}</option>`).join('')}</select>
-      <small>The step you pick runs again with your feedback, and every step after it runs again too.</small></label>
+      <small>The step you pick runs again with your feedback, and every step after it runs again too. This step also sees your feedback when it runs again.</small></label>
+    ${sim ? `<label class="check" style="margin-bottom:12px"><input type="checkbox" id="reject-live" ${S.reject.live ? 'checked' : ''}><span>Redo this run in <b>Live</b> mode, so Claude acts on my feedback. Every step runs again with Claude, from step 1.</span></label>` : ''}
     <div class="row"><button class="btn primary" data-action="send-back">Send back</button><button class="btn ghost" data-action="cancel-reject">Cancel</button></div></div>`;
 }
 
@@ -387,10 +400,10 @@ function stepPanel() {
     decision = '<div class="decision info"><div class="row"><span class="grow">Skipped.</span><button class="btn small" data-action="retry">Run it</button></div></div>';
   }
 
-  const summary = st.summary ? `<div class="section-title">Agent summary</div><div class="summary">${esc(st.summary)}</div>` : '';
+  const summary = st.summary ? `<div class="section-title">Agent summary</div><div class="summary mdsum md">${md(st.summary)}</div>` : '';
   const found = (st.outputs || []).filter(o => o.exists).length;
-  const tabs = [['log', 'Log'], ['outputs', `Outputs${found ? ` (${found})` : ''}`], ['task', `Task${st.feedback.length ? ` · ${st.feedback.length} feedback` : ''}`], ['history', 'History']];
-  return head + decision + summary
+  const tabs = [['result', 'Result'], ['log', 'Log'], ['outputs', `Files${found ? ` (${found})` : ''}`], ['task', `Task${st.feedback.length ? ` · ${st.feedback.length} feedback` : ''}`], ['history', 'History']];
+  return head + decision + feedbackNote(def, st) + summary
     + `<div class="inner-tabs">${tabs.map(([k, l]) => `<button class="${S.runTab === k ? 'active' : ''}" data-action="run-tab" data-tab="${k}">${esc(l)}</button>`).join('')}</div>`
     + `<div id="tab-body">${tabBody(def, st)}</div>`;
 }
@@ -402,8 +415,32 @@ function logLine(e) {
   return `<div class="l ${cls}"><time>${clock(e.t)}</time><span>${esc(t)}</span></div>`;
 }
 
+// Human feedback this step works on: sent to it, or written while looking at it and sent to an earlier step.
+function feedbackFor(def) {
+  const r = S.run;
+  const own = r.state[def.id].feedback.filter(f => !f.auto);
+  const raised = r.steps.filter(s => s.id !== def.id).flatMap(s => r.state[s.id].feedback.filter(f => f.from === def.id && !f.auto).map(f => ({ ...f, to: s.title })));
+  return [...own, ...raised].sort((a, b) => a.at.localeCompare(b.at));
+}
+
+function feedbackNote(def, st) {
+  const fb = feedbackFor(def);
+  if (!fb.length || st.attempt < 2 || ['pending', 'skipped'].includes(st.status)) return '';
+  const live = S.run.mode === 'live';
+  return `<div class="fb-note"><div class="row wrap"><b class="grow">Your feedback for this step</b>${live ? '<span class="chip blue">The agent got this</span>' : '<span class="chip amber">Simulate: not acted on</span>'}</div>
+    <ul>${fb.map(f => `<li>${esc(f.text)}${f.to ? ` <span class="muted">(sent to “${esc(f.to)}”)</span>` : ''}</li>`).join('')}</ul>
+    ${live ? '<p class="hint">The agent summary below says how each item was handled.</p>' : '<p class="hint">Simulate always writes the same sample. Click <b>Redo in Live</b> at the top to have Claude do it.</p>'}</div>`;
+}
+
 function tabBody(def, st) {
   const r = S.run;
+  if (S.runTab === 'result') {
+    const rep = repData();
+    ensureReport();
+    if (!rep) return '<p class="muted">Loading…</p>';
+    if (rep.error) return `<div class="errors">${esc(rep.error)}</div>`;
+    return stepResultHTML(def, st, rep.data);
+  }
   if (S.runTab === 'log') {
     const lines = S.logs[`${r.id}/${def.id}`];
     return `<div class="log" id="log">${!lines ? '<div class="l">Loading…</div>' : lines.length ? lines.map(logLine).join('') : '<div class="l res">No log yet.</div>'}</div>`;
@@ -452,6 +489,10 @@ function updateRunView() {
   const head = document.createElement('div');
   head.innerHTML = runHead();
   wrap.querySelector('.run-head').replaceWith(head.firstElementChild);
+  if (S.runView === 'report' || !$('#run-flow')) {
+    if (S.runView === 'report' && $('#report')) return ensureReport();
+    return renderRunMain();
+  }
   $('#run-flow').innerHTML = flowHTML(S.run.steps, { state: S.run.state, selected: S.stepSel });
   const panel = $('#step-panel');
   const a = document.activeElement;
@@ -470,6 +511,11 @@ async function loadLog() {
   }
 }
 
+function defaultTab() {
+  const st = S.run?.state[S.stepSel];
+  return st && ['awaiting_approval', 'approved'].includes(st.status) && (st.outputs || []).some(o => o.exists) ? 'result' : 'log';
+}
+
 function autoSelectStep() {
   const r = S.run;
   if (!r) return;
@@ -484,8 +530,236 @@ function autoSelectStep() {
 
 async function selectRun(id) {
   const run = await api(`/api/runs/${encodeURIComponent(id)}`);
-  Object.assign(S, { run, runId: id, newRun: false, stepPinned: false, reject: null, runTab: 'log' });
+  Object.assign(S, { run, runId: id, newRun: false, stepPinned: false, reject: null, runTabPinned: false });
   autoSelectStep();
+  S.runTab = defaultTab();
+}
+
+// ---------- report: story, test cases, results and defects on screen ----------
+
+const reportSig = r => r.mode + JSON.stringify(r.steps.map(s => [r.state[s.id].status, r.state[s.id].attempt, r.state[s.id].endedAt]));
+const repData = () => (S.report && S.report.runId === S.run?.id ? S.report : null);
+const runPath = name => `playbook/runs/${S.run.id}/${name}`;
+const secs = ms => `${(ms / 1000).toFixed(1)} s`;
+
+async function ensureReport(force = false) {
+  const r = S.run;
+  if (!r) return;
+  const sig = reportSig(r);
+  if (!force && S.report?.runId === r.id && S.report.sig === sig) return;
+  const k = `${r.id}|${sig}`;
+  if (S.reportLoading === k) return;
+  S.reportLoading = k;
+  let next;
+  try { next = { runId: r.id, sig, data: await api(`/api/runs/${encodeURIComponent(r.id)}/report`) }; }
+  catch (e) { next = { runId: r.id, sig, error: `The report couldn't load: ${e.message}` }; }
+  finally { if (S.reportLoading === k) S.reportLoading = null; }
+  if (S.run?.id !== r.id) return;
+  S.report = next;
+  paintReport();
+}
+
+function paintReport() {
+  if (S.tab !== 'runs' || !S.run) return;
+  const rep = $('#report');
+  if (rep) { const top = rep.scrollTop; rep.innerHTML = reportHTML(); rep.scrollTop = top; return; }
+  if (S.runTab !== 'result' || !$('#tab-body')) return;
+  const a = document.activeElement;
+  if ($('#step-panel')?.contains(a) && /^(TEXTAREA|INPUT|SELECT)$/.test(a.tagName)) { S.panelStale = true; return; }
+  renderPanel();
+}
+
+const RESULT = {
+  passed: ['Passed', 'green'], failed: ['Failed', 'red'], timedOut: ['Timed out', 'red'], interrupted: ['Stopped', 'red'],
+  flaky: ['Flaky', 'amber'], skipped: ['Skipped', ''],
+};
+const resultChip = t => (t ? chip(RESULT[t.status] || [t.status, '']) : '<span class="muted">not run</span>');
+const TYPE_COLOR = { positive: 'green', negative: 'amber', edge: 'blue' };
+const DOC_TITLES = {
+  'story.md': 'User story', 'plan.md': 'Test plan', 'test-cases.md': 'Test cases', 'locator-report.md': 'Locator report',
+  'scripts-report.md': 'Scripts report', 'review.md': 'Code review', 'triage.md': 'Triage',
+  'results/summary.md': 'Pipeline summary', 'results/github/summary.md': 'GitHub Actions summary',
+};
+const list = (items, tag = 'ul') => (items?.length ? `<${tag}>${items.map(x => `<li>${esc(x)}</li>`).join('')}</${tag}>` : '<p class="muted">—</p>');
+const testsById = tests => {
+  const m = {};
+  for (const t of tests || []) {
+    const k = t.id || t.title;
+    if (!m[k] || t.status !== 'passed') m[k] = t; // keep the worst result when two tests share an ID
+  }
+  return m;
+};
+
+function docHTML(name, text, { fold = false } = {}) {
+  if (text == null) return '';
+  const verdict = (text.match(/VERDICT:\s*(PASS|CHANGES_NEEDED)/) || [])[1];
+  const title = `${esc(DOC_TITLES[name] || name)}${verdict ? ` ${chip(verdict === 'PASS' ? ['Verdict: pass', 'green'] : ['Verdict: changes needed', 'amber'])}` : ''}`;
+  const link = `<a href="#" class="file-link" data-action="view-file" data-path="${esc(runPath(name))}">${esc(name)}</a>`;
+  if (!fold) return `<div class="doc"><div class="doc-head"><span class="grow">${title}</span>${link}</div><div class="md">${md(text)}</div></div>`;
+  const key = `doc:${name}`;
+  const open = S.open.has(key);
+  return `<div class="doc fold"><div class="doc-head clickable" data-action="toggle" data-key="${esc(key)}" role="button" aria-expanded="${open}"><span class="caret">${open ? '▾' : '▸'}</span><span class="grow">${title}</span>${link}</div>${open ? `<div class="md">${md(text)}</div>` : ''}</div>`;
+}
+
+function casesHTML(d) {
+  const cases = d.cases;
+  if (!cases) return docHTML('test-cases.md', d.docs['test-cases.md']) || '<p class="muted">No test cases yet.</p>';
+  if (!Array.isArray(cases)) return `<div class="errors">${esc(cases.invalid || 'test-cases.json is not a list.')}</div>${docHTML('test-cases.md', d.docs['test-cases.md'])}`;
+  const local = testsById(d.local?.tests), gh = testsById(d.github?.tests);
+  const showMac = !!d.local?.tests?.length, showGh = !!d.github?.tests?.length;
+  const by = k => cases.reduce((m, c) => { const v = c[k] || '—'; m[v] = (m[v] || 0) + 1; return m; }, {});
+  const types = by('type'), acs = by('criterion');
+  const cov = `<div class="cov"><span class="muted">${cases.length} case${cases.length === 1 ? '' : 's'}:</span>
+    ${Object.entries(types).map(([t, n]) => chip([`${n} ${t}`, TYPE_COLOR[t] || ''])).join('')}
+    <span class="muted">·</span>${Object.entries(acs).sort().map(([a, n]) => `<span class="chip outline">${esc(a)} × ${n}</span>`).join('')}</div>`;
+  const cols = 5 + showMac + showGh;
+  const rows = cases.map(c => {
+    const key = `case:${c.id}`;
+    const open = S.open.has(key);
+    const lt = local[c.id], gt = gh[c.id];
+    const err = [lt, gt].find(t => t?.error)?.error;
+    const shot = lt?.evidence?.find(e => e.kind === 'screenshot');
+    const data = c.data && typeof c.data === 'object' ? Object.entries(c.data).map(([k, v]) => `${k}: ${typeof v === 'object' ? JSON.stringify(v) : v}`) : [];
+    return `<tr class="clickable" data-action="toggle" data-key="${esc(key)}" aria-expanded="${open}">
+        <td class="mono"><span class="caret">${open ? '▾' : '▸'}</span> ${esc(c.id)}</td><td>${esc(c.title)}</td><td class="mono">${esc(c.criterion || '')}</td>
+        <td>${chip([c.type || '—', TYPE_COLOR[c.type] || ''])}</td><td>${esc(c.priority || '')}</td>
+        ${showMac ? `<td>${resultChip(lt)}</td>` : ''}${showGh ? `<td>${resultChip(gt)}</td>` : ''}</tr>
+      <tr class="detail" ${open ? '' : 'hidden'}><td colspan="${cols}"><div class="tc-detail">
+        <div><div class="label">Before you start</div>${list(c.preconditions)}${data.length ? `<div class="label">Test data</div>${list(data)}` : ''}</div>
+        <div><div class="label">Steps</div>${list(c.steps, 'ol')}</div>
+        <div><div class="label">Expected result</div>${list(c.expected)}</div></div>
+        ${err ? `<div class="label">Why it failed</div><pre class="err">${esc(err)}</pre>` : ''}
+        ${shot ? `<a href="${rawUrl(shot.path)}" target="_blank" rel="noopener"><img class="thumb" src="${rawUrl(shot.path)}" alt="Screenshot when ${esc(c.id)} failed"></a>` : ''}
+      </td></tr>`;
+  }).join('');
+  return `${cov}<table class="grid cases"><thead><tr><th>ID</th><th>Test case</th><th>AC</th><th>Type</th><th>Priority</th>${showMac ? '<th>This Mac</th>' : ''}${showGh ? '<th>GitHub</th>' : ''}</tr></thead><tbody>${rows}</tbody></table>
+    <p class="hint">Click a row to see its steps and expected result.</p>`;
+}
+
+function countLine(tests) {
+  const n = s => tests.filter(t => t.status === s).length;
+  const parts = [['passed', 'green'], ['failed', 'red'], ['flaky', 'amber'], ['skipped', '']]
+    .filter(([s]) => n(s) || s === 'passed' || s === 'failed').map(([s, c]) => chip([`${n(s)} ${s}`, n(s) ? c : '']));
+  const other = tests.length - ['passed', 'failed', 'flaky', 'skipped'].reduce((a, s) => a + n(s), 0);
+  return parts.join('') + (other ? chip([`${other} other`, 'red']) : '');
+}
+
+function resultsHTML(d) {
+  const local = d.local?.tests || [], gh = d.github?.tests || [];
+  const out = [];
+  if (d.local?.invalid) out.push(`<div class="errors">${esc(d.local.invalid)}</div>`);
+  if (d.github?.invalid) out.push(`<div class="errors">${esc(d.github.invalid)}</div>`);
+  if (!local.length && !gh.length) {
+    const docs = ['results/summary.md', 'results/github/summary.md'].map(n => docHTML(n, d.docs[n])).join('');
+    return out.join('') + (docs || '<p class="muted">No test results yet. They appear after the pipeline step runs.</p>');
+  }
+  const cards = [];
+  if (local.length) cards.push(`<div class="res-card"><div class="label">On this Mac</div><div class="row wrap">${countLine(local)}</div>
+    <div class="row wrap links">${d.local.html ? `<a href="${rawUrl(d.local.html)}" target="_blank" rel="noopener">Playwright report ↗</a>` : ''}${d.local.at ? `<span class="muted">${esc(dateTime(d.local.at))}</span>` : ''}</div></div>`);
+  if (d.github) cards.push(`<div class="res-card"><div class="label">On GitHub Actions</div><div class="row wrap">${gh.length ? countLine(gh) : chip([d.github.conclusion || 'no results', 'red'])}</div>
+    <div class="row wrap links">${d.github.url ? `<a href="${esc(d.github.url)}" target="_blank" rel="noopener">GitHub run ↗</a>` : ''}${d.github.html ? `<a href="${rawUrl(d.github.html)}" target="_blank" rel="noopener">Playwright report ↗</a>` : ''}${d.github.branch ? `<span class="muted mono">${esc(d.github.branch)}</span>` : ''}</div></div>`);
+  else cards.push('<div class="res-card"><div class="label">On GitHub Actions</div><p class="muted">Not run on GitHub.</p></div>');
+
+  const lm = testsById(local), gm = testsById(gh);
+  const keys = [...new Set([...local, ...gh].map(t => t.id || t.title))]
+    .sort((a, b) => (/^TC-/.test(b) - /^TC-/.test(a)) || a.localeCompare(b, undefined, { numeric: true }));
+  const rows = keys.map(k => {
+    const lt = lm[k], gt = gm[k], t = lt || gt;
+    const name = t.id ? t.title.replace(t.id, '').trim() : t.title.split(' › ').pop();
+    const err = (lt?.status !== 'passed' && lt?.error) || (gt?.status !== 'passed' && gt?.error);
+    const shot = lt?.evidence?.find(e => e.kind === 'screenshot'), trace = lt?.evidence?.find(e => e.kind === 'trace');
+    const differs = lt && gt && lt.status !== gt.status;
+    return `<tr><td>${t.id ? `<b class="mono">${esc(t.id)}</b> ` : ''}${esc(name)}${differs ? ' <span class="chip amber">differs</span>' : ''}
+        ${t.file ? `<div class="muted small">${esc(t.file)}${t.line ? `:${t.line}` : ''}</div>` : ''}
+        ${err ? `<pre class="err">${esc(err)}</pre>` : ''}
+        ${shot || trace ? `<div class="row wrap evidence">${shot ? `<a href="${rawUrl(shot.path)}" target="_blank" rel="noopener"><img class="thumb" src="${rawUrl(shot.path)}" alt="Screenshot of the failure"></a>` : ''}${trace ? `<a class="btn small" href="${rawUrl(trace.path)}?download">Trace ↓</a><span class="hint">Open it at trace.playwright.dev</span>` : ''}</div>` : ''}</td>
+      ${local.length ? `<td>${resultChip(lt)}${lt ? `<div class="muted small">${secs(lt.duration)}</div>` : ''}</td>` : ''}
+      ${gh.length ? `<td>${resultChip(gt)}${gt ? `<div class="muted small">${secs(gt.duration)}</div>` : ''}</td>` : ''}</tr>`;
+  }).join('');
+  const agentSummary = d.docs['results/summary.md'] ? docHTML('results/summary.md', d.docs['results/summary.md'], { fold: true }) : '';
+  return `${out.join('')}<div class="res-cards">${cards.join('')}</div>
+    <table class="grid tests"><thead><tr><th>Test</th>${local.length ? '<th>This Mac</th>' : ''}${gh.length ? '<th>GitHub</th>' : ''}</tr></thead><tbody>${rows}</tbody></table>
+    ${agentSummary}`;
+}
+
+function draftsHTML(d) {
+  if (d.drafts?.invalid) return `<div class="errors">${esc(d.drafts.invalid)}</div>`;
+  const drafts = Array.isArray(d.drafts) ? d.drafts : [];
+  const published = d.defects || [];
+  const seen = new Set();
+  const cards = drafts.map(x => {
+    const bug = published.find(b => b.title.toLowerCase() === String(x.title || '').toLowerCase());
+    if (bug) seen.add(bug.id);
+    return defectCard(x, bug);
+  });
+  for (const b of published) if (!seen.has(b.id)) cards.push(defectCard(b, b));
+  if (!cards.length) return `<p class="muted">${d.drafts ? 'No product bugs: the triage agent drafted no defects.' : 'No defects yet. The triage step drafts them after the tests run.'}</p>`;
+  return `<div class="bugs">${cards.join('')}</div>`;
+}
+
+function defectCard(x, bug) {
+  const sev = x.severity === 'Critical' ? 'red' : x.severity === 'Major' ? 'amber' : '';
+  const state = bug ? `<a href="#defects" class="chip ${bug.status === 'Open' ? 'amber' : bug.status === 'Closed' ? 'green' : ''}">${esc(bug.id)} · ${esc(bug.status)}</a>`
+    : '<span class="chip outline" title="Approving the triage step publishes it. A bug that is already open is not added twice.">Draft</span>';
+  return `<div class="bug"><div class="row wrap"><b class="grow">${esc(x.title)}</b>${state}</div>
+    <div class="row wrap chips">${chip([x.severity || '—', sev])}${x.priority ? chip([`Priority ${x.priority}`, '']) : ''}${x.component ? chip([x.component, '']) : ''}${x.testCase ? `<span class="chip outline mono">${esc(x.testCase)}</span>` : ''}${x.simulated ? chip(['sample', '']) : ''}</div>
+    <div class="grid2"><div><div class="label">Steps</div>${list(x.steps, 'ol')}</div>
+    <div><div class="label">Expected</div><p>${esc(x.expected || '—')}</p><div class="label">Actual</div><p>${esc(x.actual || '—')}</p></div></div></div>`;
+}
+
+function stepResultHTML(def, st, d) {
+  const dir = `playbook/runs/${S.run.id}/`;
+  const outs = (st.outputs || []).filter(o => o.exists).map(o => o.path);
+  if (!outs.length) {
+    return `<p class="muted">${st.status === 'running' ? 'The agent is still working. What it writes shows here when it finishes.'
+      : st.status === 'pending' ? "This step hasn't run yet." : 'This step wrote no files.'}</p>`;
+  }
+  const names = outs.filter(p => p.startsWith(dir)).map(p => p.slice(dir.length));
+  const shared = outs.filter(p => !p.startsWith(dir));
+  const parts = [];
+  if (S.run.mode !== 'live') parts.push('<div class="notice">Simulated run: this is fixed sample content. It doesn\'t follow your story or your feedback.</div>');
+  const hasCases = names.includes('test-cases.json') && Array.isArray(d.cases);
+  for (const n of names) {
+    if (!n.endsWith('.md') || n.startsWith('results/') || (n === 'test-cases.md' && hasCases)) continue;
+    parts.push(docHTML(n, d.docs[n]));
+  }
+  if (names.includes('test-cases.json')) parts.push(casesHTML(d));
+  if (names.some(n => n.startsWith('results/'))) parts.push(resultsHTML(d));
+  if (names.includes('defects-draft.json')) parts.push(`<div class="section-title">Drafted defects</div>${draftsHTML(d)}`);
+  if (shared.length) {
+    parts.push(`<div class="section-title">Shared files written (${shared.length})</div><ul class="files">${shared.slice(0, 40).map(p => `<li><a href="#" data-action="view-file" data-path="${esc(p)}">${esc(p)}</a></li>`).join('')}</ul>`);
+  }
+  return parts.join('') || '<p class="muted">Nothing to show here. See the Files tab.</p>';
+}
+
+function reportHTML() {
+  const rep = repData();
+  if (!rep) return '<p class="empty">Loading the report…</p>';
+  if (rep.error) return `<div class="errors">${esc(rep.error)}</div>`;
+  const d = rep.data;
+  const cases = Array.isArray(d.cases) ? d.cases : [];
+  const local = d.local?.tests || [], gh = d.github?.tests || [];
+  const n = (arr, s) => arr.filter(t => t.status === s).length;
+  const bugs = (Array.isArray(d.drafts) ? d.drafts.length : 0) || d.defects.length;
+  const stat = (v, label, cls = '') => `<div class="stat ${cls}"><b>${v}</b><span>${esc(label)}</span></div>`;
+  const story = (d.docs['story.md'] || '').replace(/^# .*\n+/, '');
+  return `<div class="report-inner">
+    ${d.mode !== 'live' ? `<div class="notice row wrap"><span class="grow"><b>Simulated run.</b> Everything below is fixed sample content. It doesn't follow your story or your feedback.</span><button class="btn small" data-action="run-live">Redo in Live</button></div>` : ''}
+    <div class="stat-row">
+      ${stat(cases.length || '—', 'Test cases')}
+      ${local.length ? stat(`${n(local, 'passed')} / ${local.length}`, 'Passed on this Mac', n(local, 'failed') ? 'bad' : 'good') : ''}
+      ${gh.length ? stat(`${n(gh, 'passed')} / ${gh.length}`, 'Passed on GitHub', n(gh, 'failed') ? 'bad' : 'good') : ''}
+      ${stat(bugs, 'Product bugs', bugs ? 'bad' : '')}
+      ${stat(esc(d.target), 'App under test', 'wide')}
+    </div>
+    <h3 class="sec">User story</h3>
+    <div class="doc"><div class="md">${story.trim() ? md(story) : '<p class="muted">No story.</p>'}</div></div>
+    <h3 class="sec">Test cases</h3>${casesHTML(d)}
+    <h3 class="sec">Test results</h3>${resultsHTML(d)}
+    <h3 class="sec">Defects</h3>${draftsHTML(d)}
+    <h3 class="sec">Reports from the agents</h3>
+    ${['plan.md', 'locator-report.md', 'scripts-report.md', 'review.md', 'triage.md'].filter(x => d.docs[x] != null).map(x => docHTML(x, d.docs[x], { fold: true })).join('') || '<p class="muted">None yet.</p>'}
+  </div>`;
 }
 
 // ---------- Workflow tab ----------
@@ -801,20 +1075,41 @@ const actions = {
     S.stepSel = id;
     S.stepPinned = true;
     S.reject = null;
+    S.runTabPinned = false;
+    S.runTab = defaultTab();
     $('#run-flow').innerHTML = flowHTML(S.run.steps, { state: S.run.state, selected: id });
     renderPanel();
   },
-  'run-tab': el => { S.runTab = el.dataset.tab; renderPanel(); },
+  'run-tab': el => { S.runTab = el.dataset.tab; S.runTabPinned = true; renderPanel(); },
+  'run-view': el => { S.runView = el.dataset.view; renderRunMain(); },
+  'toggle': el => {
+    const k = el.dataset.key;
+    if (S.open.has(k)) S.open.delete(k); else S.open.add(k);
+    paintReport();
+  },
+  'run-live': async () => {
+    if (S.claude?.checked && !S.claude.ok) return toast("Claude isn't signed in, so Live can't run. Open Terminal, run claude and type /login, then click the Claude pill to check again.", 'error');
+    if (!confirm('Redo this run in Live mode?\n\nEvery step runs again with Claude, starting from step 1. Feedback you already gave is kept and goes to the agents. This uses your Claude plan.')) return;
+    await api(`/api/runs/${S.run.id}/live`, { method: 'POST', body: {} });
+    S.runView = 'steps';
+    S.stepPinned = false;
+    renderRunMain();
+    toast('Switched to Live. Step 1 is starting with Claude.', 'ok');
+  },
   'approve': async () => { S.stepPinned = false; await api(`/api/runs/${S.run.id}/steps/${S.stepSel}/approve`, { method: 'POST', body: {} }); toast('Approved. The next step is starting.', 'ok'); },
-  'open-reject': () => { S.reject = { step: S.stepSel, text: '', target: S.stepSel }; renderPanel(); $('#reject-text')?.focus(); },
+  'open-reject': () => { S.reject = { step: S.stepSel, text: '', target: S.stepSel, live: false }; renderPanel(); $('#reject-text')?.focus(); },
   'cancel-reject': () => { S.reject = null; renderPanel(); },
   'send-back': async () => {
-    const body = { feedback: $('#reject-text').value, target: $('#reject-target').value };
+    const body = { feedback: $('#reject-text').value, target: $('#reject-target').value, live: !!$('#reject-live')?.checked };
     if (!body.feedback.trim()) { $('#reject-text').focus(); return toast('Write what should change, so the agent knows what to fix.', 'error'); }
+    if (body.live && S.claude?.checked && !S.claude.ok) return toast("Claude isn't signed in, so Live can't run. Sign in first, or untick the Live box.", 'error');
+    const sim = S.run.mode !== 'live';
     S.reject = null;
     S.stepPinned = false;
     await api(`/api/runs/${S.run.id}/steps/${S.stepSel}/reject`, { method: 'POST', body });
-    toast('Sent back with your feedback.', 'ok');
+    toast(body.live ? 'Sent back, and the run is now Live: step 1 is starting with Claude.'
+      : sim ? 'Sent back. This is a Simulate run, so the sample comes back unchanged. Use Redo in Live to have Claude act on it.'
+      : 'Sent back with your feedback. The agent gets it when the step runs again.', body.live || !sim ? 'ok' : '');
   },
   'retry': async () => { S.stepPinned = false; await api(`/api/runs/${S.run.id}/steps/${S.stepSel}/retry`, { method: 'POST', body: {} }); },
   'skip': async () => {
@@ -986,6 +1281,7 @@ document.addEventListener('change', guard(async e => {
     wfChanged();
   } else if (t.dataset.stepField) onStepField(t);
   else if (t.id === 'reject-target' && S.reject) S.reject.target = t.value;
+  else if (t.id === 'reject-live' && S.reject) S.reject.live = t.checked;
   else if (t.dataset.agentTool || t.dataset.agent) onAgentField(t);
   else if (t.id === 'defect-filter') { S.defectFilter = t.value; renderDefects(); }
   else if (t.dataset.defectStatus) {
@@ -1047,7 +1343,8 @@ const handlers = {
     const before = S.stepSel;
     S.run = run;
     autoSelectStep();
-    if (S.stepSel !== before) { S.reject = null; S.runTab = 'log'; }
+    if (S.stepSel !== before) { S.reject = null; S.runTabPinned = false; }
+    if (!S.runTabPinned) S.runTab = defaultTab();
     if (S.tab === 'runs' && !S.newRun) updateRunView();
   },
   log: ({ runId, stepId, entry }) => {
@@ -1063,7 +1360,12 @@ const handlers = {
   },
   app: ({ app }) => { S.app = app; renderPills(); },
   claude: ({ claude }) => { S.claude = claude; renderPills(); },
-  defects: async () => { S.defects = await api('/api/defects'); updateBadges(); if (S.tab === 'defects') renderDefects(); },
+  defects: async () => {
+    S.defects = await api('/api/defects');
+    updateBadges();
+    if (S.tab === 'defects') renderDefects();
+    else if (S.tab === 'runs' && S.run) ensureReport(true);
+  },
 };
 
 function connect() {
