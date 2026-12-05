@@ -1,0 +1,79 @@
+[
+  {
+    "id": "TC-001",
+    "criterion": "AC-1",
+    "title": "Adding a product shows it in the cart",
+    "type": "positive",
+    "priority": "High",
+    "preconditions": [
+      "Logged in as shopper"
+    ],
+    "data": {
+      "user": "shopper",
+      "product": "Trail Runner 2"
+    },
+    "steps": [
+      "Open Products",
+      "Click Add to cart on Trail Runner 2",
+      "Open Cart"
+    ],
+    "expected": [
+      "Cart shows Trail Runner 2 with quantity 1",
+      "Cart badge shows 1"
+    ],
+    "pages": [
+      "/products",
+      "/cart"
+    ]
+  },
+  {
+    "id": "TC-002",
+    "criterion": "AC-2",
+    "title": "Cart total includes 19% VAT",
+    "type": "positive",
+    "priority": "High",
+    "preconditions": [
+      "Cart holds 2 × Trail Runner 2 (€50.00 each)"
+    ],
+    "data": {
+      "cart": "demo"
+    },
+    "steps": [
+      "Open Cart with the demo cart"
+    ],
+    "expected": [
+      "Subtotal €100.00",
+      "VAT 19% €19.00",
+      "Total €119.00"
+    ],
+    "pages": [
+      "/cart"
+    ]
+  },
+  {
+    "id": "TC-003",
+    "criterion": "AC-3",
+    "title": "Wrong password shows an error",
+    "type": "negative",
+    "priority": "Medium",
+    "preconditions": [
+      "Logged out"
+    ],
+    "data": {
+      "user": "shopper",
+      "password": "wrong-password"
+    },
+    "steps": [
+      "Open Login",
+      "Enter shopper email and a wrong password",
+      "Click Log in"
+    ],
+    "expected": [
+      "An error message is shown",
+      "User stays on Login"
+    ],
+    "pages": [
+      "/login"
+    ]
+  }
+]

@@ -1,0 +1,463 @@
+{
+  "id": "STORY-001",
+  "title": "As a shopper, I want to see the correct total in my cart, including 19% VAT, so ",
+  "createdAt": "2026-12-05T18:40:44.098Z",
+  "updatedAt": "2026-12-05T18:42:10.622Z",
+  "mode": "simulate",
+  "target": "bugs",
+  "model": "",
+  "workflowId": "default",
+  "workflowName": "QA playbook",
+  "steps": [
+    {
+      "id": "plan",
+      "title": "Analyse story and plan",
+      "agent": "qa-lead",
+      "after": [],
+      "approval": true,
+      "outputs": [
+        "plan.md"
+      ],
+      "task": "Read the user story and write plan.md as your instructions describe."
+    },
+    {
+      "id": "cases",
+      "title": "Write test cases",
+      "agent": "test-case-writer",
+      "after": [
+        "plan"
+      ],
+      "approval": true,
+      "outputs": [
+        "test-cases.json",
+        "test-cases.md"
+      ],
+      "task": "Write test cases for every acceptance criterion in plan.md."
+    },
+    {
+      "id": "locators",
+      "title": "Scan UI locators",
+      "agent": "locator-scout",
+      "after": [
+        "cases"
+      ],
+      "approval": true,
+      "outputs": [
+        "locator-report.md",
+        "playbook/locators/"
+      ],
+      "task": "Visit every page the test cases touch and save the locators they need in playbook/locators/. Run verify-locators before you finish."
+    },
+    {
+      "id": "scripts",
+      "title": "Write Playwright scripts",
+      "agent": "script-writer",
+      "after": [
+        "locators"
+      ],
+      "approval": true,
+      "outputs": [
+        "scripts-report.md",
+        "playbook/pages/",
+        "playbook/tests/{{storyId}}/"
+      ],
+      "task": "Write page objects and specs for {{storyId}}: one test per test case, specs in playbook/tests/{{storyId}}/."
+    },
+    {
+      "id": "review",
+      "title": "Review the code",
+      "agent": "code-reviewer",
+      "after": [
+        "scripts"
+      ],
+      "approval": true,
+      "outputs": [
+        "review.md"
+      ],
+      "loopBack": {
+        "to": "scripts",
+        "file": "review.md",
+        "when": "VERDICT: CHANGES_NEEDED",
+        "max": 2
+      },
+      "task": "Review the {{storyId}} code against your checklist and run it once."
+    },
+    {
+      "id": "pipeline",
+      "title": "Run in the pipeline",
+      "agent": "pipeline-runner",
+      "after": [
+        "review"
+      ],
+      "approval": true,
+      "outputs": [
+        "results/summary.md",
+        "results/",
+        ".github/workflows/playbook.yml"
+      ],
+      "task": "Make sure the CI files exist, then run the {{storyId}} tests the way CI does and collect the results. Don't push to GitHub."
+    },
+    {
+      "id": "triage",
+      "title": "Triage and draft defects",
+      "agent": "defect-triager",
+      "after": [
+        "pipeline"
+      ],
+      "approval": true,
+      "outputs": [
+        "triage.md",
+        "defects-draft.json"
+      ],
+      "onApprove": "publish-defects",
+      "task": "Triage every failed test and draft defects for real product bugs only."
+    }
+  ],
+  "state": {
+    "plan": {
+      "status": "approved",
+      "attempt": 1,
+      "loops": 0,
+      "feedback": [],
+      "outputs": [
+        {
+          "path": "playbook/runs/STORY-001/plan.md",
+          "exists": true,
+          "size": 1163
+        }
+      ],
+      "cost": 0,
+      "startedAt": "2026-12-05T18:40:44.099Z",
+      "endedAt": "2026-12-05T18:40:47.357Z",
+      "error": null,
+      "summary": "Simulated plan: 3 acceptance criteria (2 derived), 1 flow, 1 open question.\nFiles: plan.md",
+      "note": null,
+      "turns": 0,
+      "skipGateOnce": false
+    },
+    "cases": {
+      "status": "approved",
+      "attempt": 1,
+      "loops": 0,
+      "feedback": [],
+      "outputs": [
+        {
+          "path": "playbook/runs/STORY-001/test-cases.json",
+          "exists": true,
+          "size": 1550
+        },
+        {
+          "path": "playbook/runs/STORY-001/test-cases.md",
+          "exists": true,
+          "size": 710
+        }
+      ],
+      "cost": 0,
+      "startedAt": "2026-12-05T18:40:59.781Z",
+      "endedAt": "2026-12-05T18:41:03.039Z",
+      "error": null,
+      "summary": "Simulated test cases: 3 cases (2 positive, 1 negative), one per acceptance criterion.\nFiles: test-cases.json, test-cases.md",
+      "note": null,
+      "turns": 0,
+      "skipGateOnce": false
+    },
+    "locators": {
+      "status": "approved",
+      "attempt": 1,
+      "loops": 0,
+      "feedback": [],
+      "outputs": [
+        {
+          "path": "playbook/runs/STORY-001/locator-report.md",
+          "exists": true,
+          "size": 414
+        }
+      ],
+      "cost": 0,
+      "startedAt": "2026-12-05T18:41:24.375Z",
+      "endedAt": "2026-12-05T18:41:28.282Z",
+      "error": null,
+      "summary": "Simulated locators: 3 pages scanned, 9 elements saved, all match exactly 1 element.\nFiles: locator-report.md",
+      "note": null,
+      "turns": 0,
+      "skipGateOnce": false
+    },
+    "scripts": {
+      "status": "approved",
+      "attempt": 2,
+      "loops": 0,
+      "feedback": [
+        {
+          "at": "2026-12-05T18:41:40.779Z",
+          "from": "review",
+          "auto": true,
+          "text": "Found \"VERDICT: CHANGES_NEEDED\" in playbook/runs/STORY-001/review.md. Read it and fix every finding."
+        }
+      ],
+      "outputs": [
+        {
+          "path": "playbook/runs/STORY-001/scripts-report.md",
+          "exists": true,
+          "size": 491
+        },
+        {
+          "path": "playbook/tests/STORY-001/",
+          "exists": false
+        }
+      ],
+      "cost": 0,
+      "startedAt": "2026-12-05T18:41:40.780Z",
+      "endedAt": "2026-12-05T18:41:45.338Z",
+      "error": null,
+      "summary": "Simulated scripts (fix round): fixed both review findings.\nFiles: scripts-report.md",
+      "note": null,
+      "turns": 0,
+      "skipGateOnce": false
+    },
+    "review": {
+      "status": "approved",
+      "attempt": 2,
+      "loops": 1,
+      "feedback": [],
+      "outputs": [
+        {
+          "path": "playbook/runs/STORY-001/review.md",
+          "exists": true,
+          "size": 295
+        }
+      ],
+      "cost": 0,
+      "startedAt": "2026-12-05T18:41:45.339Z",
+      "endedAt": "2026-12-05T18:41:48.597Z",
+      "error": null,
+      "summary": "Simulated review: PASS.\nFiles: review.md",
+      "note": null,
+      "turns": 0,
+      "skipGateOnce": false
+    },
+    "pipeline": {
+      "status": "approved",
+      "attempt": 1,
+      "loops": 0,
+      "feedback": [],
+      "outputs": [
+        {
+          "path": "playbook/runs/STORY-001/results/summary.md",
+          "exists": true,
+          "size": 355
+        },
+        {
+          "path": "playbook/runs/STORY-001/results/summary.md",
+          "exists": true,
+          "size": 355
+        },
+        {
+          "path": ".github/workflows/playbook.yml",
+          "exists": false
+        }
+      ],
+      "cost": 0,
+      "startedAt": "2026-12-05T18:41:58.439Z",
+      "endedAt": "2026-12-05T18:42:01.695Z",
+      "error": null,
+      "summary": "Simulated pipeline run on ShopLab v1 + 2 bugs (VAT 16%, no login error): 1 passed, 2 failed.\nFiles: results/summary.md",
+      "note": null,
+      "turns": 0,
+      "skipGateOnce": false
+    },
+    "triage": {
+      "status": "approved",
+      "attempt": 1,
+      "loops": 0,
+      "feedback": [],
+      "outputs": [
+        {
+          "path": "playbook/runs/STORY-001/triage.md",
+          "exists": true,
+          "size": 285
+        },
+        {
+          "path": "playbook/runs/STORY-001/defects-draft.json",
+          "exists": true,
+          "size": 1129
+        }
+      ],
+      "cost": 0,
+      "startedAt": "2026-12-05T18:42:04.646Z",
+      "endedAt": "2026-12-05T18:42:08.556Z",
+      "error": null,
+      "summary": "Simulated triage: 2 product bug(s) drafted. Approve to publish them to the defect tracker.\nFiles: triage.md, defects-draft.json",
+      "note": null,
+      "turns": 0,
+      "skipGateOnce": false
+    }
+  },
+  "paused": false,
+  "stopped": false,
+  "history": [
+    {
+      "at": "2026-12-05T18:40:44.099Z",
+      "step": null,
+      "event": "run created",
+      "note": "Simulated · ShopLab v1 + 2 bugs (VAT 16%, no login error) · workflow \"QA playbook\""
+    },
+    {
+      "at": "2026-12-05T18:40:44.099Z",
+      "step": "plan",
+      "event": "started",
+      "note": "attempt 1"
+    },
+    {
+      "at": "2026-12-05T18:40:47.357Z",
+      "step": "plan",
+      "event": "waiting for approval",
+      "note": ""
+    },
+    {
+      "at": "2026-12-05T18:40:59.780Z",
+      "step": "plan",
+      "event": "approved by you",
+      "note": ""
+    },
+    {
+      "at": "2026-12-05T18:40:59.781Z",
+      "step": "cases",
+      "event": "started",
+      "note": "attempt 1"
+    },
+    {
+      "at": "2026-12-05T18:41:03.040Z",
+      "step": "cases",
+      "event": "waiting for approval",
+      "note": ""
+    },
+    {
+      "at": "2026-12-05T18:41:24.375Z",
+      "step": "cases",
+      "event": "approved by you",
+      "note": ""
+    },
+    {
+      "at": "2026-12-05T18:41:24.375Z",
+      "step": "locators",
+      "event": "started",
+      "note": "attempt 1"
+    },
+    {
+      "at": "2026-12-05T18:41:28.283Z",
+      "step": "locators",
+      "event": "waiting for approval",
+      "note": ""
+    },
+    {
+      "at": "2026-12-05T18:41:30.624Z",
+      "step": "locators",
+      "event": "approved by you",
+      "note": ""
+    },
+    {
+      "at": "2026-12-05T18:41:30.624Z",
+      "step": "scripts",
+      "event": "started",
+      "note": "attempt 1"
+    },
+    {
+      "at": "2026-12-05T18:41:35.183Z",
+      "step": "scripts",
+      "event": "waiting for approval",
+      "note": ""
+    },
+    {
+      "at": "2026-12-05T18:41:37.521Z",
+      "step": "scripts",
+      "event": "approved by you",
+      "note": ""
+    },
+    {
+      "at": "2026-12-05T18:41:37.521Z",
+      "step": "review",
+      "event": "started",
+      "note": "attempt 1"
+    },
+    {
+      "at": "2026-12-05T18:41:40.779Z",
+      "step": "review",
+      "event": "sent back automatically",
+      "note": "to \"Write Playwright scripts\" (1/2): found \"VERDICT: CHANGES_NEEDED\""
+    },
+    {
+      "at": "2026-12-05T18:41:40.780Z",
+      "step": "scripts",
+      "event": "started",
+      "note": "attempt 2"
+    },
+    {
+      "at": "2026-12-05T18:41:45.339Z",
+      "step": "scripts",
+      "event": "done (fix round, no gate)",
+      "note": ""
+    },
+    {
+      "at": "2026-12-05T18:41:45.339Z",
+      "step": "review",
+      "event": "started",
+      "note": "attempt 2"
+    },
+    {
+      "at": "2026-12-05T18:41:48.598Z",
+      "step": "review",
+      "event": "waiting for approval",
+      "note": ""
+    },
+    {
+      "at": "2026-12-05T18:41:58.439Z",
+      "step": "review",
+      "event": "approved by you",
+      "note": ""
+    },
+    {
+      "at": "2026-12-05T18:41:58.439Z",
+      "step": "pipeline",
+      "event": "started",
+      "note": "attempt 1"
+    },
+    {
+      "at": "2026-12-05T18:42:01.696Z",
+      "step": "pipeline",
+      "event": "waiting for approval",
+      "note": ""
+    },
+    {
+      "at": "2026-12-05T18:42:04.646Z",
+      "step": "pipeline",
+      "event": "approved by you",
+      "note": ""
+    },
+    {
+      "at": "2026-12-05T18:42:04.646Z",
+      "step": "triage",
+      "event": "started",
+      "note": "attempt 1"
+    },
+    {
+      "at": "2026-12-05T18:42:08.557Z",
+      "step": "triage",
+      "event": "waiting for approval",
+      "note": ""
+    },
+    {
+      "at": "2026-12-05T18:42:10.616Z",
+      "step": "triage",
+      "event": "approved by you",
+      "note": ""
+    },
+    {
+      "at": "2026-12-05T18:42:10.622Z",
+      "step": "triage",
+      "event": "defects published",
+      "note": "BUG-001, BUG-002"
+    }
+  ],
+  "waiting": 0,
+  "status": "done"
+}

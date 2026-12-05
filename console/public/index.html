@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>QA Playbook Console</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%233557d4'/%3E%3Cpath d='M9 11h14M9 16h9M9 21h12' stroke='white' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#runs">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8"/><path d="M9 11h14M9 16h9M9 21h12"/></svg>
+      QA Playbook
+    </a>
+    <nav class="tabs" aria-label="Sections">
+      <a href="#runs" data-tab="runs">Runs <span class="count" id="waiting-count" hidden></span></a>
+      <a href="#workflow" data-tab="workflow">Workflow</a>
+      <a href="#agents" data-tab="agents">Agents</a>
+      <a href="#defects" data-tab="defects">Defects <span class="count neutral" id="defect-count" hidden></span></a>
+    </nav>
+    <div class="pills">
+      <div class="pop-wrap">
+        <button class="pill" id="app-pill" data-action="toggle-pop" data-pop="app-pop" aria-haspopup="true"></button>
+        <div class="pop" id="app-pop" hidden></div>
+      </div>
+      <div class="pop-wrap">
+        <button class="pill" id="claude-pill" data-action="toggle-pop" data-pop="claude-pop" aria-haspopup="true"></button>
+        <div class="pop" id="claude-pop" hidden></div>
+      </div>
+    </div>
+  </header>
+  <main id="main"></main>
+  <div id="modal-root"></div>
+  <div id="toasts" aria-live="polite"></div>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,687 @@
+{
+ "key_counts": {
+  "login.submit": 12,
+  "plp.card.add": 5,
+  "login.email": 4,
+  "app.cart": 1,
+  "pdp.color": 1,
+  "plp.card.image": 1,
+  "help.tooltip": 1,
+  "app.nav.deals": 1,
+  "reg.submit": 2,
+  "cart.checkout": 9,
+  "pdp.qty.input": 1,
+  "app.cartCount": 2,
+  "pdp.add": 11,
+  "login.forgot": 1,
+  "cart.summary.total": 3,
+  "cart.row.remove": 3,
+  "cart.coupon.apply": 2,
+  "co.zip": 2,
+  "co.toShipping": 2,
+  "pdp.review.write": 1,
+  "plp.page.next": 2,
+  "plp.card.name": 2,
+  "pdp.title": 2,
+  "reg.email": 1,
+  "reg.password": 1,
+  "reg.confirm": 1,
+  "plp.card": 9,
+  "app.lang": 1,
+  "cart.row": 2,
+  "cart.row.qty": 1,
+  "acct.addr.default": 1,
+  "acct.set.email": 1,
+  "co.country": 2,
+  "pdp.size": 1,
+  "cart.summary.heading": 1,
+  "pdp.review.text": 1,
+  "co.first": 2,
+  "co.street": 2,
+  "co.placeOrder": 3,
+  "help.faq.q": 1,
+  "app.megamenu.shoes": 1,
+  "acct.save": 3,
+  "acct.order.view": 1,
+  "acct.order.row": 3,
+  "pdp.buy": 2,
+  "login.sso": 1,
+  "co.last": 1,
+  "acct.set.save": 2,
+  "acct.delete": 2,
+  "app.nav.help": 2,
+  "app.nav.products": 3,
+  "co.edit.address": 1,
+  "login.remember": 1,
+  "cart.coupon.input": 1,
+  "app.logout": 1,
+  "reg.fullName": 1,
+  "co.houseNo": 1,
+  "co.pay.frame": 2,
+  "sys.404": 1,
+  "admin.grid.price": 1,
+  "reg.error.email": 1,
+  "app.toast": 2,
+  "login.error": 2,
+  "plp.count": 1,
+  "cart.continue": 1,
+  "co.ship.standard": 1,
+  "pdp.review.helpful": 1,
+  "order.number": 1,
+  "acct.delete.confirm": 2,
+  "wallet.approve": 1,
+  "cart.empty": 1,
+  "admin.bulk.delete": 1,
+  "acct.delete.cancel": 1,
+  "acct.order.cancel": 1,
+  "pdp.review.modal": 1,
+  "app.search.suggestion": 2,
+  "deals.lazy": 1,
+  "deals.hero.cta": 1,
+  "deals.countdown": 1,
+  "deals.carousel": 1,
+  "help.chat": 1,
+  "pay.card": 3,
+  "co.lookup": 2,
+  "pdp.review.close": 1,
+  "wallet.email": 1,
+  "cart.empty.confirm": 1,
+  "acct.photo": 1,
+  "order.invoice": 1,
+  "app.cookie.accept": 1,
+  "co.terms": 1,
+  "plp.card.price": 1,
+  "app.hamburger": 1,
+  "app.search": 2,
+  "help.contact.send": 1,
+  "admin.grid": 1,
+  "admin.grid.cell": 1,
+  "admin.featured": 1,
+  "admin.editor.bold": 1,
+  "admin.chart": 1,
+  "reg.dob.day": 1,
+  "plp.filter.price": 1,
+  "plp.sort": 1,
+  "admin.saveDraft": 1,
+  "admin.publish": 1
+ },
+ "defined": [
+  "acct.addr.default",
+  "acct.addr.delete",
+  "acct.addr.edit",
+  "acct.cancel",
+  "acct.delete",
+  "acct.delete.cancel",
+  "acct.delete.confirm",
+  "acct.delete.type",
+  "acct.email",
+  "acct.name",
+  "acct.order.cancel",
+  "acct.order.invoice",
+  "acct.order.reorder",
+  "acct.order.row",
+  "acct.order.view",
+  "acct.orders.sort",
+  "acct.photo",
+  "acct.photoButton",
+  "acct.save",
+  "acct.set.email",
+  "acct.set.save",
+  "acct.set.sms",
+  "acct.set.theme",
+  "admin.bulk.delete",
+  "admin.chart",
+  "admin.editor",
+  "admin.editor.bold",
+  "admin.export",
+  "admin.featured",
+  "admin.grid",
+  "admin.grid.cell",
+  "admin.grid.filter",
+  "admin.grid.price",
+  "admin.grid.select",
+  "admin.publish",
+  "admin.saveDraft",
+  "app.account",
+  "app.cart",
+  "app.cartCount",
+  "app.cookie.accept",
+  "app.cookie.reject",
+  "app.hamburger",
+  "app.lang",
+  "app.logo",
+  "app.logout",
+  "app.megamenu.shoes",
+  "app.nav.deals",
+  "app.nav.help",
+  "app.nav.products",
+  "app.newsletter.email",
+  "app.newsletter.submit",
+  "app.search",
+  "app.search.suggestion",
+  "app.toast",
+  "cart.checkout",
+  "cart.continue",
+  "cart.coupon.apply",
+  "cart.coupon.input",
+  "cart.coupon.message",
+  "cart.empty",
+  "cart.empty.confirm",
+  "cart.empty.keep",
+  "cart.row",
+  "cart.row.later",
+  "cart.row.name",
+  "cart.row.qty",
+  "cart.row.remove",
+  "cart.row.total",
+  "cart.saved.move",
+  "cart.summary.heading",
+  "cart.summary.shipping",
+  "cart.summary.total",
+  "cart.summary.vat",
+  "co.city",
+  "co.country",
+  "co.edit.address",
+  "co.edit.payment",
+  "co.edit.shipping",
+  "co.first",
+  "co.houseNo",
+  "co.last",
+  "co.lookup",
+  "co.pay.frame",
+  "co.placeOrder",
+  "co.ship.express",
+  "co.ship.pickup",
+  "co.ship.standard",
+  "co.street",
+  "co.terms",
+  "co.toPayment",
+  "co.toReview",
+  "co.toShipping",
+  "co.wallet",
+  "co.zip",
+  "deals.carousel",
+  "deals.carousel.next",
+  "deals.countdown",
+  "deals.feed",
+  "deals.hero.cta",
+  "deals.lazy",
+  "help.chat",
+  "help.contact.email",
+  "help.contact.file",
+  "help.contact.message",
+  "help.contact.name",
+  "help.contact.send",
+  "help.contact.subject",
+  "help.faq.q",
+  "help.tooltip",
+  "login.email",
+  "login.error",
+  "login.forgot",
+  "login.password",
+  "login.register",
+  "login.remember",
+  "login.showPassword",
+  "login.sso",
+  "login.submit",
+  "order.continue",
+  "order.heading",
+  "order.invoice",
+  "order.number",
+  "pay.card",
+  "pay.cvc",
+  "pay.expiry",
+  "pdp.add",
+  "pdp.breadcrumb",
+  "pdp.buy",
+  "pdp.color",
+  "pdp.price",
+  "pdp.qty.dec",
+  "pdp.qty.inc",
+  "pdp.qty.input",
+  "pdp.related.add",
+  "pdp.review.close",
+  "pdp.review.helpful",
+  "pdp.review.modal",
+  "pdp.review.submit",
+  "pdp.review.text",
+  "pdp.review.write",
+  "pdp.size",
+  "pdp.stock",
+  "pdp.tab.description",
+  "pdp.tab.reviews",
+  "pdp.tab.specs",
+  "pdp.thumb",
+  "pdp.title",
+  "pdp.zoom.close",
+  "plp.card",
+  "plp.card.add",
+  "plp.card.image",
+  "plp.card.name",
+  "plp.card.price",
+  "plp.card.wish",
+  "plp.count",
+  "plp.empty",
+  "plp.filter.brand",
+  "plp.filter.category",
+  "plp.filter.clear",
+  "plp.filter.inStock",
+  "plp.filter.price",
+  "plp.page.next",
+  "plp.page.prev",
+  "plp.sort",
+  "plp.view",
+  "reg.confirm",
+  "reg.country",
+  "reg.dob",
+  "reg.dob.day",
+  "reg.email",
+  "reg.error.email",
+  "reg.fullName",
+  "reg.newsletter",
+  "reg.password",
+  "reg.submit",
+  "reg.terms",
+  "sys.404",
+  "sys.500",
+  "sys.expired",
+  "wallet.approve",
+  "wallet.email",
+  "wallet.next"
+ ],
+ "per_key_ids": {
+  "login.submit": [
+   "A01",
+   "A02",
+   "A03",
+   "A04",
+   "A06",
+   "T01",
+   "S01",
+   "N06",
+   "N08",
+   "N14",
+   "E10",
+   "G01"
+  ],
+  "plp.card.add": [
+   "A05",
+   "T07",
+   "S06",
+   "N04",
+   "G04"
+  ],
+  "login.email": [
+   "A07",
+   "A08",
+   "A09",
+   "T08"
+  ],
+  "app.cart": [
+   "A10"
+  ],
+  "pdp.color": [
+   "A11"
+  ],
+  "plp.card.image": [
+   "A12"
+  ],
+  "help.tooltip": [
+   "A13"
+  ],
+  "app.nav.deals": [
+   "A14"
+  ],
+  "reg.submit": [
+   "A15",
+   "O05"
+  ],
+  "cart.checkout": [
+   "A16",
+   "T07",
+   "S04",
+   "R01",
+   "N12",
+   "B02",
+   "W03",
+   "W04",
+   "E04"
+  ],
+  "pdp.qty.input": [
+   "A17"
+  ],
+  "app.cartCount": [
+   "A18",
+   "W11"
+  ],
+  "pdp.add": [
+   "T02",
+   "T03",
+   "T05",
+   "T07",
+   "N05",
+   "B03",
+   "B13",
+   "W08",
+   "F01",
+   "E05",
+   "G03"
+  ],
+  "login.forgot": [
+   "T04"
+  ],
+  "cart.summary.total": [
+   "T06",
+   "B01",
+   "L02"
+  ],
+  "cart.row.remove": [
+   "T07",
+   "S07",
+   "W06"
+  ],
+  "cart.coupon.apply": [
+   "T07",
+   "X03"
+  ],
+  "co.zip": [
+   "T09",
+   "R08"
+  ],
+  "co.toShipping": [
+   "T10",
+   "R08"
+  ],
+  "pdp.review.write": [
+   "T11"
+  ],
+  "plp.page.next": [
+   "T12",
+   "X09"
+  ],
+  "plp.card.name": [
+   "T13",
+   "S06"
+  ],
+  "pdp.title": [
+   "T13",
+   "E06"
+  ],
+  "reg.email": [
+   "S02"
+  ],
+  "reg.password": [
+   "S02"
+  ],
+  "reg.confirm": [
+   "S02"
+  ],
+  "plp.card": [
+   "S03",
+   "S06",
+   "S09",
+   "B07",
+   "W01",
+   "W02",
+   "F05",
+   "E01",
+   "G07"
+  ],
+  "app.lang": [
+   "S05"
+  ],
+  "cart.row": [
+   "S07",
+   "F04"
+  ],
+  "cart.row.qty": [
+   "S07"
+  ],
+  "acct.addr.default": [
+   "R02"
+  ],
+  "acct.set.email": [
+   "R03"
+  ],
+  "co.country": [
+   "R04",
+   "C05"
+  ],
+  "pdp.size": [
+   "R05"
+  ],
+  "cart.summary.heading": [
+   "R06"
+  ],
+  "pdp.review.text": [
+   "R07"
+  ],
+  "co.first": [
+   "R08",
+   "N07"
+  ],
+  "co.street": [
+   "R08",
+   "X06"
+  ],
+  "co.placeOrder": [
+   "R08",
+   "D01",
+   "O04"
+  ],
+  "help.faq.q": [
+   "R09"
+  ],
+  "app.megamenu.shoes": [
+   "R10"
+  ],
+  "acct.save": [
+   "N01",
+   "B11",
+   "G02"
+  ],
+  "acct.order.view": [
+   "N02"
+  ],
+  "acct.order.row": [
+   "N03",
+   "L03",
+   "V04"
+  ],
+  "pdp.buy": [
+   "N05",
+   "X02"
+  ],
+  "login.sso": [
+   "N06"
+  ],
+  "co.last": [
+   "N07"
+  ],
+  "acct.set.save": [
+   "N09",
+   "V05"
+  ],
+  "acct.delete": [
+   "N09",
+   "D02"
+  ],
+  "app.nav.help": [
+   "N10",
+   "C10"
+  ],
+  "app.nav.products": [
+   "N11",
+   "V01",
+   "V02"
+  ],
+  "co.edit.address": [
+   "N13"
+  ],
+  "login.remember": [
+   "X01"
+  ],
+  "cart.coupon.input": [
+   "X03"
+  ],
+  "app.logout": [
+   "X04"
+  ],
+  "reg.fullName": [
+   "X05"
+  ],
+  "co.houseNo": [
+   "X06"
+  ],
+  "co.pay.frame": [
+   "X07",
+   "C02"
+  ],
+  "sys.404": [
+   "X08"
+  ],
+  "admin.grid.price": [
+   "X10"
+  ],
+  "reg.error.email": [
+   "B04"
+  ],
+  "app.toast": [
+   "B05",
+   "W10"
+  ],
+  "login.error": [
+   "B06",
+   "E09"
+  ],
+  "plp.count": [
+   "B07"
+  ],
+  "cart.continue": [
+   "B08"
+  ],
+  "co.ship.standard": [
+   "B09"
+  ],
+  "pdp.review.helpful": [
+   "B10"
+  ],
+  "order.number": [
+   "B12"
+  ],
+  "acct.delete.confirm": [
+   "D03",
+   "D07"
+  ],
+  "wallet.approve": [
+   "D04"
+  ],
+  "cart.empty": [
+   "D05"
+  ],
+  "admin.bulk.delete": [
+   "D06"
+  ],
+  "acct.delete.cancel": [
+   "D07"
+  ],
+  "acct.order.cancel": [
+   "D08"
+  ],
+  "pdp.review.modal": [
+   "W05"
+  ],
+  "app.search.suggestion": [
+   "W07",
+   "C07"
+  ],
+  "deals.lazy": [
+   "W09"
+  ],
+  "deals.hero.cta": [
+   "F02"
+  ],
+  "deals.countdown": [
+   "F03"
+  ],
+  "deals.carousel": [
+   "F06"
+  ],
+  "help.chat": [
+   "E07"
+  ],
+  "pay.card": [
+   "E08",
+   "C01",
+   "C03"
+  ],
+  "co.lookup": [
+   "C04",
+   "C06"
+  ],
+  "pdp.review.close": [
+   "C08"
+  ],
+  "wallet.email": [
+   "C09"
+  ],
+  "cart.empty.confirm": [
+   "C11"
+  ],
+  "acct.photo": [
+   "C13"
+  ],
+  "order.invoice": [
+   "C14"
+  ],
+  "app.cookie.accept": [
+   "O01"
+  ],
+  "co.terms": [
+   "O03"
+  ],
+  "plp.card.price": [
+   "L02"
+  ],
+  "app.hamburger": [
+   "V01"
+  ],
+  "app.search": [
+   "G05",
+   "Q09"
+  ],
+  "help.contact.send": [
+   "G06"
+  ],
+  "admin.grid": [
+   "Q01"
+  ],
+  "admin.grid.cell": [
+   "Q02"
+  ],
+  "admin.featured": [
+   "Q03"
+  ],
+  "admin.editor.bold": [
+   "Q04"
+  ],
+  "admin.chart": [
+   "Q05"
+  ],
+  "reg.dob.day": [
+   "Q06"
+  ],
+  "plp.filter.price": [
+   "Q07"
+  ],
+  "plp.sort": [
+   "Q08"
+  ],
+  "admin.saveDraft": [
+   "Q10"
+  ],
+  "admin.publish": [
+   "Q10"
+  ]
+ }
+}

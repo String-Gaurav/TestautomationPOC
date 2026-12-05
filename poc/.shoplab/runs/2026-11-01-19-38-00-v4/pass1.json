@@ -1,0 +1,1574 @@
+{
+  "status": "failed",
+  "tests": [
+    {
+      "title": "J01 Log in",
+      "file": "tests/generated/j01-log-in.spec.ts",
+      "repeat": 0,
+      "status": "passed",
+      "error": null,
+      "steps": [
+        {
+          "key": "getByTestId('login-email')",
+          "page": "/login",
+          "action": "fill",
+          "fp": {
+            "tag": "input",
+            "role": "textbox",
+            "name": "Email",
+            "nearText": "",
+            "text": "",
+            "id": "email",
+            "classes": [],
+            "testid": "login-email",
+            "attrs": {
+              "name": "email",
+              "type": "email",
+              "placeholder": "you@example.com",
+              "href": ""
+            },
+            "label": "Email",
+            "card": "",
+            "cardSel": "",
+            "container": "form:login-form",
+            "prev": "Email",
+            "next": "",
+            "parent": "div.field",
+            "path": "main>form>div>input",
+            "visible": true,
+            "_gt": "login.email"
+          },
+          "usedFix": null,
+          "slowMs": null
+        },
+        {
+          "key": "getByTestId('login-password')",
+          "page": "/login",
+          "action": "fill",
+          "fp": {
+            "tag": "input",
+            "role": "textbox",
+            "name": "Password",
+            "nearText": "",
+            "text": "",
+            "id": "password",
+            "classes": [],
+            "testid": "login-password",
+            "attrs": {
+              "name": "password",
+              "type": "password",
+              "placeholder": "",
+              "href": ""
+            },
+            "label": "Password",
+            "card": "",
+            "cardSel": "",
+            "container": "form:login-form",
+            "prev": "Password",
+            "next": "",
+            "parent": "div.field",
+            "path": "main>form>div>input",
+            "visible": true,
+            "_gt": "login.password"
+          },
+          "usedFix": null,
+          "slowMs": null
+        },
+        {
+          "key": "getByTestId('login-submit')",
+          "page": "/login",
+          "action": "click",
+          "fp": {
+            "tag": "button",
+            "role": "button",
+            "name": "Log in",
+            "nearText": "",
+            "text": "Log in",
+            "id": "login-btn",
+            "classes": [
+              "btn",
+              "btn-primary",
+              "btn-lg"
+            ],
+            "testid": "login-submit",
+            "attrs": {
+              "name": "",
+              "type": "submit",
+              "placeholder": "",
+              "href": ""
+            },
+            "label": "",
+            "card": "",
+            "cardSel": "",
+            "container": "form:login-form",
+            "prev": "Continue with SSO",
+            "next": "",
+            "parent": "div.form-actions",
+            "path": "main>form>div>button",
+            "visible": true,
+            "_gt": "login.submit"
+          },
+          "usedFix": null,
+          "slowMs": null
+        }
+      ],
+      "evidence": [],
+      "redirects": [],
+      "shot": null
+    },
+    {
+      "title": "J02 Add a product to the cart",
+      "file": "tests/generated/j02-add-a-product-to-the-cart.spec.ts",
+      "repeat": 0,
+      "status": "passed",
+      "error": null,
+      "steps": [
+        {
+          "key": "locator('article.product-card').filter({ has: getByRole('heading', { name: 'Trail Runner 2', exact: true }) }).getByRole('button', { name: 'Add to cart', exact: true })",
+          "page": "/products",
+          "action": "click",
+          "fp": {
+            "tag": "button",
+            "role": "button",
+            "name": "Add to cart",
+            "nearText": "",
+            "text": "Add to cart",
+            "id": "",
+            "classes": [
+              "btn",
+              "add-to-cart"
+            ],
+            "testid": "",
+            "attrs": {
+              "name": "",
+              "type": "",
+              "placeholder": "",
+              "href": ""
+            },
+            "label": "",
+            "card": "Trail Runner 2",
+            "cardSel": "article.product-card",
+            "container": "article:Trail Runner 2",
+            "prev": "€50.00",
+            "next": "",
+            "parent": "article.product-card",
+            "path": "main>div>article>button",
+            "visible": true,
+            "_gt": "plp.card.add[TR2]"
+          },
+          "usedFix": null,
+          "slowMs": 3845
+        }
+      ],
+      "evidence": [],
+      "redirects": [],
+      "shot": null
+    },
+    {
+      "title": "J03 Cart total",
+      "file": "tests/generated/j03-cart-total.spec.ts",
+      "repeat": 0,
+      "status": "failed",
+      "error": "Error: expect(locator).toHaveText(expected) failed",
+      "steps": [],
+      "evidence": [],
+      "redirects": [
+        {
+          "from": "/cart",
+          "to": "/login"
+        }
+      ],
+      "shot": null
+    },
+    {
+      "title": "J04 Go to checkout",
+      "file": "tests/generated/j04-go-to-checkout.spec.ts",
+      "repeat": 0,
+      "status": "failed",
+      "error": "Error: [shoplab] element not found: getByTestId('checkout') on /login",
+      "steps": [],
+      "evidence": [
+        {
+          "key": "getByTestId('checkout')",
+          "page": "/login",
+          "action": "click",
+          "reason": "not-found",
+          "url": "http://localhost:4100/login?expired=1",
+          "usedFix": null,
+          "candidates": [
+            {
+              "tag": "a",
+              "role": "link",
+              "name": "ShopLab",
+              "nearText": "",
+              "text": "ShopLab",
+              "id": "",
+              "classes": [
+                "logo"
+              ],
+              "testid": "",
+              "attrs": {
+                "name": "",
+                "type": "",
+                "placeholder": "",
+                "href": "/products"
+              },
+              "label": "",
+              "card": "",
+              "cardSel": "",
+              "container": "",
+              "prev": "",
+              "next": "Products",
+              "parent": "header.",
+              "path": "header>a",
+              "visible": true,
+              "_gt": "app.logo"
+            },
+            {
+              "tag": "a",
+              "role": "link",
+              "name": "Products",
+              "nearText": "",
+              "text": "Products",
+              "id": "",
+              "classes": [
+                "nav-link"
+              ],
+              "testid": "",
+              "attrs": {
+                "name": "",
+                "type": "",
+                "placeholder": "",
+                "href": "/products"
+              },
+              "label": "",
+              "card": "",
+              "cardSel": "",
+              "container": "",
+              "prev": "ShopLab",
+              "next": "Cart 0",
+              "parent": "header.",
+              "path": "header>a",
+              "visible": true,
+              "_gt": "app.nav.products"
+            },
+            {
+              "tag": "a",
+              "role": "link",
+              "name": "Cart Items in cart",
+              "nearText": "",
+              "text": "Cart 0",
+              "id": "",
+              "classes": [
+                "nav-link"
+              ],
+              "testid": "",
+              "attrs": {
+                "name": "",
+                "type": "",
+                "placeholder": "",
+                "href": "/cart"
+              },
+              "label": "",
+              "card": "",
+              "cardSel": "",
+              "container": "",
+              "prev": "Products",
+              "next": "My account",
+              "parent": "header.",
+              "path": "header>a",
+              "visible": true,
+              "_gt": "app.nav.cart"
+            },
+            {
+              "tag": "span",
+              "role": "generic",
+              "name": "Items in cart",
+              "nearText": "",
+              "text": "0",
+              "id": "",
+              "classes": [
+                "badge"
+              ],
+              "testid": "cart-count",
+              "attrs": {
+                "name": "",
+                "type": "",
+                "placeholder": "",
+                "href": ""
+              },
+              "label": "",
+              "card": "",
+              "cardSel": "",
+              "container": "",
+              "prev": "",
+              "next": "",
+              "parent": "a.nav-link",
+              "path": "header>a>span",
+              "visible": true,
+              "_gt": "app.cartCount"
+            },
+            {
+              "tag": "span",
+              "role": "generic",
+              "name": "My account",
+              "nearText": "",
+              "text": "My account",
+              "id": "account-slot",
+              "classes": [],
+              "testid": "",
+              "attrs": {
+                "name": "",
+                "type": "",
+                "placeholder": "",
+                "href": ""
+              },
+              "label": "",
+              "card": "",
+              "cardSel": "",
+              "container": "",
+              "prev": "Cart 0",
+              "next": "release v4",
+              "parent": "header.",
+              "path": "header>span",
+              "visible": true,
+              "_gt": ""
+            },
+            {
+              "tag": "a",
+              "role": "link",
+              "name": "My account",
+              "nearText": "",
+              "text": "My account",
+              "id": "",
+              "classes": [
+                "header-link"
+              ],
+              "testid": "",
+              "attrs": {
+                "name": "",
+                "type": "",
+                "placeholder": "",
+                "href": "/login"
+              },
+              "label": "",
+              "card": "",
+              "cardSel": "",
+              "container": "",
+              "prev": "",
+              "next": "",
+              "parent": "span.",
+              "path": "header>span>a",
+              "visible": true,
+              "_gt": "app.myAccount"
+            },
+            {
+              "tag": "span",
+              "role": "generic",
+              "name": "release v4",
+              "nearText": "",
+              "text": "release v4",
+              "id": "",
+              "classes": [
+                "release"
+              ],
+              "testid": "",
+              "attrs": {
+                "name": "",
+                "type": "",
+                "placeholder": "",
+                "href": ""
+              },
+              "label": "",
+              "card": "",
+              "cardSel": "",
+              "container": "",
+              "prev": "My account",
+              "next": "",
+              "parent": "header.",
+              "path": "header>span",
+              "visible": true,
+              "_gt": ""
+            },
+            {
+              "tag": "h1",
+              "role": "heading",
+              "name": "Log in",
+              "nearText": "",
+              "text": "Log in",
+              "id": "",
+              "classes": [],
+              "testid": "",
+              "attrs": {
+                "name": "",
+                "type": "",
+                "placeholder": "",
+                "href": ""
+              },
+              "label": "",
+              "card": "",
+              "cardSel": "",
+              "container": "",
+              "prev": "",
+              "next": "Your session expired. Please log in again.",
+              "parent": "main.",
+              "path": "main>h1",
+              "visible": true,
+              "_gt": "login.heading"
+            },
+            {
+              "tag": "p",
+              "role": "alert",
+              "name": "Your session expired. Please log in again.",
+              "nearText": "",
+              "text": "Your session expired. Please log in again.",
+              "id": "",
+              "classes": [],
+              "testid": "",
+              "attrs": {
+                "name": "",
+                "type": "",
+                "placeholder": "",
+                "href": ""
+              },
+              "label": "",
+              "card": "",
+              "cardSel": "",
+              "container": "",
+              "prev": "Log in",
+              "next": "Email Password Remember me Continue with SSO Log in",
+              "parent": "main.",
+              "path": "main>p",
+              "visible": true,
+              "_gt": "sys.expired"
+            },
+            {
+              "tag": "label",
+              "role": "generic",
+              "name": "Email",
+              "nearText": "",
+              "text": "Email",
+              "id": "",
+              "classes": [],
+              "testid": "",
+              "attrs": {
+                "name": "",
+                "type": "",
+                "placeholder": "",
+                "href": ""
+              },
+              "label": "",
+              "card": "",
+              "cardSel": "",
+              "container": "form:login-form",
+              "prev": "",
+              "next": "",
+              "parent": "div.field",
+              "path": "main>form>div>label",
+              "visible": true,
+              "_gt": ""
+            },
+            {
+              "tag": "input",
+              "role": "textbox",
+              "name": "Email",
+              "nearText": "",
+              "text": "",
+              "id": "email",
+              "classes": [],
+              "testid": "login-email",
+              "attrs": {
+                "name": "email",
+                "type": "email",
+                "placeholder": "you@example.com",
+                "href": ""
+              },
+              "label": "Email",
+              "card": "",
+              "cardSel": "",
+              "container": "form:login-form",
+              "prev": "Email",
+              "next": "",
+              "parent": "div.field",
+              "path": "main>form>div>input",
+              "visible": true,
+              "_gt": "login.email"
+            },
+            {
+              "tag": "label",
+              "role": "generic",
+              "name": "Password",
+              "nearText": "",
+              "text": "Password",
+              "id": "",
+              "classes": [],
+              "testid": "",
+              "attrs": {
+                "name": "",
+                "type": "",
+                "placeholder": "",
+                "href": ""
+              },
+              "label": "",
+              "card": "",
+              "cardSel": "",
+              "container": "form:login-form",
+              "prev": "",
+              "next": "",
+              "parent": "div.field",
+              "path": "main>form>div>label",
+              "visible": true,
+              "_gt": ""
+            },
+            {
+              "tag": "input",
+              "role": "textbox",
+              "name": "Password",
+              "nearText": "",
+              "text": "",
+              "id": "password",
+              "classes": [],
+              "testid": "login-password",
+              "attrs": {
+                "name": "password",
+                "type": "password",
+                "placeholder": "",
+                "href": ""
+              },
+              "label": "Password",
+              "card": "",
+              "cardSel": "",
+              "container": "form:login-form",
+              "prev": "Password",
+              "next": "",
+              "parent": "div.field",
+              "path": "main>form>div>input",
+              "visible": true,
+              "_gt": "login.password"
+            },
+            {
+              "tag": "input",
+              "role": "checkbox",
+              "name": "Remember me",
+              "nearText": "",
+              "text": "",
+              "id": "remember",
+              "classes": [],
+              "testid": "",
+              "attrs": {
+                "name": "",
+                "type": "checkbox",
+                "placeholder": "",
+                "href": ""
+              },
+              "label": "Remember me",
+              "card": "",
+              "cardSel": "",
+              "container": "form:login-form",
+              "prev": "",
+              "next": "Remember me",
+              "parent": "div.field-inline",
+              "path": "main>form>div>input",
+              "visible": true,
+              "_gt": "login.remember"
+            },
+            {
+              "tag": "label",
+              "role": "generic",
+              "name": "Remember me",
+              "nearText": "",
+              "text": "Remember me",
+              "id": "",
+              "classes": [],
+              "testid": "",
+              "attrs": {
+                "name": "",
+                "type": "",
+                "placeholder": "",
+                "href": ""
+              },
+              "label": "",
+              "card": "",
+              "cardSel": "",
+              "container": "form:login-form",
+              "prev": "",
+              "next": "",
+              "parent": "div.field-inline",
+              "path": "main>form>div>label",
+              "visible": true,
+              "_gt": ""
+            },
+            {
+              "tag": "button",
+              "role": "button",
+              "name": "Continue with SSO",
+              "nearText": "",
+              "text": "Continue with SSO",
+              "id": "",
+              "classes": [
+                "btn",
+                "btn-secondary"
+              ],
+              "testid": "login-sso",
+              "attrs": {
+                "name": "",
+                "type": "button",
+                "placeholder": "",
+                "href": ""
+              },
+              "label": "",
+              "card": "",
+              "cardSel": "",
+              "container": "form:login-form",
+              "prev": "",
+              "next": "Log in",
+              "parent": "div.form-actions",
+              "path": "main>form>div>button",
+              "visible": true,
+              "_gt": "login.sso"
+            },
+            {
+              "tag": "button",
+              "role": "button",
+              "name": "Log in",
+              "nearText": "",
+              "text": "Log in",
+              "id": "login-btn",
+              "classes": [
+                "btn",
+                "btn-primary",
+                "btn-lg"
+              ],
+              "testid": "login-submit",
+              "attrs": {
+                "name": "",
+                "type": "submit",
+                "placeholder": "",
+                "href": ""
+              },
+              "label": "",
+              "card": "",
+              "cardSel": "",
+              "container": "form:login-form",
+              "prev": "Continue with SSO",
+              "next": "",
+              "parent": "div.form-actions",
+              "path": "main>form>div>button",
+              "visible": true,
+              "_gt": "login.submit"
+            },
+            {
+              "tag": "div",
+              "role": "alert",
+              "name": "",
+              "nearText": "",
+              "text": "",
+              "id": "",
+              "classes": [
+                "form-error"
+              ],
+              "testid": "login-error",
+              "attrs": {
+                "name": "",
+                "type": "",
+                "placeholder": "",
+                "href": ""
+              },
+              "label": "",
+              "card": "",
+              "cardSel": "",
+              "container": "form:login-form",
+              "prev": "Continue with SSO Log in",
+              "next": "",
+              "parent": "form.",
+              "path": "main>form>div",
+              "visible": false,
+              "_gt": "login.error"
+            }
+          ]
+        }
+      ],
+      "redirects": [
+        {
+          "from": "/cart",
+          "to": "/login"
+        }
+      ],
+      "shot": ".shoplab/runs/2026-11-01-19-38-00-v4/shots/pass1-d9214061a38678b8822d-cddfdb86ae630114c7ca-0.png"
+    },
+    {
+      "title": "J05 Empty the cart",
+      "file": "tests/generated/j05-empty-the-cart.spec.ts",
+      "repeat": 0,
+      "status": "failed",
+      "error": "Error: [shoplab] element not found: getByTestId('empty-cart') on /login",
+      "steps": [],
+      "evidence": [
+        {
+          "key": "getByTestId('empty-cart')",
+          "page": "/login",
+          "action": "click",
+          "reason": "not-found",
+          "url": "http://localhost:4100/login?expired=1",
+          "usedFix": null,
+          "candidates": [
+            {
+              "tag": "a",
+              "role": "link",
+              "name": "ShopLab",
+              "nearText": "",
+              "text": "ShopLab",
+              "id": "",
+              "classes": [
+                "logo"
+              ],
+              "testid": "",
+              "attrs": {
+                "name": "",
+                "type": "",
+                "placeholder": "",
+                "href": "/products"
+              },
+              "label": "",
+              "card": "",
+              "cardSel": "",
+              "container": "",
+              "prev": "",
+              "next": "Products",
+              "parent": "header.",
+              "path": "header>a",
+              "visible": true,
+              "_gt": "app.logo"
+            },
+            {
+              "tag": "a",
+              "role": "link",
+              "name": "Products",
+              "nearText": "",
+              "text": "Products",
+              "id": "",
+              "classes": [
+                "nav-link"
+              ],
+              "testid": "",
+              "attrs": {
+                "name": "",
+                "type": "",
+                "placeholder": "",
+                "href": "/products"
+              },
+              "label": "",
+              "card": "",
+              "cardSel": "",
+              "container": "",
+              "prev": "ShopLab",
+              "next": "Cart 0",
+              "parent": "header.",
+              "path": "header>a",
+              "visible": true,
+              "_gt": "app.nav.products"
+            },
+            {
+              "tag": "a",
+              "role": "link",
+              "name": "Cart Items in cart",
+              "nearText": "",
+              "text": "Cart 0",
+              "id": "",
+              "classes": [
+                "nav-link"
+              ],
+              "testid": "",
+              "attrs": {
+                "name": "",
+                "type": "",
+                "placeholder": "",
+                "href": "/cart"
+              },
+              "label": "",
+              "card": "",
+              "cardSel": "",
+              "container": "",
+              "prev": "Products",
+              "next": "My account",
+              "parent": "header.",
+              "path": "header>a",
+              "visible": true,
+              "_gt": "app.nav.cart"
+            },
+            {
+              "tag": "span",
+              "role": "generic",
+              "name": "Items in cart",
+              "nearText": "",
+              "text": "0",
+              "id": "",
+              "classes": [
+                "badge"
+              ],
+              "testid": "cart-count",
+              "attrs": {
+                "name": "",
+                "type": "",
+                "placeholder": "",
+                "href": ""
+              },
+              "label": "",
+              "card": "",
+              "cardSel": "",
+              "container": "",
+              "prev": "",
+              "next": "",
+              "parent": "a.nav-link",
+              "path": "header>a>span",
+              "visible": true,
+              "_gt": "app.cartCount"
+            },
+            {
+              "tag": "span",
+              "role": "generic",
+              "name": "My account",
+              "nearText": "",
+              "text": "My account",
+              "id": "account-slot",
+              "classes": [],
+              "testid": "",
+              "attrs": {
+                "name": "",
+                "type": "",
+                "placeholder": "",
+                "href": ""
+              },
+              "label": "",
+              "card": "",
+              "cardSel": "",
+              "container": "",
+              "prev": "Cart 0",
+              "next": "release v4",
+              "parent": "header.",
+              "path": "header>span",
+              "visible": true,
+              "_gt": ""
+            },
+            {
+              "tag": "a",
+              "role": "link",
+              "name": "My account",
+              "nearText": "",
+              "text": "My account",
+              "id": "",
+              "classes": [
+                "header-link"
+              ],
+              "testid": "",
+              "attrs": {
+                "name": "",
+                "type": "",
+                "placeholder": "",
+                "href": "/login"
+              },
+              "label": "",
+              "card": "",
+              "cardSel": "",
+              "container": "",
+              "prev": "",
+              "next": "",
+              "parent": "span.",
+              "path": "header>span>a",
+              "visible": true,
+              "_gt": "app.myAccount"
+            },
+            {
+              "tag": "span",
+              "role": "generic",
+              "name": "release v4",
+              "nearText": "",
+              "text": "release v4",
+              "id": "",
+              "classes": [
+                "release"
+              ],
+              "testid": "",
+              "attrs": {
+                "name": "",
+                "type": "",
+                "placeholder": "",
+                "href": ""
+              },
+              "label": "",
+              "card": "",
+              "cardSel": "",
+              "container": "",
+              "prev": "My account",
+              "next": "",
+              "parent": "header.",
+              "path": "header>span",
+              "visible": true,
+              "_gt": ""
+            },
+            {
+              "tag": "h1",
+              "role": "heading",
+              "name": "Log in",
+              "nearText": "",
+              "text": "Log in",
+              "id": "",
+              "classes": [],
+              "testid": "",
+              "attrs": {
+                "name": "",
+                "type": "",
+                "placeholder": "",
+                "href": ""
+              },
+              "label": "",
+              "card": "",
+              "cardSel": "",
+              "container": "",
+              "prev": "",
+              "next": "Your session expired. Please log in again.",
+              "parent": "main.",
+              "path": "main>h1",
+              "visible": true,
+              "_gt": "login.heading"
+            },
+            {
+              "tag": "p",
+              "role": "alert",
+              "name": "Your session expired. Please log in again.",
+              "nearText": "",
+              "text": "Your session expired. Please log in again.",
+              "id": "",
+              "classes": [],
+              "testid": "",
+              "attrs": {
+                "name": "",
+                "type": "",
+                "placeholder": "",
+                "href": ""
+              },
+              "label": "",
+              "card": "",
+              "cardSel": "",
+              "container": "",
+              "prev": "Log in",
+              "next": "Email Password Remember me Continue with SSO Log in",
+              "parent": "main.",
+              "path": "main>p",
+              "visible": true,
+              "_gt": "sys.expired"
+            },
+            {
+              "tag": "label",
+              "role": "generic",
+              "name": "Email",
+              "nearText": "",
+              "text": "Email",
+              "id": "",
+              "classes": [],
+              "testid": "",
+              "attrs": {
+                "name": "",
+                "type": "",
+                "placeholder": "",
+                "href": ""
+              },
+              "label": "",
+              "card": "",
+              "cardSel": "",
+              "container": "form:login-form",
+              "prev": "",
+              "next": "",
+              "parent": "div.field",
+              "path": "main>form>div>label",
+              "visible": true,
+              "_gt": ""
+            },
+            {
+              "tag": "input",
+              "role": "textbox",
+              "name": "Email",
+              "nearText": "",
+              "text": "",
+              "id": "email",
+              "classes": [],
+              "testid": "login-email",
+              "attrs": {
+                "name": "email",
+                "type": "email",
+                "placeholder": "you@example.com",
+                "href": ""
+              },
+              "label": "Email",
+              "card": "",
+              "cardSel": "",
+              "container": "form:login-form",
+              "prev": "Email",
+              "next": "",
+              "parent": "div.field",
+              "path": "main>form>div>input",
+              "visible": true,
+              "_gt": "login.email"
+            },
+            {
+              "tag": "label",
+              "role": "generic",
+              "name": "Password",
+              "nearText": "",
+              "text": "Password",
+              "id": "",
+              "classes": [],
+              "testid": "",
+              "attrs": {
+                "name": "",
+                "type": "",
+                "placeholder": "",
+                "href": ""
+              },
+              "label": "",
+              "card": "",
+              "cardSel": "",
+              "container": "form:login-form",
+              "prev": "",
+              "next": "",
+              "parent": "div.field",
+              "path": "main>form>div>label",
+              "visible": true,
+              "_gt": ""
+            },
+            {
+              "tag": "input",
+              "role": "textbox",
+              "name": "Password",
+              "nearText": "",
+              "text": "",
+              "id": "password",
+              "classes": [],
+              "testid": "login-password",
+              "attrs": {
+                "name": "password",
+                "type": "password",
+                "placeholder": "",
+                "href": ""
+              },
+              "label": "Password",
+              "card": "",
+              "cardSel": "",
+              "container": "form:login-form",
+              "prev": "Password",
+              "next": "",
+              "parent": "div.field",
+              "path": "main>form>div>input",
+              "visible": true,
+              "_gt": "login.password"
+            },
+            {
+              "tag": "input",
+              "role": "checkbox",
+              "name": "Remember me",
+              "nearText": "",
+              "text": "",
+              "id": "remember",
+              "classes": [],
+              "testid": "",
+              "attrs": {
+                "name": "",
+                "type": "checkbox",
+                "placeholder": "",
+                "href": ""
+              },
+              "label": "Remember me",
+              "card": "",
+              "cardSel": "",
+              "container": "form:login-form",
+              "prev": "",
+              "next": "Remember me",
+              "parent": "div.field-inline",
+              "path": "main>form>div>input",
+              "visible": true,
+              "_gt": "login.remember"
+            },
+            {
+              "tag": "label",
+              "role": "generic",
+              "name": "Remember me",
+              "nearText": "",
+              "text": "Remember me",
+              "id": "",
+              "classes": [],
+              "testid": "",
+              "attrs": {
+                "name": "",
+                "type": "",
+                "placeholder": "",
+                "href": ""
+              },
+              "label": "",
+              "card": "",
+              "cardSel": "",
+              "container": "form:login-form",
+              "prev": "",
+              "next": "",
+              "parent": "div.field-inline",
+              "path": "main>form>div>label",
+              "visible": true,
+              "_gt": ""
+            },
+            {
+              "tag": "button",
+              "role": "button",
+              "name": "Continue with SSO",
+              "nearText": "",
+              "text": "Continue with SSO",
+              "id": "",
+              "classes": [
+                "btn",
+                "btn-secondary"
+              ],
+              "testid": "login-sso",
+              "attrs": {
+                "name": "",
+                "type": "button",
+                "placeholder": "",
+                "href": ""
+              },
+              "label": "",
+              "card": "",
+              "cardSel": "",
+              "container": "form:login-form",
+              "prev": "",
+              "next": "Log in",
+              "parent": "div.form-actions",
+              "path": "main>form>div>button",
+              "visible": true,
+              "_gt": "login.sso"
+            },
+            {
+              "tag": "button",
+              "role": "button",
+              "name": "Log in",
+              "nearText": "",
+              "text": "Log in",
+              "id": "login-btn",
+              "classes": [
+                "btn",
+                "btn-primary",
+                "btn-lg"
+              ],
+              "testid": "login-submit",
+              "attrs": {
+                "name": "",
+                "type": "submit",
+                "placeholder": "",
+                "href": ""
+              },
+              "label": "",
+              "card": "",
+              "cardSel": "",
+              "container": "form:login-form",
+              "prev": "Continue with SSO",
+              "next": "",
+              "parent": "div.form-actions",
+              "path": "main>form>div>button",
+              "visible": true,
+              "_gt": "login.submit"
+            },
+            {
+              "tag": "div",
+              "role": "alert",
+              "name": "",
+              "nearText": "",
+              "text": "",
+              "id": "",
+              "classes": [
+                "form-error"
+              ],
+              "testid": "login-error",
+              "attrs": {
+                "name": "",
+                "type": "",
+                "placeholder": "",
+                "href": ""
+              },
+              "label": "",
+              "card": "",
+              "cardSel": "",
+              "container": "form:login-form",
+              "prev": "Continue with SSO Log in",
+              "next": "",
+              "parent": "form.",
+              "path": "main>form>div",
+              "visible": false,
+              "_gt": "login.error"
+            }
+          ]
+        }
+      ],
+      "redirects": [
+        {
+          "from": "/cart",
+          "to": "/login"
+        }
+      ],
+      "shot": ".shoplab/runs/2026-11-01-19-38-00-v4/shots/pass1-c145cf35c34672eb881a-3ec726fe097d8d09da90-0.png"
+    },
+    {
+      "title": "J06 Wrong password shows an error",
+      "file": "tests/generated/j06-wrong-password-shows-an-error.spec.ts",
+      "repeat": 0,
+      "status": "failed",
+      "error": "Error: expect(locator).toBeVisible() failed",
+      "steps": [
+        {
+          "key": "getByTestId('login-email')",
+          "page": "/login",
+          "action": "fill",
+          "fp": {
+            "tag": "input",
+            "role": "textbox",
+            "name": "Email",
+            "nearText": "",
+            "text": "",
+            "id": "email",
+            "classes": [],
+            "testid": "login-email",
+            "attrs": {
+              "name": "email",
+              "type": "email",
+              "placeholder": "you@example.com",
+              "href": ""
+            },
+            "label": "Email",
+            "card": "",
+            "cardSel": "",
+            "container": "form:login-form",
+            "prev": "Email",
+            "next": "",
+            "parent": "div.field",
+            "path": "main>form>div>input",
+            "visible": true,
+            "_gt": "login.email"
+          },
+          "usedFix": null,
+          "slowMs": null
+        },
+        {
+          "key": "getByTestId('login-password')",
+          "page": "/login",
+          "action": "fill",
+          "fp": {
+            "tag": "input",
+            "role": "textbox",
+            "name": "Password",
+            "nearText": "",
+            "text": "",
+            "id": "password",
+            "classes": [],
+            "testid": "login-password",
+            "attrs": {
+              "name": "password",
+              "type": "password",
+              "placeholder": "",
+              "href": ""
+            },
+            "label": "Password",
+            "card": "",
+            "cardSel": "",
+            "container": "form:login-form",
+            "prev": "Password",
+            "next": "",
+            "parent": "div.field",
+            "path": "main>form>div>input",
+            "visible": true,
+            "_gt": "login.password"
+          },
+          "usedFix": null,
+          "slowMs": null
+        },
+        {
+          "key": "getByTestId('login-submit')",
+          "page": "/login",
+          "action": "click",
+          "fp": {
+            "tag": "button",
+            "role": "button",
+            "name": "Log in",
+            "nearText": "",
+            "text": "Log in",
+            "id": "login-btn",
+            "classes": [
+              "btn",
+              "btn-primary",
+              "btn-lg"
+            ],
+            "testid": "login-submit",
+            "attrs": {
+              "name": "",
+              "type": "submit",
+              "placeholder": "",
+              "href": ""
+            },
+            "label": "",
+            "card": "",
+            "cardSel": "",
+            "container": "form:login-form",
+            "prev": "Continue with SSO",
+            "next": "",
+            "parent": "div.form-actions",
+            "path": "main>form>div>button",
+            "visible": true,
+            "_gt": "login.submit"
+          },
+          "usedFix": null,
+          "slowMs": null
+        }
+      ],
+      "evidence": [],
+      "redirects": [],
+      "shot": null
+    },
+    {
+      "title": "L1 legacy: log in with Remember me",
+      "file": "tests/legacy/legacy.spec.ts",
+      "repeat": 0,
+      "status": "failed",
+      "error": "Error: expect(locator).toBeVisible() failed",
+      "steps": [
+        {
+          "key": "locator('#email')",
+          "page": "/login",
+          "action": "fill",
+          "fp": {
+            "tag": "input",
+            "role": "textbox",
+            "name": "Email",
+            "nearText": "",
+            "text": "",
+            "id": "email",
+            "classes": [],
+            "testid": "login-email",
+            "attrs": {
+              "name": "email",
+              "type": "email",
+              "placeholder": "you@example.com",
+              "href": ""
+            },
+            "label": "Email",
+            "card": "",
+            "cardSel": "",
+            "container": "form:login-form",
+            "prev": "Email",
+            "next": "",
+            "parent": "div.field",
+            "path": "main>form>div>input",
+            "visible": true,
+            "_gt": "login.email"
+          },
+          "usedFix": null,
+          "slowMs": null
+        },
+        {
+          "key": "locator('#password')",
+          "page": "/login",
+          "action": "fill",
+          "fp": {
+            "tag": "input",
+            "role": "textbox",
+            "name": "Password",
+            "nearText": "",
+            "text": "",
+            "id": "password",
+            "classes": [],
+            "testid": "login-password",
+            "attrs": {
+              "name": "password",
+              "type": "password",
+              "placeholder": "",
+              "href": ""
+            },
+            "label": "Password",
+            "card": "",
+            "cardSel": "",
+            "container": "form:login-form",
+            "prev": "Password",
+            "next": "",
+            "parent": "div.field",
+            "path": "main>form>div>input",
+            "visible": true,
+            "_gt": "login.password"
+          },
+          "usedFix": null,
+          "slowMs": null
+        },
+        {
+          "key": "locator('//input[@id=\\'remember\\']')",
+          "page": "/login",
+          "action": "check",
+          "fp": {
+            "tag": "input",
+            "role": "checkbox",
+            "name": "Remember me",
+            "nearText": "",
+            "text": "",
+            "id": "remember",
+            "classes": [],
+            "testid": "",
+            "attrs": {
+              "name": "",
+              "type": "checkbox",
+              "placeholder": "",
+              "href": ""
+            },
+            "label": "Remember me",
+            "card": "",
+            "cardSel": "",
+            "container": "form:login-form",
+            "prev": "",
+            "next": "Remember me",
+            "parent": "div.field-inline",
+            "path": "main>form>div>input",
+            "visible": true,
+            "_gt": "login.remember"
+          },
+          "usedFix": null,
+          "slowMs": null
+        },
+        {
+          "key": "locator('form > div.form-actions > button:nth-child(1)')",
+          "page": "/login",
+          "action": "click",
+          "fp": {
+            "tag": "button",
+            "role": "button",
+            "name": "Continue with SSO",
+            "nearText": "",
+            "text": "Continue with SSO",
+            "id": "",
+            "classes": [
+              "btn",
+              "btn-secondary"
+            ],
+            "testid": "login-sso",
+            "attrs": {
+              "name": "",
+              "type": "button",
+              "placeholder": "",
+              "href": ""
+            },
+            "label": "",
+            "card": "",
+            "cardSel": "",
+            "container": "form:login-form",
+            "prev": "",
+            "next": "Log in",
+            "parent": "div.form-actions",
+            "path": "main>form>div>button",
+            "visible": true,
+            "_gt": "login.sso"
+          },
+          "usedFix": null,
+          "slowMs": null
+        }
+      ],
+      "evidence": [],
+      "redirects": [],
+      "shot": null
+    },
+    {
+      "title": "L3 legacy: add the first product to the cart",
+      "file": "tests/legacy/legacy.spec.ts",
+      "repeat": 0,
+      "status": "passed",
+      "error": null,
+      "steps": [
+        {
+          "key": "locator('article button').first()",
+          "page": "/products",
+          "action": "click",
+          "fp": {
+            "tag": "button",
+            "role": "button",
+            "name": "Add to cart",
+            "nearText": "",
+            "text": "Add to cart",
+            "id": "",
+            "classes": [
+              "btn",
+              "add-to-cart"
+            ],
+            "testid": "",
+            "attrs": {
+              "name": "",
+              "type": "",
+              "placeholder": "",
+              "href": ""
+            },
+            "label": "",
+            "card": "Trail Runner 2",
+            "cardSel": "article.product-card",
+            "container": "article:Trail Runner 2",
+            "prev": "€50.00",
+            "next": "",
+            "parent": "article.product-card",
+            "path": "main>div>article>button",
+            "visible": true,
+            "_gt": "plp.card.add[TR2]"
+          },
+          "usedFix": null,
+          "slowMs": 3828
+        }
+      ],
+      "evidence": [],
+      "redirects": [],
+      "shot": null
+    },
+    {
+      "title": "L2 legacy: add Trail Runner 2 to the cart",
+      "file": "tests/legacy/legacy.spec.ts",
+      "repeat": 0,
+      "status": "passed",
+      "error": null,
+      "steps": [
+        {
+          "key": "locator('.product-card:has(h3:text-is(\"Trail Runner 2\")) .add-to-cart')",
+          "page": "/products",
+          "action": "click",
+          "fp": {
+            "tag": "button",
+            "role": "button",
+            "name": "Add to cart",
+            "nearText": "",
+            "text": "Add to cart",
+            "id": "",
+            "classes": [
+              "btn",
+              "add-to-cart"
+            ],
+            "testid": "",
+            "attrs": {
+              "name": "",
+              "type": "",
+              "placeholder": "",
+              "href": ""
+            },
+            "label": "",
+            "card": "Trail Runner 2",
+            "cardSel": "article.product-card",
+            "container": "article:Trail Runner 2",
+            "prev": "€50.00",
+            "next": "",
+            "parent": "article.product-card",
+            "path": "main>div>article>button",
+            "visible": true,
+            "_gt": "plp.card.add[TR2]"
+          },
+          "usedFix": null,
+          "slowMs": 3808
+        }
+      ],
+      "evidence": [],
+      "redirects": [],
+      "shot": null
+    }
+  ]
+}

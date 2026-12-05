@@ -1,0 +1,13 @@
+node_modules/
+.DS_Store
+
+# Playwright output
+test-results/
+playwright-report/
+playbook/results/
+
+# Console logs per run (large; the run's other files are kept)
+playbook/runs/*/logs/
+
+# Personal Claude Code settings
+.claude/settings.local.json

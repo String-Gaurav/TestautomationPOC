@@ -1,0 +1,53 @@
+[
+  {
+    "id": "BUG-001",
+    "status": "Open",
+    "createdAt": "2026-12-05T18:42:10.620Z",
+    "run": "STORY-001",
+    "title": "Cart total uses 16% VAT instead of 19%",
+    "severity": "Major",
+    "priority": "High",
+    "component": "Cart",
+    "story": "STORY-001",
+    "testCase": "TC-002",
+    "release": "ShopLab v1 + 2 bugs (VAT 16%, no login error)",
+    "steps": [
+      "Log in as shopper",
+      "Open the cart with 2 × Trail Runner 2"
+    ],
+    "expected": "Total €119.00 (subtotal €100.00 + 19% VAT €19.00)",
+    "actual": "Total €116.00",
+    "evidence": [],
+    "labels": [
+      "playbook",
+      "simulated"
+    ],
+    "simulated": true
+  },
+  {
+    "id": "BUG-002",
+    "status": "Open",
+    "createdAt": "2026-12-05T18:42:10.620Z",
+    "run": "STORY-001",
+    "title": "Wrong password shows no error message",
+    "severity": "Major",
+    "priority": "Medium",
+    "component": "Login",
+    "story": "STORY-001",
+    "testCase": "TC-003",
+    "release": "ShopLab v1 + 2 bugs (VAT 16%, no login error)",
+    "steps": [
+      "Open Login",
+      "Enter shopper@shoplab.test and a wrong password",
+      "Click Log in"
+    ],
+    "expected": "An error message is shown",
+    "actual": "Nothing happens; no message",
+    "evidence": [],
+    "labels": [
+      "playbook",
+      "simulated"
+    ],
+    "simulated": true
+  }
+]

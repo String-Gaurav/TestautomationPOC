@@ -1,0 +1,14 @@
+{
+  "name": "qa-playbook",
+  "private": true,
+  "type": "module",
+  "description": "Tests written by the QA playbook agents. ShopLab (../poc/shoplab) is the app under test.",
+  "scripts": {
+    "test": "playwright test",
+    "scan": "node tools/scan.mjs",
+    "verify-locators": "node tools/verify-locators.mjs"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.64.1"
+  }
+}

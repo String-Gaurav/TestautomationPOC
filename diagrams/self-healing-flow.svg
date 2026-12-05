@@ -1,0 +1,262 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 2340" width="1000" height="2340" role="img" aria-label="Self-healing test run flow">
+<title>Self-healing test run flow</title>
+<style>
+svg{--bg:#ffffff;--band:#f5f6f8;--band-s:#e2e5ea;--text:#1b2330;--muted:#5a6473;--line:#8792a2;
+--blue-f:#e8f0fe;--blue-s:#3b6fd8;--purple-f:#f0ebfd;--purple-s:#7a52d1;--gray-f:#eef0f3;--gray-s:#98a1ac;
+--green-f:#e6f5eb;--green-s:#2f9e5a;--red-f:#fdecec;--red-s:#d04545;--amber-f:#fff4dc;--amber-s:#c4850f;--soft:#fbfbfc}
+@media (prefers-color-scheme: dark){svg{--bg:#14171c;--band:#1b1f26;--band-s:#2b313b;--text:#e7eaef;--muted:#a9b2bf;--line:#7f8a99;
+--blue-f:#172a4a;--blue-s:#6c9bff;--purple-f:#261d42;--purple-s:#a98bf5;--gray-f:#20252d;--gray-s:#6f7884;
+--green-f:#13301f;--green-s:#4cc27a;--red-f:#3a1a1c;--red-s:#f07272;--amber-f:#33270e;--amber-s:#e0a83a;--soft:#171a20}}
+.bg{fill:var(--bg)}
+.band{fill:var(--band);stroke:var(--band-s)}
+.blue{fill:var(--blue-f);stroke:var(--blue-s);stroke-width:1.5}
+.purple{fill:var(--purple-f);stroke:var(--purple-s);stroke-width:1.5}
+.gray{fill:var(--gray-f);stroke:var(--gray-s);stroke-width:1.5}
+.green{fill:var(--green-f);stroke:var(--green-s);stroke-width:1.5}
+.red{fill:var(--red-f);stroke:var(--red-s);stroke-width:1.5}
+.amber{fill:var(--amber-f);stroke:var(--amber-s);stroke-width:1.5}
+.soft{fill:var(--soft)}
+.ln{fill:none;stroke:var(--line);stroke-width:1.6}
+.ah{fill:var(--line)}
+text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+.title{font-size:22px;font-weight:700;fill:var(--text)}
+.t{font-size:14px;font-weight:600;fill:var(--text)}
+.s{font-size:12px;fill:var(--muted)}
+.body{font-size:13px;fill:var(--text)}
+.strong{fill:var(--text)}
+.lbl{font-size:11px;fill:var(--muted);font-style:italic}
+.bandt{font-size:14px;font-weight:700;fill:var(--text)}
+.colh{font-size:11px;font-weight:700;letter-spacing:.06em;fill:var(--muted)}
+.oq{font-size:11px;font-weight:700;letter-spacing:.08em;fill:var(--amber-s)}
+</style>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="ah"/></marker></defs>
+<rect width="1000" height="2340" class="bg"/>
+<rect x="12" y="160" width="976" height="1102" rx="14" class="band"/>
+<rect x="12" y="1282" width="976" height="314" rx="14" class="band"/>
+<rect x="12" y="1616" width="976" height="340" rx="14" class="band"/>
+<rect x="12" y="1976" width="976" height="270" rx="14" class="band"/>
+<text x="24" y="40" class="title" text-anchor="start">How the self-healing run works</text>
+<text x="24" y="64" class="s" text-anchor="start">One command, two Playwright passes, one merged report. A design under discussion; nothing is built yet.</text>
+<rect x="340" y="88" width="320" height="56" rx="10" class="blue"/>
+<text x="500.0" y="112.5" class="t" text-anchor="middle">You run one command</text>
+<text x="500.0" y="129.5" class="s" text-anchor="middle">our wrapper starts Playwright for you</text>
+<polyline points="500,144 500,160" class="ln" marker-end="url(#ah)"/>
+<text x="32" y="188" class="bandt" text-anchor="start">①  Pass 1: all tests run in parallel, and fixing happens alongside</text>
+<text x="24" y="216" class="colh" text-anchor="start">PLAYWRIGHT WORKERS · IN PARALLEL</text>
+<text x="376" y="216" class="colh" text-anchor="start">SHARED FILES</text>
+<text x="620" y="216" class="colh" text-anchor="start">OUR ENGINE · MAIN PROCESS</text>
+<rect x="24" y="232" width="320" height="56" rx="10" class="blue"/>
+<text x="184.0" y="256.5" class="t" text-anchor="middle">Test step uses a locator</text>
+<text x="184.0" y="273.5" class="s" text-anchor="middle">click, fill or select on an element</text>
+<polyline points="184,288 184,308" class="ln" marker-end="url(#ah)"/>
+<rect x="24" y="308" width="320" height="74" rx="10" class="purple"/>
+<text x="184.0" y="333.0" class="t" text-anchor="middle">Is the element there?</text>
+<text x="184.0" y="350.0" class="s" text-anchor="middle">our fixture checks quickly instead of</text>
+<text x="184.0" y="367.0" class="s" text-anchor="middle">waiting out the full 30-second timeout</text>
+<polyline points="99,382 99,408" class="ln" marker-end="url(#ah)"/>
+<text x="106" y="399" class="lbl" text-anchor="start">no</text>
+<polyline points="269,382 269,408" class="ln" marker-end="url(#ah)"/>
+<text x="276" y="399" class="lbl" text-anchor="start">yes</text>
+<rect x="24" y="408" width="150" height="96" rx="10" class="purple"/>
+<text x="99.0" y="444.0" class="t" text-anchor="middle">No</text>
+<text x="99.0" y="461.0" class="s" text-anchor="middle">still loading: wait</text>
+<text x="99.0" y="478.0" class="s" text-anchor="middle">page settled: gone</text>
+<rect x="194" y="408" width="150" height="96" rx="10" class="green"/>
+<text x="269.0" y="435.5" class="t" text-anchor="middle">Yes</text>
+<text x="269.0" y="452.5" class="s" text-anchor="middle">do the action,</text>
+<text x="269.0" y="469.5" class="s" text-anchor="middle">save its fingerprint,</text>
+<text x="269.0" y="486.5" class="s" text-anchor="middle">go to the next step</text>
+<polyline points="344,456 376,456" class="ln" marker-end="url(#ah)"/>
+<polyline points="99,504 99,528" class="ln" marker-end="url(#ah)"/>
+<text x="106" y="520" class="lbl" text-anchor="start">gone</text>
+<rect x="24" y="528" width="320" height="76" rx="10" class="purple"/>
+<text x="184.0" y="554.0" class="t" text-anchor="middle">Save evidence right away</text>
+<text x="184.0" y="571.0" class="s" text-anchor="middle">page snapshot, accessibility tree,</text>
+<text x="184.0" y="588.0" class="s" text-anchor="middle">screenshot and the failed locator</text>
+<polyline points="344,566 376,566" class="ln" marker-end="url(#ah)"/>
+<polyline points="184,604 184,628" class="ln" marker-end="url(#ah)"/>
+<rect x="24" y="628" width="320" height="58" rx="10" class="red"/>
+<text x="184.0" y="653.5" class="t" text-anchor="middle">Test fails normally</text>
+<text x="184.0" y="670.5" class="s" text-anchor="middle">the run doesn&#x27;t stop for it</text>
+<polyline points="184,686 184,710" class="ln" marker-end="url(#ah)"/>
+<rect x="24" y="710" width="320" height="58" rx="10" class="blue"/>
+<text x="184.0" y="735.5" class="t" text-anchor="middle">Result goes to the main process</text>
+<text x="184.0" y="752.5" class="s" text-anchor="middle">Playwright sends it as each test ends</text>
+<rect x="24" y="800" width="320" height="438" rx="10" class="blue soft" stroke-dasharray="6 4"/>
+<text x="184" y="832" class="t" text-anchor="middle">Meanwhile, other tests keep running</text>
+<text x="184" y="856" class="s" text-anchor="middle">fixing works on saved snapshots, so it</text>
+<text x="184" y="874" class="s" text-anchor="middle">never holds up a worker</text>
+<rect x="44" y="900" width="280" height="30" rx="15" class="blue"/>
+<text x="62" y="920" class="s strong" text-anchor="start">Worker 1 · checkout test · running</text>
+<rect x="44" y="942" width="280" height="30" rx="15" class="green"/>
+<text x="62" y="962" class="s strong" text-anchor="start">Worker 2 · search test · passed</text>
+<rect x="44" y="984" width="280" height="30" rx="15" class="red"/>
+<text x="62" y="1004" class="s strong" text-anchor="start">Worker 3 · login test · failed, sent on</text>
+<rect x="44" y="1026" width="280" height="30" rx="15" class="blue"/>
+<text x="62" y="1046" class="s strong" text-anchor="start">Worker 4 · cart test · running</text>
+<rect x="44" y="1068" width="280" height="30" rx="15" class="blue"/>
+<text x="62" y="1088" class="s strong" text-anchor="start">Worker N · …</text>
+<text x="184" y="1132" class="s" text-anchor="middle">When a test fails, Playwright swaps in a</text>
+<text x="184" y="1150" class="s" text-anchor="middle">fresh worker and carries on with the</text>
+<text x="184" y="1168" class="s" text-anchor="middle">remaining tests.</text>
+<rect x="376" y="408" width="212" height="96" rx="10" class="gray"/>
+<text x="482.0" y="435.5" class="t" text-anchor="middle">Fingerprint store</text>
+<text x="482.0" y="452.5" class="s" text-anchor="middle">last good fingerprint of</text>
+<text x="482.0" y="469.5" class="s" text-anchor="middle">each locator, versioned</text>
+<text x="482.0" y="486.5" class="s" text-anchor="middle">JSON in the repo</text>
+<rect x="376" y="528" width="212" height="76" rx="10" class="gray"/>
+<text x="482.0" y="554.0" class="t" text-anchor="middle">Evidence files</text>
+<text x="482.0" y="571.0" class="s" text-anchor="middle">one bundle per failed test,</text>
+<text x="482.0" y="588.0" class="s" text-anchor="middle">sensitive values removed</text>
+<rect x="376" y="800" width="212" height="100" rx="10" class="gray" stroke-dasharray="6 4"/>
+<text x="482.0" y="829.5" class="t" text-anchor="middle">No write clashes</text>
+<text x="482.0" y="846.5" class="s" text-anchor="middle">each worker writes only its</text>
+<text x="482.0" y="863.5" class="s" text-anchor="middle">own evidence; only the main</text>
+<text x="482.0" y="880.5" class="s" text-anchor="middle">process writes fixes</text>
+<polyline points="588,456 604,456" class="ln"/>
+<polyline points="588,566 604,566" class="ln"/>
+<polyline points="604,456 604,730" class="ln"/>
+<polyline points="604,748 604,948 620,948" class="ln" marker-end="url(#ah)"/>
+<text x="598" y="850" class="lbl" text-anchor="middle" transform="rotate(-90 598 850)">read by the matcher</text>
+<polyline points="344,739 620,739" class="ln" marker-end="url(#ah)"/>
+<text x="482" y="731" class="lbl" text-anchor="middle">failed test result</text>
+<rect x="620" y="694" width="356" height="92" rx="10" class="purple"/>
+<text x="798.0" y="719.5" class="t" text-anchor="middle">Classify the failure</text>
+<text x="798.0" y="736.5" class="s" text-anchor="middle">element gone → try to fix it</text>
+<text x="798.0" y="753.5" class="s" text-anchor="middle">timing, assertion, network → no fix,</text>
+<text x="798.0" y="770.5" class="s" text-anchor="middle">reported as it is</text>
+<polyline points="798,786 798,810" class="ln" marker-end="url(#ah)"/>
+<text x="806" y="802" class="lbl" text-anchor="start">element gone</text>
+<rect x="620" y="810" width="356" height="74" rx="10" class="purple"/>
+<text x="798.0" y="835.0" class="t" text-anchor="middle">Already fixing this locator?</text>
+<text x="798.0" y="852.0" class="s" text-anchor="middle">40 tests broke on the same button?</text>
+<text x="798.0" y="869.0" class="s" text-anchor="middle">fix it once, apply it to all 40</text>
+<polyline points="798,884 798,908" class="ln" marker-end="url(#ah)"/>
+<rect x="620" y="908" width="356" height="92" rx="10" class="purple"/>
+<text x="798.0" y="933.5" class="t" text-anchor="middle">Our matcher (no AI)</text>
+<text x="798.0" y="950.5" class="s" text-anchor="middle">compares the last good fingerprint with the</text>
+<text x="798.0" y="967.5" class="s" text-anchor="middle">saved snapshot: name/text, role, attributes,</text>
+<text x="798.0" y="984.5" class="s" text-anchor="middle">neighbours; a test-id match decides outright</text>
+<polyline points="798,1000 798,1024" class="ln" marker-end="url(#ah)"/>
+<rect x="620" y="1024" width="356" height="110" rx="10" class="purple"/>
+<text x="798.0" y="1050.0" class="t" text-anchor="middle">Strict safety rules</text>
+<text x="798.0" y="1067.0" class="s" text-anchor="middle">same role · exactly one match ·</text>
+<text x="798.0" y="1084.0" class="s" text-anchor="middle">clear lead over the next-best candidate</text>
+<text x="798.0" y="1101.0" class="s" text-anchor="middle">never heals assertions, waits, absence</text>
+<text x="798.0" y="1118.0" class="s" text-anchor="middle">checks, or submit, pay and delete steps</text>
+<polyline points="704,1134 704,1164" class="ln" marker-end="url(#ah)"/>
+<text x="711" y="1153" class="lbl" text-anchor="start">pass</text>
+<polyline points="892,1134 892,1164" class="ln" marker-end="url(#ah)"/>
+<text x="899" y="1153" class="lbl" text-anchor="start">fail</text>
+<rect x="620" y="1164" width="168" height="74" rx="10" class="green"/>
+<text x="704.0" y="1189.0" class="t" text-anchor="middle">Rules pass</text>
+<text x="704.0" y="1206.0" class="s" text-anchor="middle">write a candidate fix</text>
+<text x="704.0" y="1223.0" class="s" text-anchor="middle">to the fixes file</text>
+<rect x="808" y="1164" width="168" height="74" rx="10" class="amber"/>
+<text x="892.0" y="1189.0" class="t" text-anchor="middle">Rules fail</text>
+<text x="892.0" y="1206.0" class="s" text-anchor="middle">mark it undecided;</text>
+<text x="892.0" y="1223.0" class="s" text-anchor="middle">never guess</text>
+<text x="32" y="1310" class="bandt" text-anchor="start">②  After pass 1: optional AI step, only for undecided cases</text>
+<rect x="24" y="1330" width="560" height="242" rx="10" class="gray soft"/>
+<text x="40" y="1362" class="t" text-anchor="start">Why the AI step comes last</text>
+<text x="40" y="1392" class="s body" text-anchor="start" xml:space="preserve">•  Our matcher is free, repeatable and takes milliseconds per fix</text>
+<text x="40" y="1416" class="s body" text-anchor="start" xml:space="preserve">•  The Healer is an AI coding agent: it costs money and takes</text>
+<text x="40" y="1440" class="s body" text-anchor="start" xml:space="preserve">    minutes per test</text>
+<text x="40" y="1464" class="s body" text-anchor="start" xml:space="preserve">•  It edits test files directly and reruns tests on its own</text>
+<text x="40" y="1488" class="s body" text-anchor="start" xml:space="preserve">•  As a last resort it marks a test fixme, which means skipped</text>
+<text x="40" y="1512" class="s body" text-anchor="start" xml:space="preserve">•  So it only gets the leftovers, works on a copy, and its</text>
+<text x="40" y="1536" class="s body" text-anchor="start" xml:space="preserve">    changes are checked before they count</text>
+<polyline points="892,1238 892,1330" class="ln" marker-end="url(#ah)"/>
+<rect x="798" y="1330" width="178" height="110" rx="10" class="amber" stroke-dasharray="6 4"/>
+<text x="887.0" y="1356.0" class="t" text-anchor="middle">Playwright Healer</text>
+<text x="887.0" y="1373.0" class="s" text-anchor="middle">optional AI: a coding</text>
+<text x="887.0" y="1390.0" class="s" text-anchor="middle">agent tries the</text>
+<text x="887.0" y="1407.0" class="s" text-anchor="middle">undecided cases on a</text>
+<text x="887.0" y="1424.0" class="s" text-anchor="middle">separate copy</text>
+<polyline points="887,1440 887,1462" class="ln" marker-end="url(#ah)"/>
+<rect x="798" y="1462" width="178" height="110" rx="10" class="purple"/>
+<text x="887.0" y="1488.0" class="t" text-anchor="middle">Check its changes</text>
+<text x="887.0" y="1505.0" class="s" text-anchor="middle">no changed assertions,</text>
+<text x="887.0" y="1522.0" class="s" text-anchor="middle">no skipped/fixme tests,</text>
+<text x="887.0" y="1539.0" class="s" text-anchor="middle">no fixed waits;</text>
+<text x="887.0" y="1556.0" class="s" text-anchor="middle">otherwise rejected</text>
+<polyline points="798,1517 708,1517" class="ln" marker-end="url(#ah)"/>
+<text x="753" y="1509" class="lbl" text-anchor="middle">passes checks</text>
+<polyline points="704,1238 704,1672" class="ln" marker-end="url(#ah)"/>
+<text x="32" y="1644" class="bandt" text-anchor="start">③  Pass 2: rerun only the failed tests that got a fix</text>
+<rect x="620" y="1672" width="356" height="76" rx="10" class="gray"/>
+<text x="798.0" y="1698.0" class="t" text-anchor="middle">Fixes file</text>
+<text x="798.0" y="1715.0" class="s" text-anchor="middle">candidate fixes from both steps,</text>
+<text x="798.0" y="1732.0" class="s" text-anchor="middle">kept apart from your test code</text>
+<polyline points="620,1710 584,1710" class="ln" marker-end="url(#ah)"/>
+<rect x="164" y="1672" width="420" height="76" rx="10" class="blue"/>
+<text x="374.0" y="1698.0" class="t" text-anchor="middle">Rerun those tests from the start</text>
+<text x="374.0" y="1715.0" class="s" text-anchor="middle">fresh browser, in parallel,</text>
+<text x="374.0" y="1732.0" class="s" text-anchor="middle">with the fixes file applied</text>
+<rect x="620" y="1764" width="356" height="52" rx="10" class="amber" stroke-dasharray="6 4"/>
+<text x="798.0" y="1786.5" class="oq" text-anchor="middle">OPEN QUESTION</text>
+<text x="798.0" y="1803.5" class="s" text-anchor="middle">Rerun only the fixed tests, or every failed test?</text>
+<polyline points="374,1748 374,1772" class="ln" marker-end="url(#ah)"/>
+<rect x="164" y="1772" width="420" height="48" rx="10" class="blue"/>
+<text x="374.0" y="1801.0" class="t" text-anchor="middle">Did the test pass?</text>
+<polyline points="230,1820 230,1856" class="ln" marker-end="url(#ah)"/>
+<text x="237" y="1842" class="lbl" text-anchor="start">no</text>
+<polyline points="518,1820 518,1856" class="ln" marker-end="url(#ah)"/>
+<text x="525" y="1842" class="lbl" text-anchor="start">yes</text>
+<rect x="24" y="1856" width="268" height="80" rx="10" class="red"/>
+<text x="158.0" y="1884.0" class="t" text-anchor="middle">No: real failure</text>
+<text x="158.0" y="1901.0" class="s" text-anchor="middle">the fix is rejected and the</text>
+<text x="158.0" y="1918.0" class="s" text-anchor="middle">pass-1 evidence is kept</text>
+<rect x="316" y="1856" width="268" height="80" rx="10" class="green"/>
+<text x="450.0" y="1884.0" class="t" text-anchor="middle">Yes: healed</text>
+<text x="450.0" y="1901.0" class="s" text-anchor="middle">needs review; shown as</text>
+<text x="450.0" y="1918.0" class="s" text-anchor="middle">healed, never plain green</text>
+<rect x="620" y="1836" width="356" height="100" rx="10" class="gray soft"/>
+<text x="798.0" y="1855.5" class="s" text-anchor="middle">A pass alone doesn&#x27;t prove the fix is right.</text>
+<text x="798.0" y="1872.5" class="s" text-anchor="middle">Unsupervised healing picked a wrong element</text>
+<text x="798.0" y="1889.5" class="s" text-anchor="middle">about 1 time in 4 in the one independent</text>
+<text x="798.0" y="1906.5" class="s" text-anchor="middle">benchmark, so the rules run first and a</text>
+<text x="798.0" y="1923.5" class="s" text-anchor="middle">person still reviews.</text>
+<text x="32" y="2004" class="bandt" text-anchor="start">④  One report, then review</text>
+<polyline points="274,1936 274,2028" class="ln" marker-end="url(#ah)"/>
+<rect x="24" y="2028" width="268" height="150" rx="10" class="blue"/>
+<text x="38" y="2065.5" class="t" text-anchor="start">One merged report</text>
+<text x="38" y="2082.5" class="s" text-anchor="start">•  Passed</text>
+<text x="38" y="2099.5" class="s" text-anchor="start">•  Healed, needs review</text>
+<text x="38" y="2116.5" class="s" text-anchor="start">•  Failed: real bug or rejected fix</text>
+<text x="38" y="2133.5" class="s" text-anchor="start">•  Failed: timing, network or setup</text>
+<text x="38" y="2150.5" class="s" text-anchor="start">•  Undecided: needs a person</text>
+<polyline points="450,1936 450,2028" class="ln" marker-end="url(#ah)"/>
+<rect x="316" y="2028" width="268" height="84" rx="10" class="purple"/>
+<text x="450.0" y="2058.0" class="t" text-anchor="middle">A person reviews each heal</text>
+<text x="450.0" y="2075.0" class="s" text-anchor="middle">in shadow mode the build still</text>
+<text x="450.0" y="2092.0" class="s" text-anchor="middle">fails until you trust the engine</text>
+<polyline points="584,2070 620,2070" class="ln" marker-end="url(#ah)"/>
+<rect x="620" y="2028" width="170" height="96" rx="10" class="green"/>
+<text x="705.0" y="2055.5" class="t" text-anchor="middle">Approve</text>
+<text x="705.0" y="2072.5" class="s" text-anchor="middle">fix becomes verified,</text>
+<text x="705.0" y="2089.5" class="s" text-anchor="middle">fingerprint updated,</text>
+<text x="705.0" y="2106.5" class="s" text-anchor="middle">next run uses it</text>
+<rect x="806" y="2028" width="170" height="96" rx="10" class="red"/>
+<text x="891.0" y="2064.0" class="t" text-anchor="middle">Reject</text>
+<text x="891.0" y="2081.0" class="s" text-anchor="middle">fix discarded,</text>
+<text x="891.0" y="2098.0" class="s" text-anchor="middle">test stays failed</text>
+<polyline points="450,2112 450,2146 891,2146 891,2124" class="ln" marker-end="url(#ah)"/>
+<rect x="620" y="2160" width="356" height="66" rx="10" class="amber" stroke-dasharray="6 4"/>
+<text x="798.0" y="2181.0" class="oq" text-anchor="middle">OPEN QUESTION</text>
+<text x="798.0" y="2198.0" class="s" text-anchor="middle">Approved fixes stay in the fixes file, or</text>
+<text x="798.0" y="2215.0" class="s" text-anchor="middle">become a code change (PR) to review?</text>
+<rect x="24" y="2270" width="14" height="14" rx="3" class="blue"/>
+<text x="44" y="2282" class="s" text-anchor="start">Playwright tests</text>
+<rect x="194" y="2270" width="14" height="14" rx="3" class="purple"/>
+<text x="214" y="2282" class="s" text-anchor="start">Our engine</text>
+<rect x="344" y="2270" width="14" height="14" rx="3" class="gray"/>
+<text x="364" y="2282" class="s" text-anchor="start">Files</text>
+<rect x="444" y="2270" width="14" height="14" rx="3" class="green"/>
+<text x="464" y="2282" class="s" text-anchor="start">Success</text>
+<rect x="564" y="2270" width="14" height="14" rx="3" class="red"/>
+<text x="584" y="2282" class="s" text-anchor="start">Failure</text>
+<rect x="684" y="2270" width="14" height="14" rx="3" class="amber" stroke-dasharray="3 2"/>
+<text x="704" y="2282" class="s" text-anchor="start">Optional AI or open question</text>
+<text x="24" y="2316" class="s" text-anchor="start">Numbers come from the research report. Open questions are still to be decided.</text>
+</svg>

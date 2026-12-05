@@ -1,0 +1,70 @@
+# Runs the playbook's Playwright tests against ShopLab, inside Playwright's Docker image.
+# Start it from GitHub: Actions → "Playbook tests" → Run workflow, then pick the tests and the ShopLab version.
+name: Playbook tests
+
+on:
+  workflow_dispatch:
+    inputs:
+      tests:
+        description: 'Test folder under playbook/tests (for example STORY-001 or smoke), or "all"'
+        default: all
+        type: string
+      release:
+        description: ShopLab version
+        default: v1
+        type: choice
+        options: [v1, v2, v3, v4]
+      switches:
+        description: 'Extra ShopLab switches, comma-separated. B01,CX9 = the VAT and login bugs'
+        default: ''
+        type: string
+  push:
+    branches: [main]
+    paths:
+      - 'playbook/**'
+      - 'poc/shoplab/**'
+      - '.github/workflows/playbook.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Tests (${{ inputs.tests || 'all' }} on ShopLab ${{ inputs.release || 'v1' }}${{ inputs.switches && format(' + {0}', inputs.switches) || '' }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    container:
+      image: mcr.microsoft.com/playwright:v1.64.1-noble
+      options: --user 1001
+    defaults:
+      run:
+        working-directory: playbook
+    env:
+      CI: '1'
+      SHOPLAB_RELEASE: ${{ inputs.release || 'v1' }}
+      SHOPLAB_SWITCHES: ${{ inputs.switches || '' }}
+      TESTS: ${{ inputs.tests || 'all' }}
+      PLAYBOOK_RESULTS_DIR: results
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install
+        run: npm ci
+
+      - name: Run tests
+        run: |
+          case "$TESTS" in
+            all) npx playwright test ;;
+            *[!A-Za-z0-9_-]*) echo "Bad test folder name: $TESTS" >&2; exit 1 ;;
+            *) npx playwright test "tests/$TESTS" ;;
+          esac
+
+      - name: Upload report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report
+          path: |
+            playbook/results/
+            playbook/test-results/artifacts/
+          retention-days: 14

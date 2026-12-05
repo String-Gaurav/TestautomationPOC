@@ -1,0 +1,24 @@
+{
+  "name": "shoplab-poc",
+  "private": true,
+  "type": "module",
+  "description": "Little POC of the self-healing cycle: Setup, Maintenance and review on a mini ShopLab.",
+  "scripts": {
+    "shop": "node shoplab/server.mjs",
+    "setup": "node engine/setup.mjs",
+    "baseline": "node engine/baseline.mjs",
+    "maintain": "node engine/maintain.mjs",
+    "review": "node engine/review.mjs",
+    "cycle": "rm -rf .shoplab reports test-results && npm run setup && npm run baseline && npm run maintain -- --release v2 && npm run review -- approve all && npm run maintain -- --release v2",
+    "complex": "rm -rf .shoplab reports test-results && npm run setup && npm run baseline && cp .shoplab/memory.json .shoplab/memory.v1.json && npm run maintain -- --release v3 && cp .shoplab/memory.v1.json .shoplab/memory.json && rm -f .shoplab/fixes.json && npm run maintain -- --release v4",
+    "setup:demowebshop": "SHOPLAB_STATE=.shoplab-demowebshop SHOPLAB_FIND_MS=15000 SHOPLAB_WAIT_MS=15000 node engine/setup.mjs --plan setup/demowebshop-guest.md --out tests/demowebshop --config playwright.demowebshop.config.ts",
+    "setup:demowebshop:full": "SHOPLAB_STATE=.shoplab-demowebshop SHOPLAB_FIND_MS=15000 SHOPLAB_WAIT_MS=15000 node engine/setup.mjs --plan setup/demowebshop.md --out tests/demowebshop --config playwright.demowebshop.config.ts",
+    "setup:demowebshop:dry": "SHOPLAB_STATE=.shoplab-demowebshop SHOPLAB_FIND_MS=15000 SHOPLAB_WAIT_MS=15000 node engine/setup.mjs --plan setup/demowebshop-register-dry.md --out tests/demowebshop --dry",
+    "translate": "SHOPLAB_AI=ollama node engine/translate.mjs",
+    "cycle:ai": "SHOPLAB_AI=ollama npm run cycle",
+    "complex:ai": "SHOPLAB_AI=ollama npm run complex"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.64.1"
+  }
+}

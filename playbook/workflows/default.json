@@ -1,0 +1,71 @@
+{
+  "name": "QA playbook",
+  "description": "User story → plan → test cases → locators → scripts → review → pipeline → triage and defects. Every step waits for your approval.",
+  "steps": [
+    {
+      "id": "plan",
+      "title": "Analyse story and plan",
+      "agent": "qa-lead",
+      "after": [],
+      "approval": true,
+      "outputs": ["plan.md"],
+      "task": "Read the user story and write plan.md as your instructions describe."
+    },
+    {
+      "id": "cases",
+      "title": "Write test cases",
+      "agent": "test-case-writer",
+      "after": ["plan"],
+      "approval": true,
+      "outputs": ["test-cases.json", "test-cases.md"],
+      "task": "Write test cases for every acceptance criterion in plan.md."
+    },
+    {
+      "id": "locators",
+      "title": "Scan UI locators",
+      "agent": "locator-scout",
+      "after": ["cases"],
+      "approval": true,
+      "outputs": ["locator-report.md", "playbook/locators/"],
+      "task": "Visit every page the test cases touch and save the locators they need in playbook/locators/. Run verify-locators before you finish."
+    },
+    {
+      "id": "scripts",
+      "title": "Write Playwright scripts",
+      "agent": "script-writer",
+      "after": ["locators"],
+      "approval": true,
+      "outputs": ["scripts-report.md", "playbook/pages/", "playbook/tests/{{storyId}}/"],
+      "task": "Write page objects and specs for {{storyId}}: one test per test case, specs in playbook/tests/{{storyId}}/."
+    },
+    {
+      "id": "review",
+      "title": "Review the code",
+      "agent": "code-reviewer",
+      "after": ["scripts"],
+      "approval": true,
+      "outputs": ["review.md"],
+      "loopBack": { "to": "scripts", "file": "review.md", "when": "VERDICT: CHANGES_NEEDED", "max": 2 },
+      "task": "Review the {{storyId}} code against your checklist and run it once."
+    },
+    {
+      "id": "pipeline",
+      "title": "Run in the pipeline",
+      "agent": "pipeline-runner",
+      "after": ["review"],
+      "approval": true,
+      "outputs": ["results/summary.md", "results/", ".github/workflows/playbook.yml"],
+      "task": "Make sure the CI files exist, then run the {{storyId}} tests the way CI does and collect the results. Don't push to GitHub."
+    },
+    {
+      "id": "triage",
+      "title": "Triage and draft defects",
+      "agent": "defect-triager",
+      "after": ["pipeline"],
+      "approval": true,
+      "outputs": ["triage.md", "defects-draft.json"],
+      "onApprove": "publish-defects",
+      "task": "Triage every failed test and draft defects for real product bugs only."
+    }
+  ]
+}

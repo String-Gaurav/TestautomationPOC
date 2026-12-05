@@ -1,0 +1,795 @@
+{
+  "entries": {
+    "/ :: locator('div.item-box').filter({ has: getByRole('heading', { name: '$25 Virtual Gift Card', exact: true }) }).getByRole('button', { name: 'Add to cart', exact: true })": {
+      "fp": {
+        "tag": "input",
+        "role": "button",
+        "name": "Add to cart",
+        "nearText": "",
+        "text": "",
+        "id": "",
+        "classes": [
+          "button-2",
+          "product-box-add-to-cart-button"
+        ],
+        "testid": "",
+        "attrs": {
+          "name": "",
+          "type": "button",
+          "placeholder": "",
+          "href": ""
+        },
+        "label": "",
+        "card": "$25 Virtual Gift Card",
+        "cardSel": "div.item-box",
+        "container": "",
+        "prev": "",
+        "next": "",
+        "parent": "div.buttons",
+        "path": "div>div>div>div>div>div>div>input",
+        "visible": true,
+        "_gt": ""
+      },
+      "volatile": [],
+      "seen": 10,
+      "updated": "2026-11-01T19:36:31.143Z",
+      "source": "setup"
+    },
+    "/25-virtual-gift-card :: getByRole('textbox', { name: 'Recipient\\'s Name:', exact: true })": {
+      "fp": {
+        "tag": "input",
+        "role": "textbox",
+        "name": "Recipient's Name:",
+        "nearText": "",
+        "text": "",
+        "id": "giftcard_2_RecipientName",
+        "classes": [
+          "recipient-name"
+        ],
+        "testid": "",
+        "attrs": {
+          "name": "giftcard_2.RecipientName",
+          "type": "text",
+          "placeholder": "",
+          "href": ""
+        },
+        "label": "Recipient's Name:",
+        "card": "",
+        "cardSel": "",
+        "container": "form:$25 Virtual Gift Card",
+        "prev": "Recipient's Name:",
+        "next": "",
+        "parent": "div.",
+        "path": "div>form>div>div>div>div>div>input",
+        "visible": true,
+        "_gt": ""
+      },
+      "volatile": [],
+      "seen": 10,
+      "updated": "2026-11-01T19:36:31.143Z",
+      "source": "setup"
+    },
+    "/25-virtual-gift-card :: getByRole('textbox', { name: 'Recipient\\'s Email:', exact: true })": {
+      "fp": {
+        "tag": "input",
+        "role": "textbox",
+        "name": "Recipient's Email:",
+        "nearText": "",
+        "text": "",
+        "id": "giftcard_2_RecipientEmail",
+        "classes": [
+          "recipient-email"
+        ],
+        "testid": "",
+        "attrs": {
+          "name": "giftcard_2.RecipientEmail",
+          "type": "text",
+          "placeholder": "",
+          "href": ""
+        },
+        "label": "Recipient's Email:",
+        "card": "",
+        "cardSel": "",
+        "container": "form:$25 Virtual Gift Card",
+        "prev": "Recipient's Email:",
+        "next": "",
+        "parent": "div.",
+        "path": "div>form>div>div>div>div>div>input",
+        "visible": true,
+        "_gt": ""
+      },
+      "volatile": [],
+      "seen": 10,
+      "updated": "2026-11-01T19:36:31.143Z",
+      "source": "setup"
+    },
+    "/25-virtual-gift-card :: getByRole('textbox', { name: 'Your Name:', exact: true })": {
+      "fp": {
+        "tag": "input",
+        "role": "textbox",
+        "name": "Your Name:",
+        "nearText": "",
+        "text": "",
+        "id": "giftcard_2_SenderName",
+        "classes": [
+          "sender-name"
+        ],
+        "testid": "",
+        "attrs": {
+          "name": "giftcard_2.SenderName",
+          "type": "text",
+          "placeholder": "",
+          "href": ""
+        },
+        "label": "Your Name:",
+        "card": "",
+        "cardSel": "",
+        "container": "form:$25 Virtual Gift Card",
+        "prev": "Your Name:",
+        "next": "",
+        "parent": "div.",
+        "path": "div>form>div>div>div>div>div>input",
+        "visible": true,
+        "_gt": ""
+      },
+      "volatile": [],
+      "seen": 10,
+      "updated": "2026-11-01T19:36:31.143Z",
+      "source": "setup"
+    },
+    "/25-virtual-gift-card :: getByRole('textbox', { name: 'Your Email:', exact: true })": {
+      "fp": {
+        "tag": "input",
+        "role": "textbox",
+        "name": "Your Email:",
+        "nearText": "",
+        "text": "",
+        "id": "giftcard_2_SenderEmail",
+        "classes": [
+          "sender-email"
+        ],
+        "testid": "",
+        "attrs": {
+          "name": "giftcard_2.SenderEmail",
+          "type": "text",
+          "placeholder": "",
+          "href": ""
+        },
+        "label": "Your Email:",
+        "card": "",
+        "cardSel": "",
+        "container": "form:$25 Virtual Gift Card",
+        "prev": "Your Email:",
+        "next": "",
+        "parent": "div.",
+        "path": "div>form>div>div>div>div>div>input",
+        "visible": true,
+        "_gt": ""
+      },
+      "volatile": [],
+      "seen": 10,
+      "updated": "2026-11-01T19:36:31.143Z",
+      "source": "setup"
+    },
+    "/25-virtual-gift-card :: locator('#add-to-cart-button-2')": {
+      "fp": {
+        "tag": "input",
+        "role": "button",
+        "name": "Add to cart",
+        "nearText": "",
+        "text": "",
+        "id": "add-to-cart-button-2",
+        "classes": [
+          "button-1",
+          "add-to-cart-button"
+        ],
+        "testid": "",
+        "attrs": {
+          "name": "",
+          "type": "button",
+          "placeholder": "",
+          "href": ""
+        },
+        "label": "",
+        "card": "",
+        "cardSel": "",
+        "container": "form:$25 Virtual Gift Card",
+        "prev": "$(document).ready(function() { $(\"#addtocart_2_EnteredQuanti",
+        "next": "",
+        "parent": "div.add-to-cart-panel",
+        "path": "div>form>div>div>div>div>div>input",
+        "visible": true,
+        "_gt": ""
+      },
+      "volatile": [],
+      "seen": 10,
+      "updated": "2026-11-01T19:36:31.143Z",
+      "source": "setup"
+    },
+    "/25-virtual-gift-card :: getByRole('link', { name: 'Shopping cart', exact: true })": {
+      "fp": {
+        "tag": "a",
+        "role": "link",
+        "name": "Shopping cart",
+        "nearText": "",
+        "text": "Shopping cart",
+        "id": "",
+        "classes": [
+          "ico-cart"
+        ],
+        "testid": "",
+        "attrs": {
+          "name": "",
+          "type": "",
+          "placeholder": "",
+          "href": "/cart"
+        },
+        "label": "",
+        "card": "",
+        "cardSel": "",
+        "container": "",
+        "prev": "",
+        "next": "",
+        "parent": "li.",
+        "path": "div>div>div>div>ul>li>a",
+        "visible": true,
+        "_gt": ""
+      },
+      "volatile": [],
+      "seen": 10,
+      "updated": "2026-11-01T19:36:31.143Z",
+      "source": "setup"
+    },
+    "/cart :: locator('#termsofservice')": {
+      "fp": {
+        "tag": "input",
+        "role": "checkbox",
+        "name": "",
+        "nearText": "I agree with the terms of service and I adhere to them unconditionally",
+        "text": "",
+        "id": "termsofservice",
+        "classes": [],
+        "testid": "",
+        "attrs": {
+          "name": "termsofservice",
+          "type": "checkbox",
+          "placeholder": "",
+          "href": ""
+        },
+        "label": "",
+        "card": "",
+        "cardSel": "",
+        "container": "form:",
+        "prev": "",
+        "next": "(read)",
+        "parent": "div.terms-of-service",
+        "path": "div>div>div>form>div>div>div>input",
+        "visible": true,
+        "_gt": ""
+      },
+      "volatile": [],
+      "seen": 10,
+      "updated": "2026-11-01T19:36:31.143Z",
+      "source": "setup"
+    },
+    "/cart :: getByRole('button', { name: 'Checkout', exact: true })": {
+      "fp": {
+        "tag": "button",
+        "role": "button",
+        "name": "Checkout",
+        "nearText": "",
+        "text": "Checkout",
+        "id": "checkout",
+        "classes": [
+          "button-1",
+          "checkout-button"
+        ],
+        "testid": "",
+        "attrs": {
+          "name": "checkout",
+          "type": "submit",
+          "placeholder": "",
+          "href": ""
+        },
+        "label": "",
+        "card": "",
+        "cardSel": "",
+        "container": "form:",
+        "prev": "$(document).ready(function () { $('#checkout').click(functio",
+        "next": "",
+        "parent": "div.checkout-buttons",
+        "path": "div>div>div>form>div>div>div>button",
+        "visible": true,
+        "_gt": ""
+      },
+      "volatile": [],
+      "seen": 10,
+      "updated": "2026-11-01T19:36:31.143Z",
+      "source": "setup"
+    },
+    "/login/checkoutasguest :: getByRole('button', { name: 'Checkout as Guest', exact: true })": {
+      "fp": {
+        "tag": "input",
+        "role": "button",
+        "name": "Checkout as Guest",
+        "nearText": "",
+        "text": "",
+        "id": "",
+        "classes": [
+          "button-1",
+          "checkout-as-guest-button"
+        ],
+        "testid": "",
+        "attrs": {
+          "name": "",
+          "type": "button",
+          "placeholder": "",
+          "href": ""
+        },
+        "label": "",
+        "card": "",
+        "cardSel": "",
+        "container": "",
+        "prev": "",
+        "next": "",
+        "parent": "div.buttons",
+        "path": "div>div>div>div>div>div>div>input",
+        "visible": true,
+        "_gt": ""
+      },
+      "volatile": [],
+      "seen": 10,
+      "updated": "2026-11-01T19:36:31.143Z",
+      "source": "setup"
+    },
+    "/onepagecheckout :: getByRole('textbox', { name: 'First name:', exact: true })": {
+      "fp": {
+        "tag": "input",
+        "role": "textbox",
+        "name": "First name:",
+        "nearText": "",
+        "text": "",
+        "id": "BillingNewAddress_FirstName",
+        "classes": [
+          "text-box",
+          "single-line"
+        ],
+        "testid": "",
+        "attrs": {
+          "name": "BillingNewAddress.FirstName",
+          "type": "text",
+          "placeholder": "",
+          "href": ""
+        },
+        "label": "First name:",
+        "card": "",
+        "cardSel": "",
+        "container": "form:co-billing-form",
+        "prev": "First name:",
+        "next": "*",
+        "parent": "div.inputs",
+        "path": "div>div>div>div>div>div>div>input",
+        "visible": true,
+        "_gt": ""
+      },
+      "volatile": [],
+      "seen": 10,
+      "updated": "2026-11-01T19:36:31.143Z",
+      "source": "setup"
+    },
+    "/onepagecheckout :: getByRole('textbox', { name: 'Last name:', exact: true })": {
+      "fp": {
+        "tag": "input",
+        "role": "textbox",
+        "name": "Last name:",
+        "nearText": "",
+        "text": "",
+        "id": "BillingNewAddress_LastName",
+        "classes": [
+          "text-box",
+          "single-line"
+        ],
+        "testid": "",
+        "attrs": {
+          "name": "BillingNewAddress.LastName",
+          "type": "text",
+          "placeholder": "",
+          "href": ""
+        },
+        "label": "Last name:",
+        "card": "",
+        "cardSel": "",
+        "container": "form:co-billing-form",
+        "prev": "Last name:",
+        "next": "*",
+        "parent": "div.inputs",
+        "path": "div>div>div>div>div>div>div>input",
+        "visible": true,
+        "_gt": ""
+      },
+      "volatile": [],
+      "seen": 10,
+      "updated": "2026-11-01T19:36:31.143Z",
+      "source": "setup"
+    },
+    "/onepagecheckout :: getByRole('textbox', { name: 'Email:', exact: true })": {
+      "fp": {
+        "tag": "input",
+        "role": "textbox",
+        "name": "Email:",
+        "nearText": "",
+        "text": "",
+        "id": "BillingNewAddress_Email",
+        "classes": [
+          "text-box",
+          "single-line"
+        ],
+        "testid": "",
+        "attrs": {
+          "name": "BillingNewAddress.Email",
+          "type": "text",
+          "placeholder": "",
+          "href": ""
+        },
+        "label": "Email:",
+        "card": "",
+        "cardSel": "",
+        "container": "form:co-billing-form",
+        "prev": "Email:",
+        "next": "*",
+        "parent": "div.inputs",
+        "path": "div>div>div>div>div>div>div>input",
+        "visible": true,
+        "_gt": ""
+      },
+      "volatile": [],
+      "seen": 10,
+      "updated": "2026-11-01T19:36:31.143Z",
+      "source": "setup"
+    },
+    "/onepagecheckout :: getByRole('combobox', { name: 'Country:', exact: true })": {
+      "fp": {
+        "tag": "select",
+        "role": "combobox",
+        "name": "Country:",
+        "nearText": "",
+        "text": "Select country United States Canada Afghanistan Albania Algeria American Samoa A",
+        "id": "BillingNewAddress_CountryId",
+        "classes": [],
+        "testid": "",
+        "attrs": {
+          "name": "BillingNewAddress.CountryId",
+          "type": "",
+          "placeholder": "",
+          "href": ""
+        },
+        "label": "Country:",
+        "card": "",
+        "cardSel": "",
+        "container": "form:co-billing-form",
+        "prev": "Country:",
+        "next": "*",
+        "parent": "div.inputs",
+        "path": "div>div>div>div>div>div>div>select",
+        "visible": true,
+        "_gt": ""
+      },
+      "volatile": [],
+      "seen": 10,
+      "updated": "2026-11-01T19:36:31.143Z",
+      "source": "setup"
+    },
+    "/onepagecheckout :: getByRole('textbox', { name: 'City:', exact: true })": {
+      "fp": {
+        "tag": "input",
+        "role": "textbox",
+        "name": "City:",
+        "nearText": "",
+        "text": "",
+        "id": "BillingNewAddress_City",
+        "classes": [
+          "text-box",
+          "single-line"
+        ],
+        "testid": "",
+        "attrs": {
+          "name": "BillingNewAddress.City",
+          "type": "text",
+          "placeholder": "",
+          "href": ""
+        },
+        "label": "City:",
+        "card": "",
+        "cardSel": "",
+        "container": "form:co-billing-form",
+        "prev": "City:",
+        "next": "*",
+        "parent": "div.inputs",
+        "path": "div>div>div>div>div>div>div>input",
+        "visible": true,
+        "_gt": ""
+      },
+      "volatile": [],
+      "seen": 10,
+      "updated": "2026-11-01T19:36:31.143Z",
+      "source": "setup"
+    },
+    "/onepagecheckout :: getByRole('textbox', { name: 'Address 1:', exact: true })": {
+      "fp": {
+        "tag": "input",
+        "role": "textbox",
+        "name": "Address 1:",
+        "nearText": "",
+        "text": "",
+        "id": "BillingNewAddress_Address1",
+        "classes": [
+          "text-box",
+          "single-line"
+        ],
+        "testid": "",
+        "attrs": {
+          "name": "BillingNewAddress.Address1",
+          "type": "text",
+          "placeholder": "",
+          "href": ""
+        },
+        "label": "Address 1:",
+        "card": "",
+        "cardSel": "",
+        "container": "form:co-billing-form",
+        "prev": "Address 1:",
+        "next": "*",
+        "parent": "div.inputs",
+        "path": "div>div>div>div>div>div>div>input",
+        "visible": true,
+        "_gt": ""
+      },
+      "volatile": [],
+      "seen": 10,
+      "updated": "2026-11-01T19:36:31.143Z",
+      "source": "setup"
+    },
+    "/onepagecheckout :: getByRole('textbox', { name: 'Address 2:', exact: true })": {
+      "fp": {
+        "tag": "input",
+        "role": "textbox",
+        "name": "Address 2:",
+        "nearText": "",
+        "text": "",
+        "id": "BillingNewAddress_Address2",
+        "classes": [
+          "text-box",
+          "single-line"
+        ],
+        "testid": "",
+        "attrs": {
+          "name": "BillingNewAddress.Address2",
+          "type": "text",
+          "placeholder": "",
+          "href": ""
+        },
+        "label": "Address 2:",
+        "card": "",
+        "cardSel": "",
+        "container": "form:co-billing-form",
+        "prev": "Address 2:",
+        "next": "",
+        "parent": "div.inputs",
+        "path": "div>div>div>div>div>div>div>input",
+        "visible": true,
+        "_gt": ""
+      },
+      "volatile": [],
+      "seen": 10,
+      "updated": "2026-11-01T19:36:31.143Z",
+      "source": "setup"
+    },
+    "/onepagecheckout :: getByRole('textbox', { name: 'Zip / postal code:', exact: true })": {
+      "fp": {
+        "tag": "input",
+        "role": "textbox",
+        "name": "Zip / postal code:",
+        "nearText": "",
+        "text": "",
+        "id": "BillingNewAddress_ZipPostalCode",
+        "classes": [
+          "text-box",
+          "single-line"
+        ],
+        "testid": "",
+        "attrs": {
+          "name": "BillingNewAddress.ZipPostalCode",
+          "type": "text",
+          "placeholder": "",
+          "href": ""
+        },
+        "label": "Zip / postal code:",
+        "card": "",
+        "cardSel": "",
+        "container": "form:co-billing-form",
+        "prev": "Zip / postal code:",
+        "next": "*",
+        "parent": "div.inputs",
+        "path": "div>div>div>div>div>div>div>input",
+        "visible": true,
+        "_gt": ""
+      },
+      "volatile": [],
+      "seen": 10,
+      "updated": "2026-11-01T19:36:31.143Z",
+      "source": "setup"
+    },
+    "/onepagecheckout :: getByRole('textbox', { name: 'Phone number:', exact: true })": {
+      "fp": {
+        "tag": "input",
+        "role": "textbox",
+        "name": "Phone number:",
+        "nearText": "",
+        "text": "",
+        "id": "BillingNewAddress_PhoneNumber",
+        "classes": [
+          "text-box",
+          "single-line"
+        ],
+        "testid": "",
+        "attrs": {
+          "name": "BillingNewAddress.PhoneNumber",
+          "type": "text",
+          "placeholder": "",
+          "href": ""
+        },
+        "label": "Phone number:",
+        "card": "",
+        "cardSel": "",
+        "container": "form:co-billing-form",
+        "prev": "Phone number:",
+        "next": "*",
+        "parent": "div.inputs",
+        "path": "div>div>div>div>div>div>div>input",
+        "visible": true,
+        "_gt": ""
+      },
+      "volatile": [],
+      "seen": 10,
+      "updated": "2026-11-01T19:36:31.143Z",
+      "source": "setup"
+    },
+    "/onepagecheckout :: getByRole('textbox', { name: 'Fax number:', exact: true })": {
+      "fp": {
+        "tag": "input",
+        "role": "textbox",
+        "name": "Fax number:",
+        "nearText": "",
+        "text": "",
+        "id": "BillingNewAddress_FaxNumber",
+        "classes": [
+          "text-box",
+          "single-line"
+        ],
+        "testid": "",
+        "attrs": {
+          "name": "BillingNewAddress.FaxNumber",
+          "type": "text",
+          "placeholder": "",
+          "href": ""
+        },
+        "label": "Fax number:",
+        "card": "",
+        "cardSel": "",
+        "container": "form:co-billing-form",
+        "prev": "Fax number:",
+        "next": "",
+        "parent": "div.inputs",
+        "path": "div>div>div>div>div>div>div>input",
+        "visible": true,
+        "_gt": ""
+      },
+      "volatile": [],
+      "seen": 10,
+      "updated": "2026-11-01T19:36:31.143Z",
+      "source": "setup"
+    },
+    "/onepagecheckout :: getByRole('button', { name: 'Continue', exact: true })": {
+      "fp": {
+        "tag": "input",
+        "role": "button",
+        "name": "Continue",
+        "nearText": "",
+        "text": "",
+        "id": "",
+        "classes": [
+          "button-1",
+          "payment-info-next-step-button"
+        ],
+        "testid": "",
+        "attrs": {
+          "name": "",
+          "type": "button",
+          "placeholder": "",
+          "href": ""
+        },
+        "label": "",
+        "card": "",
+        "cardSel": "",
+        "container": "",
+        "prev": "« Back",
+        "next": "Loading next step...",
+        "parent": "div.buttons",
+        "path": "div>div>div>ol>li>div>div>input",
+        "visible": true,
+        "_gt": ""
+      },
+      "volatile": [
+        "classes",
+        "prev"
+      ],
+      "seen": 30,
+      "updated": "2026-11-01T19:36:31.143Z",
+      "source": "setup"
+    },
+    "/onepagecheckout :: getByRole('radio', { name: 'Purchase Order Purchase Order', exact: true })": {
+      "fp": {
+        "tag": "input",
+        "role": "radio",
+        "name": "Purchase Order Purchase Order",
+        "nearText": "",
+        "text": "",
+        "id": "paymentmethod_3",
+        "classes": [],
+        "testid": "",
+        "attrs": {
+          "name": "paymentmethod",
+          "type": "radio",
+          "placeholder": "",
+          "href": ""
+        },
+        "label": "Purchase Order Purchase Order",
+        "card": "",
+        "cardSel": "",
+        "container": "form:co-payment-method-form",
+        "prev": "",
+        "next": "Purchase Order",
+        "parent": "div.payment-details",
+        "path": "div>div>div>ul>li>div>div>input",
+        "visible": true,
+        "_gt": ""
+      },
+      "volatile": [],
+      "seen": 10,
+      "updated": "2026-11-01T19:36:31.143Z",
+      "source": "setup"
+    },
+    "/onepagecheckout :: getByRole('textbox', { name: 'PO Number', exact: true })": {
+      "fp": {
+        "tag": "input",
+        "role": "textbox",
+        "name": "PO Number",
+        "nearText": "",
+        "text": "",
+        "id": "PurchaseOrderNumber",
+        "classes": [],
+        "testid": "",
+        "attrs": {
+          "name": "PurchaseOrderNumber",
+          "type": "text",
+          "placeholder": "",
+          "href": ""
+        },
+        "label": "PO Number",
+        "card": "",
+        "cardSel": "",
+        "container": "tr:",
+        "prev": "",
+        "next": "",
+        "parent": "td.",
+        "path": "div>div>div>table>tbody>tr>td>input",
+        "visible": true,
+        "_gt": ""
+      },
+      "volatile": [],
+      "seen": 10,
+      "updated": "2026-11-01T19:36:31.143Z",
+      "source": "setup"
+    }
+  }
+}

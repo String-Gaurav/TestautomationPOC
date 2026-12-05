@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "qa-console",
+      "runtimeExecutable": "node",
+      "runtimeArgs": ["console/server.mjs"],
+      "port": 4300
+    }
+  ]
+}

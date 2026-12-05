@@ -1,0 +1,1225 @@
+{
+  "status": "passed",
+  "tests": [
+    {
+      "title": "L2 legacy: add Trail Runner 2 to the cart",
+      "file": "tests/legacy/legacy.spec.ts",
+      "repeat": 0,
+      "status": "passed",
+      "error": null,
+      "steps": [
+        {
+          "key": "locator('.product-card:has(h3:text-is(\"Trail Runner 2\")) .add-to-cart')",
+          "page": "/products",
+          "action": "click",
+          "fp": {
+            "tag": "button",
+            "role": "button",
+            "name": "Add to cart",
+            "nearText": "",
+            "text": "Add to cart",
+            "id": "",
+            "classes": [
+              "btn",
+              "add-to-cart"
+            ],
+            "testid": "",
+            "attrs": {
+              "name": "",
+              "type": "",
+              "placeholder": "",
+              "href": ""
+            },
+            "label": "",
+            "card": "Trail Runner 2",
+            "cardSel": "article.product-card",
+            "container": "article:Trail Runner 2",
+            "prev": "€50.00",
+            "next": "",
+            "parent": "article.product-card",
+            "path": "main>div>article>button",
+            "visible": true,
+            "_gt": "plp.card.add[TR2]"
+          },
+          "usedFix": null,
+          "slowMs": null
+        }
+      ],
+      "evidence": [],
+      "redirects": [],
+      "shot": null
+    },
+    {
+      "title": "L3 legacy: add the first product to the cart",
+      "file": "tests/legacy/legacy.spec.ts",
+      "repeat": 0,
+      "status": "passed",
+      "error": null,
+      "steps": [
+        {
+          "key": "locator('article button').first()",
+          "page": "/products",
+          "action": "click",
+          "fp": {
+            "tag": "button",
+            "role": "button",
+            "name": "Add to cart",
+            "nearText": "",
+            "text": "Add to cart",
+            "id": "",
+            "classes": [
+              "btn",
+              "add-to-cart"
+            ],
+            "testid": "",
+            "attrs": {
+              "name": "",
+              "type": "",
+              "placeholder": "",
+              "href": ""
+            },
+            "label": "",
+            "card": "Trail Runner 2",
+            "cardSel": "article.product-card",
+            "container": "article:Trail Runner 2",
+            "prev": "€50.00",
+            "next": "",
+            "parent": "article.product-card",
+            "path": "main>div>article>button",
+            "visible": true,
+            "_gt": "plp.card.add[TR2]"
+          },
+          "usedFix": null,
+          "slowMs": null
+        }
+      ],
+      "evidence": [],
+      "redirects": [],
+      "shot": null
+    },
+    {
+      "title": "L1 legacy: log in with Remember me",
+      "file": "tests/legacy/legacy.spec.ts",
+      "repeat": 1,
+      "status": "passed",
+      "error": null,
+      "steps": [
+        {
+          "key": "locator('#email')",
+          "page": "/login",
+          "action": "fill",
+          "fp": {
+            "tag": "input",
+            "role": "textbox",
+            "name": "Email",
+            "nearText": "",
+            "text": "",
+            "id": "email",
+            "classes": [],
+            "testid": "login-email",
+            "attrs": {
+              "name": "email",
+              "type": "email",
+              "placeholder": "you@example.com",
+              "href": ""
+            },
+            "label": "Email",
+            "card": "",
+            "cardSel": "",
+            "container": "form:login-form",
+            "prev": "Email",
+            "next": "",
+            "parent": "div.field",
+            "path": "main>form>div>input",
+            "visible": true,
+            "_gt": "login.email"
+          },
+          "usedFix": null,
+          "slowMs": null
+        },
+        {
+          "key": "locator('#password')",
+          "page": "/login",
+          "action": "fill",
+          "fp": {
+            "tag": "input",
+            "role": "textbox",
+            "name": "Password",
+            "nearText": "",
+            "text": "",
+            "id": "password",
+            "classes": [],
+            "testid": "login-password",
+            "attrs": {
+              "name": "password",
+              "type": "password",
+              "placeholder": "",
+              "href": ""
+            },
+            "label": "Password",
+            "card": "",
+            "cardSel": "",
+            "container": "form:login-form",
+            "prev": "Password",
+            "next": "",
+            "parent": "div.field",
+            "path": "main>form>div>input",
+            "visible": true,
+            "_gt": "login.password"
+          },
+          "usedFix": null,
+          "slowMs": null
+        },
+        {
+          "key": "locator('//input[@id=\\'remember\\']')",
+          "page": "/login",
+          "action": "check",
+          "fp": {
+            "tag": "input",
+            "role": "checkbox",
+            "name": "Remember me",
+            "nearText": "",
+            "text": "",
+            "id": "remember",
+            "classes": [],
+            "testid": "",
+            "attrs": {
+              "name": "",
+              "type": "checkbox",
+              "placeholder": "",
+              "href": ""
+            },
+            "label": "Remember me",
+            "card": "",
+            "cardSel": "",
+            "container": "form:login-form",
+            "prev": "",
+            "next": "Remember me",
+            "parent": "div.field-inline",
+            "path": "main>form>div>input",
+            "visible": true,
+            "_gt": "login.remember"
+          },
+          "usedFix": null,
+          "slowMs": null
+        },
+        {
+          "key": "locator('form > div.form-actions > button:nth-child(1)')",
+          "page": "/login",
+          "action": "click",
+          "fp": {
+            "tag": "button",
+            "role": "button",
+            "name": "Log in",
+            "nearText": "",
+            "text": "Log in",
+            "id": "login-btn",
+            "classes": [
+              "btn",
+              "btn-primary",
+              "btn-lg"
+            ],
+            "testid": "login-submit",
+            "attrs": {
+              "name": "",
+              "type": "submit",
+              "placeholder": "",
+              "href": ""
+            },
+            "label": "",
+            "card": "",
+            "cardSel": "",
+            "container": "form:login-form",
+            "prev": "",
+            "next": "Continue with SSO",
+            "parent": "div.form-actions",
+            "path": "main>form>div>button",
+            "visible": true,
+            "_gt": "login.submit"
+          },
+          "usedFix": null,
+          "slowMs": null
+        }
+      ],
+      "evidence": [],
+      "redirects": [],
+      "shot": null
+    },
+    {
+      "title": "L1 legacy: log in with Remember me",
+      "file": "tests/legacy/legacy.spec.ts",
+      "repeat": 0,
+      "status": "passed",
+      "error": null,
+      "steps": [
+        {
+          "key": "locator('#email')",
+          "page": "/login",
+          "action": "fill",
+          "fp": {
+            "tag": "input",
+            "role": "textbox",
+            "name": "Email",
+            "nearText": "",
+            "text": "",
+            "id": "email",
+            "classes": [],
+            "testid": "login-email",
+            "attrs": {
+              "name": "email",
+              "type": "email",
+              "placeholder": "you@example.com",
+              "href": ""
+            },
+            "label": "Email",
+            "card": "",
+            "cardSel": "",
+            "container": "form:login-form",
+            "prev": "Email",
+            "next": "",
+            "parent": "div.field",
+            "path": "main>form>div>input",
+            "visible": true,
+            "_gt": "login.email"
+          },
+          "usedFix": null,
+          "slowMs": null
+        },
+        {
+          "key": "locator('#password')",
+          "page": "/login",
+          "action": "fill",
+          "fp": {
+            "tag": "input",
+            "role": "textbox",
+            "name": "Password",
+            "nearText": "",
+            "text": "",
+            "id": "password",
+            "classes": [],
+            "testid": "login-password",
+            "attrs": {
+              "name": "password",
+              "type": "password",
+              "placeholder": "",
+              "href": ""
+            },
+            "label": "Password",
+            "card": "",
+            "cardSel": "",
+            "container": "form:login-form",
+            "prev": "Password",
+            "next": "",
+            "parent": "div.field",
+            "path": "main>form>div>input",
+            "visible": true,
+            "_gt": "login.password"
+          },
+          "usedFix": null,
+          "slowMs": null
+        },
+        {
+          "key": "locator('//input[@id=\\'remember\\']')",
+          "page": "/login",
+          "action": "check",
+          "fp": {
+            "tag": "input",
+            "role": "checkbox",
+            "name": "Remember me",
+            "nearText": "",
+            "text": "",
+            "id": "remember",
+            "classes": [],
+            "testid": "",
+            "attrs": {
+              "name": "",
+              "type": "checkbox",
+              "placeholder": "",
+              "href": ""
+            },
+            "label": "Remember me",
+            "card": "",
+            "cardSel": "",
+            "container": "form:login-form",
+            "prev": "",
+            "next": "Remember me",
+            "parent": "div.field-inline",
+            "path": "main>form>div>input",
+            "visible": true,
+            "_gt": "login.remember"
+          },
+          "usedFix": null,
+          "slowMs": null
+        },
+        {
+          "key": "locator('form > div.form-actions > button:nth-child(1)')",
+          "page": "/login",
+          "action": "click",
+          "fp": {
+            "tag": "button",
+            "role": "button",
+            "name": "Log in",
+            "nearText": "",
+            "text": "Log in",
+            "id": "login-btn",
+            "classes": [
+              "btn",
+              "btn-primary",
+              "btn-lg"
+            ],
+            "testid": "login-submit",
+            "attrs": {
+              "name": "",
+              "type": "submit",
+              "placeholder": "",
+              "href": ""
+            },
+            "label": "",
+            "card": "",
+            "cardSel": "",
+            "container": "form:login-form",
+            "prev": "",
+            "next": "Continue with SSO",
+            "parent": "div.form-actions",
+            "path": "main>form>div>button",
+            "visible": true,
+            "_gt": "login.submit"
+          },
+          "usedFix": null,
+          "slowMs": null
+        }
+      ],
+      "evidence": [],
+      "redirects": [],
+      "shot": null
+    },
+    {
+      "title": "L3 legacy: add the first product to the cart",
+      "file": "tests/legacy/legacy.spec.ts",
+      "repeat": 1,
+      "status": "passed",
+      "error": null,
+      "steps": [
+        {
+          "key": "locator('article button').first()",
+          "page": "/products",
+          "action": "click",
+          "fp": {
+            "tag": "button",
+            "role": "button",
+            "name": "Add to cart",
+            "nearText": "",
+            "text": "Add to cart",
+            "id": "",
+            "classes": [
+              "btn",
+              "add-to-cart"
+            ],
+            "testid": "",
+            "attrs": {
+              "name": "",
+              "type": "",
+              "placeholder": "",
+              "href": ""
+            },
+            "label": "",
+            "card": "Trail Runner 2",
+            "cardSel": "article.product-card",
+            "container": "article:Trail Runner 2",
+            "prev": "€50.00",
+            "next": "",
+            "parent": "article.product-card",
+            "path": "main>div>article>button",
+            "visible": true,
+            "_gt": "plp.card.add[TR2]"
+          },
+          "usedFix": null,
+          "slowMs": null
+        }
+      ],
+      "evidence": [],
+      "redirects": [],
+      "shot": null
+    },
+    {
+      "title": "L2 legacy: add Trail Runner 2 to the cart",
+      "file": "tests/legacy/legacy.spec.ts",
+      "repeat": 1,
+      "status": "passed",
+      "error": null,
+      "steps": [
+        {
+          "key": "locator('.product-card:has(h3:text-is(\"Trail Runner 2\")) .add-to-cart')",
+          "page": "/products",
+          "action": "click",
+          "fp": {
+            "tag": "button",
+            "role": "button",
+            "name": "Add to cart",
+            "nearText": "",
+            "text": "Add to cart",
+            "id": "",
+            "classes": [
+              "btn",
+              "add-to-cart"
+            ],
+            "testid": "",
+            "attrs": {
+              "name": "",
+              "type": "",
+              "placeholder": "",
+              "href": ""
+            },
+            "label": "",
+            "card": "Trail Runner 2",
+            "cardSel": "article.product-card",
+            "container": "article:Trail Runner 2",
+            "prev": "€50.00",
+            "next": "",
+            "parent": "article.product-card",
+            "path": "main>div>article>button",
+            "visible": true,
+            "_gt": "plp.card.add[TR2]"
+          },
+          "usedFix": null,
+          "slowMs": null
+        }
+      ],
+      "evidence": [],
+      "redirects": [],
+      "shot": null
+    },
+    {
+      "title": "L3 legacy: add the first product to the cart",
+      "file": "tests/legacy/legacy.spec.ts",
+      "repeat": 2,
+      "status": "passed",
+      "error": null,
+      "steps": [
+        {
+          "key": "locator('article button').first()",
+          "page": "/products",
+          "action": "click",
+          "fp": {
+            "tag": "button",
+            "role": "button",
+            "name": "Add to cart",
+            "nearText": "",
+            "text": "Add to cart",
+            "id": "",
+            "classes": [
+              "btn",
+              "add-to-cart"
+            ],
+            "testid": "",
+            "attrs": {
+              "name": "",
+              "type": "",
+              "placeholder": "",
+              "href": ""
+            },
+            "label": "",
+            "card": "Trail Runner 2",
+            "cardSel": "article.product-card",
+            "container": "article:Trail Runner 2",
+            "prev": "€50.00",
+            "next": "",
+            "parent": "article.product-card",
+            "path": "main>div>article>button",
+            "visible": true,
+            "_gt": "plp.card.add[TR2]"
+          },
+          "usedFix": null,
+          "slowMs": null
+        }
+      ],
+      "evidence": [],
+      "redirects": [],
+      "shot": null
+    },
+    {
+      "title": "L1 legacy: log in with Remember me",
+      "file": "tests/legacy/legacy.spec.ts",
+      "repeat": 2,
+      "status": "passed",
+      "error": null,
+      "steps": [
+        {
+          "key": "locator('#email')",
+          "page": "/login",
+          "action": "fill",
+          "fp": {
+            "tag": "input",
+            "role": "textbox",
+            "name": "Email",
+            "nearText": "",
+            "text": "",
+            "id": "email",
+            "classes": [],
+            "testid": "login-email",
+            "attrs": {
+              "name": "email",
+              "type": "email",
+              "placeholder": "you@example.com",
+              "href": ""
+            },
+            "label": "Email",
+            "card": "",
+            "cardSel": "",
+            "container": "form:login-form",
+            "prev": "Email",
+            "next": "",
+            "parent": "div.field",
+            "path": "main>form>div>input",
+            "visible": true,
+            "_gt": "login.email"
+          },
+          "usedFix": null,
+          "slowMs": null
+        },
+        {
+          "key": "locator('#password')",
+          "page": "/login",
+          "action": "fill",
+          "fp": {
+            "tag": "input",
+            "role": "textbox",
+            "name": "Password",
+            "nearText": "",
+            "text": "",
+            "id": "password",
+            "classes": [],
+            "testid": "login-password",
+            "attrs": {
+              "name": "password",
+              "type": "password",
+              "placeholder": "",
+              "href": ""
+            },
+            "label": "Password",
+            "card": "",
+            "cardSel": "",
+            "container": "form:login-form",
+            "prev": "Password",
+            "next": "",
+            "parent": "div.field",
+            "path": "main>form>div>input",
+            "visible": true,
+            "_gt": "login.password"
+          },
+          "usedFix": null,
+          "slowMs": null
+        },
+        {
+          "key": "locator('//input[@id=\\'remember\\']')",
+          "page": "/login",
+          "action": "check",
+          "fp": {
+            "tag": "input",
+            "role": "checkbox",
+            "name": "Remember me",
+            "nearText": "",
+            "text": "",
+            "id": "remember",
+            "classes": [],
+            "testid": "",
+            "attrs": {
+              "name": "",
+              "type": "checkbox",
+              "placeholder": "",
+              "href": ""
+            },
+            "label": "Remember me",
+            "card": "",
+            "cardSel": "",
+            "container": "form:login-form",
+            "prev": "",
+            "next": "Remember me",
+            "parent": "div.field-inline",
+            "path": "main>form>div>input",
+            "visible": true,
+            "_gt": "login.remember"
+          },
+          "usedFix": null,
+          "slowMs": null
+        },
+        {
+          "key": "locator('form > div.form-actions > button:nth-child(1)')",
+          "page": "/login",
+          "action": "click",
+          "fp": {
+            "tag": "button",
+            "role": "button",
+            "name": "Log in",
+            "nearText": "",
+            "text": "Log in",
+            "id": "login-btn",
+            "classes": [
+              "btn",
+              "btn-primary",
+              "btn-lg"
+            ],
+            "testid": "login-submit",
+            "attrs": {
+              "name": "",
+              "type": "submit",
+              "placeholder": "",
+              "href": ""
+            },
+            "label": "",
+            "card": "",
+            "cardSel": "",
+            "container": "form:login-form",
+            "prev": "",
+            "next": "Continue with SSO",
+            "parent": "div.form-actions",
+            "path": "main>form>div>button",
+            "visible": true,
+            "_gt": "login.submit"
+          },
+          "usedFix": null,
+          "slowMs": null
+        }
+      ],
+      "evidence": [],
+      "redirects": [],
+      "shot": null
+    },
+    {
+      "title": "L2 legacy: add Trail Runner 2 to the cart",
+      "file": "tests/legacy/legacy.spec.ts",
+      "repeat": 2,
+      "status": "passed",
+      "error": null,
+      "steps": [
+        {
+          "key": "locator('.product-card:has(h3:text-is(\"Trail Runner 2\")) .add-to-cart')",
+          "page": "/products",
+          "action": "click",
+          "fp": {
+            "tag": "button",
+            "role": "button",
+            "name": "Add to cart",
+            "nearText": "",
+            "text": "Add to cart",
+            "id": "",
+            "classes": [
+              "btn",
+              "add-to-cart"
+            ],
+            "testid": "",
+            "attrs": {
+              "name": "",
+              "type": "",
+              "placeholder": "",
+              "href": ""
+            },
+            "label": "",
+            "card": "Trail Runner 2",
+            "cardSel": "article.product-card",
+            "container": "article:Trail Runner 2",
+            "prev": "€50.00",
+            "next": "",
+            "parent": "article.product-card",
+            "path": "main>div>article>button",
+            "visible": true,
+            "_gt": "plp.card.add[TR2]"
+          },
+          "usedFix": null,
+          "slowMs": null
+        }
+      ],
+      "evidence": [],
+      "redirects": [],
+      "shot": null
+    },
+    {
+      "title": "L3 legacy: add the first product to the cart",
+      "file": "tests/legacy/legacy.spec.ts",
+      "repeat": 3,
+      "status": "passed",
+      "error": null,
+      "steps": [
+        {
+          "key": "locator('article button').first()",
+          "page": "/products",
+          "action": "click",
+          "fp": {
+            "tag": "button",
+            "role": "button",
+            "name": "Add to cart",
+            "nearText": "",
+            "text": "Add to cart",
+            "id": "",
+            "classes": [
+              "btn",
+              "add-to-cart"
+            ],
+            "testid": "",
+            "attrs": {
+              "name": "",
+              "type": "",
+              "placeholder": "",
+              "href": ""
+            },
+            "label": "",
+            "card": "Trail Runner 2",
+            "cardSel": "article.product-card",
+            "container": "article:Trail Runner 2",
+            "prev": "€50.00",
+            "next": "",
+            "parent": "article.product-card",
+            "path": "main>div>article>button",
+            "visible": true,
+            "_gt": "plp.card.add[TR2]"
+          },
+          "usedFix": null,
+          "slowMs": null
+        }
+      ],
+      "evidence": [],
+      "redirects": [],
+      "shot": null
+    },
+    {
+      "title": "L1 legacy: log in with Remember me",
+      "file": "tests/legacy/legacy.spec.ts",
+      "repeat": 3,
+      "status": "passed",
+      "error": null,
+      "steps": [
+        {
+          "key": "locator('#email')",
+          "page": "/login",
+          "action": "fill",
+          "fp": {
+            "tag": "input",
+            "role": "textbox",
+            "name": "Email",
+            "nearText": "",
+            "text": "",
+            "id": "email",
+            "classes": [],
+            "testid": "login-email",
+            "attrs": {
+              "name": "email",
+              "type": "email",
+              "placeholder": "you@example.com",
+              "href": ""
+            },
+            "label": "Email",
+            "card": "",
+            "cardSel": "",
+            "container": "form:login-form",
+            "prev": "Email",
+            "next": "",
+            "parent": "div.field",
+            "path": "main>form>div>input",
+            "visible": true,
+            "_gt": "login.email"
+          },
+          "usedFix": null,
+          "slowMs": null
+        },
+        {
+          "key": "locator('#password')",
+          "page": "/login",
+          "action": "fill",
+          "fp": {
+            "tag": "input",
+            "role": "textbox",
+            "name": "Password",
+            "nearText": "",
+            "text": "",
+            "id": "password",
+            "classes": [],
+            "testid": "login-password",
+            "attrs": {
+              "name": "password",
+              "type": "password",
+              "placeholder": "",
+              "href": ""
+            },
+            "label": "Password",
+            "card": "",
+            "cardSel": "",
+            "container": "form:login-form",
+            "prev": "Password",
+            "next": "",
+            "parent": "div.field",
+            "path": "main>form>div>input",
+            "visible": true,
+            "_gt": "login.password"
+          },
+          "usedFix": null,
+          "slowMs": null
+        },
+        {
+          "key": "locator('//input[@id=\\'remember\\']')",
+          "page": "/login",
+          "action": "check",
+          "fp": {
+            "tag": "input",
+            "role": "checkbox",
+            "name": "Remember me",
+            "nearText": "",
+            "text": "",
+            "id": "remember",
+            "classes": [],
+            "testid": "",
+            "attrs": {
+              "name": "",
+              "type": "checkbox",
+              "placeholder": "",
+              "href": ""
+            },
+            "label": "Remember me",
+            "card": "",
+            "cardSel": "",
+            "container": "form:login-form",
+            "prev": "",
+            "next": "Remember me",
+            "parent": "div.field-inline",
+            "path": "main>form>div>input",
+            "visible": true,
+            "_gt": "login.remember"
+          },
+          "usedFix": null,
+          "slowMs": null
+        },
+        {
+          "key": "locator('form > div.form-actions > button:nth-child(1)')",
+          "page": "/login",
+          "action": "click",
+          "fp": {
+            "tag": "button",
+            "role": "button",
+            "name": "Log in",
+            "nearText": "",
+            "text": "Log in",
+            "id": "login-btn",
+            "classes": [
+              "btn",
+              "btn-primary",
+              "btn-lg"
+            ],
+            "testid": "login-submit",
+            "attrs": {
+              "name": "",
+              "type": "submit",
+              "placeholder": "",
+              "href": ""
+            },
+            "label": "",
+            "card": "",
+            "cardSel": "",
+            "container": "form:login-form",
+            "prev": "",
+            "next": "Continue with SSO",
+            "parent": "div.form-actions",
+            "path": "main>form>div>button",
+            "visible": true,
+            "_gt": "login.submit"
+          },
+          "usedFix": null,
+          "slowMs": null
+        }
+      ],
+      "evidence": [],
+      "redirects": [],
+      "shot": null
+    },
+    {
+      "title": "L2 legacy: add Trail Runner 2 to the cart",
+      "file": "tests/legacy/legacy.spec.ts",
+      "repeat": 3,
+      "status": "passed",
+      "error": null,
+      "steps": [
+        {
+          "key": "locator('.product-card:has(h3:text-is(\"Trail Runner 2\")) .add-to-cart')",
+          "page": "/products",
+          "action": "click",
+          "fp": {
+            "tag": "button",
+            "role": "button",
+            "name": "Add to cart",
+            "nearText": "",
+            "text": "Add to cart",
+            "id": "",
+            "classes": [
+              "btn",
+              "add-to-cart"
+            ],
+            "testid": "",
+            "attrs": {
+              "name": "",
+              "type": "",
+              "placeholder": "",
+              "href": ""
+            },
+            "label": "",
+            "card": "Trail Runner 2",
+            "cardSel": "article.product-card",
+            "container": "article:Trail Runner 2",
+            "prev": "€50.00",
+            "next": "",
+            "parent": "article.product-card",
+            "path": "main>div>article>button",
+            "visible": true,
+            "_gt": "plp.card.add[TR2]"
+          },
+          "usedFix": null,
+          "slowMs": null
+        }
+      ],
+      "evidence": [],
+      "redirects": [],
+      "shot": null
+    },
+    {
+      "title": "L3 legacy: add the first product to the cart",
+      "file": "tests/legacy/legacy.spec.ts",
+      "repeat": 4,
+      "status": "passed",
+      "error": null,
+      "steps": [
+        {
+          "key": "locator('article button').first()",
+          "page": "/products",
+          "action": "click",
+          "fp": {
+            "tag": "button",
+            "role": "button",
+            "name": "Add to cart",
+            "nearText": "",
+            "text": "Add to cart",
+            "id": "",
+            "classes": [
+              "btn",
+              "add-to-cart"
+            ],
+            "testid": "",
+            "attrs": {
+              "name": "",
+              "type": "",
+              "placeholder": "",
+              "href": ""
+            },
+            "label": "",
+            "card": "Trail Runner 2",
+            "cardSel": "article.product-card",
+            "container": "article:Trail Runner 2",
+            "prev": "€50.00",
+            "next": "",
+            "parent": "article.product-card",
+            "path": "main>div>article>button",
+            "visible": true,
+            "_gt": "plp.card.add[TR2]"
+          },
+          "usedFix": null,
+          "slowMs": null
+        }
+      ],
+      "evidence": [],
+      "redirects": [],
+      "shot": null
+    },
+    {
+      "title": "L2 legacy: add Trail Runner 2 to the cart",
+      "file": "tests/legacy/legacy.spec.ts",
+      "repeat": 4,
+      "status": "passed",
+      "error": null,
+      "steps": [
+        {
+          "key": "locator('.product-card:has(h3:text-is(\"Trail Runner 2\")) .add-to-cart')",
+          "page": "/products",
+          "action": "click",
+          "fp": {
+            "tag": "button",
+            "role": "button",
+            "name": "Add to cart",
+            "nearText": "",
+            "text": "Add to cart",
+            "id": "",
+            "classes": [
+              "btn",
+              "add-to-cart"
+            ],
+            "testid": "",
+            "attrs": {
+              "name": "",
+              "type": "",
+              "placeholder": "",
+              "href": ""
+            },
+            "label": "",
+            "card": "Trail Runner 2",
+            "cardSel": "article.product-card",
+            "container": "article:Trail Runner 2",
+            "prev": "€50.00",
+            "next": "",
+            "parent": "article.product-card",
+            "path": "main>div>article>button",
+            "visible": true,
+            "_gt": "plp.card.add[TR2]"
+          },
+          "usedFix": null,
+          "slowMs": null
+        }
+      ],
+      "evidence": [],
+      "redirects": [],
+      "shot": null
+    },
+    {
+      "title": "L1 legacy: log in with Remember me",
+      "file": "tests/legacy/legacy.spec.ts",
+      "repeat": 4,
+      "status": "passed",
+      "error": null,
+      "steps": [
+        {
+          "key": "locator('#email')",
+          "page": "/login",
+          "action": "fill",
+          "fp": {
+            "tag": "input",
+            "role": "textbox",
+            "name": "Email",
+            "nearText": "",
+            "text": "",
+            "id": "email",
+            "classes": [],
+            "testid": "login-email",
+            "attrs": {
+              "name": "email",
+              "type": "email",
+              "placeholder": "you@example.com",
+              "href": ""
+            },
+            "label": "Email",
+            "card": "",
+            "cardSel": "",
+            "container": "form:login-form",
+            "prev": "Email",
+            "next": "",
+            "parent": "div.field",
+            "path": "main>form>div>input",
+            "visible": true,
+            "_gt": "login.email"
+          },
+          "usedFix": null,
+          "slowMs": null
+        },
+        {
+          "key": "locator('#password')",
+          "page": "/login",
+          "action": "fill",
+          "fp": {
+            "tag": "input",
+            "role": "textbox",
+            "name": "Password",
+            "nearText": "",
+            "text": "",
+            "id": "password",
+            "classes": [],
+            "testid": "login-password",
+            "attrs": {
+              "name": "password",
+              "type": "password",
+              "placeholder": "",
+              "href": ""
+            },
+            "label": "Password",
+            "card": "",
+            "cardSel": "",
+            "container": "form:login-form",
+            "prev": "Password",
+            "next": "",
+            "parent": "div.field",
+            "path": "main>form>div>input",
+            "visible": true,
+            "_gt": "login.password"
+          },
+          "usedFix": null,
+          "slowMs": null
+        },
+        {
+          "key": "locator('//input[@id=\\'remember\\']')",
+          "page": "/login",
+          "action": "check",
+          "fp": {
+            "tag": "input",
+            "role": "checkbox",
+            "name": "Remember me",
+            "nearText": "",
+            "text": "",
+            "id": "remember",
+            "classes": [],
+            "testid": "",
+            "attrs": {
+              "name": "",
+              "type": "checkbox",
+              "placeholder": "",
+              "href": ""
+            },
+            "label": "Remember me",
+            "card": "",
+            "cardSel": "",
+            "container": "form:login-form",
+            "prev": "",
+            "next": "Remember me",
+            "parent": "div.field-inline",
+            "path": "main>form>div>input",
+            "visible": true,
+            "_gt": "login.remember"
+          },
+          "usedFix": null,
+          "slowMs": null
+        },
+        {
+          "key": "locator('form > div.form-actions > button:nth-child(1)')",
+          "page": "/login",
+          "action": "click",
+          "fp": {
+            "tag": "button",
+            "role": "button",
+            "name": "Log in",
+            "nearText": "",
+            "text": "Log in",
+            "id": "login-btn",
+            "classes": [
+              "btn",
+              "btn-primary",
+              "btn-lg"
+            ],
+            "testid": "login-submit",
+            "attrs": {
+              "name": "",
+              "type": "submit",
+              "placeholder": "",
+              "href": ""
+            },
+            "label": "",
+            "card": "",
+            "cardSel": "",
+            "container": "form:login-form",
+            "prev": "",
+            "next": "Continue with SSO",
+            "parent": "div.form-actions",
+            "path": "main>form>div>button",
+            "visible": true,
+            "_gt": "login.submit"
+          },
+          "usedFix": null,
+          "slowMs": null
+        }
+      ],
+      "evidence": [],
+      "redirects": [],
+      "shot": null
+    }
+  ]
+}

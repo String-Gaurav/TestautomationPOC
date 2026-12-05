@@ -1,0 +1,56 @@
+goto https://demowebshop.tricentis.com/
+click on register button
+Enter all details like
+Gender - male
+first name
+last name
+Email - gaurav123@gmail.com
+
+Password - Test@123
+Confirm password - Test@123
+
+Oncce account is created verify that account is created
+
+Then click on continue button
+
+Add any item to cart
+
+Add Recipient's Name if missing
+
+Add Recipient's Email if missing
+
+click again on add to cart
+
+verify the product has been added to cart
+
+select one or all items which are in shopping cart
+
+Click on I agree checkbox
+
+Then click on checkout
+
+Fill all the details as sample address details
+
+City:
+
+Address 1:
+
+Address 2:
+Zip / postal code:
+
+Phone number:
+
+Fax number:
+
+
+click on purchase order radio button
+
+click on continue button
+
+Enter PO Number
+
+click continue btton again
+
+check all the details like 	Confirm order details
+
+Check out all other details too.
