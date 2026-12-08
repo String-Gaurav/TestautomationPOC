@@ -1,10 +1,28 @@
 // Shared helpers for scan.mjs and verify-locators.mjs.
+//
+// Which app: ShopLab on this Mac by default. Set PLAYBOOK_SITE to a key of playbook/sites.json
+// (for example toolshop) to work on that website instead; the console does this for you.
+import fs from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL, fileURLToPath } from 'node:url';
-import { chromium } from '@playwright/test';
+import { chromium, selectors } from '@playwright/test';
 
 export const PLAYBOOK_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-export const BASE_URL = process.env.APP_URL || 'http://localhost:4100';
+const SITES = JSON.parse(fs.readFileSync(path.join(PLAYBOOK_DIR, 'sites.json'), 'utf8'));
+export const SITE_KEY = process.env.PLAYBOOK_SITE || '';
+if (SITE_KEY && !SITES[SITE_KEY]) throw new Error(`PLAYBOOK_SITE="${SITE_KEY}" is not in playbook/sites.json.`);
+export const SITE = SITE_KEY ? SITES[SITE_KEY] : null;
+export const BASE_URL = process.env.APP_URL || SITE?.url || 'http://localhost:4100';
+/** ShopLab's locator files sit in playbook/locators/; another site's in playbook/locators/<site>/. */
+export const LOCATORS_DIR = path.join(PLAYBOOK_DIR, 'locators', SITE_KEY);
+export const TEST_ID_ATTRIBUTE = SITE?.testIdAttribute || 'data-testid';
+selectors.setTestIdAttribute(TEST_ID_ATTRIBUTE);
+
+/** Waits for a page to settle. Live websites may never go network-idle (chat widgets, polling), so that wait is capped. */
+export async function settle(page) {
+  await page.waitForLoadState('load');
+  await page.waitForLoadState('networkidle', { timeout: 5000 }).catch(() => {});
+}
 
 /** Opens a browser page; runs an optional setup module (default export: async (page, baseURL) => {}). */
 export async function openPage(setup) {

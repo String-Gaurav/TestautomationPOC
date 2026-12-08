@@ -1,0 +1,25 @@
+{
+  "page": "Header",
+  "url": "/products",
+  "setup": null,
+  "elements": {
+    "cartLink": {
+      "primary": "getByRole('link', { name: 'Cart Items in cart', exact: true })",
+      "fallback": "getByRole('banner').getByRole('link', { name: 'Cart' })",
+      "description": "Header link to /cart (shared header, same on Products, Cart and Checkout). Visible text is 'Cart <count>'",
+      "addedBy": "STORY-004"
+    },
+    "cartCount": {
+      "primary": "getByLabel('Items in cart', { exact: true })",
+      "fallback": "getByTestId('cart-count')",
+      "description": "Header cart item count badge (span aria-label 'Items in cart'); text is the number, e.g. '0' or '3'. Updates client-side after each Add to cart — use toHaveText, not a one-off read",
+      "addedBy": "STORY-004"
+    },
+    "productsLink": {
+      "primary": "getByRole('link', { name: 'Products', exact: true })",
+      "fallback": "getByRole('banner').getByText('Products', { exact: true })",
+      "description": "Header nav link to /products",
+      "addedBy": "STORY-004"
+    }
+  }
+}

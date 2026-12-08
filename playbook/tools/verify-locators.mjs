@@ -1,5 +1,6 @@
 #!/usr/bin/env node
-// Checks every saved locator in playbook/locators/*.json on its page.
+// Checks every saved locator in playbook/locators/*.json on its page
+// (or playbook/locators/<site>/*.json when PLAYBOOK_SITE names a website from playbook/sites.json).
 // Each primary and fallback must match exactly 1 element, except:
 //   "many": true          → a repeated element (product cards); needs at least 1
 //   "appearsAfter": "…"   → only shows after an action (a dialog, an error); not counted, just listed
@@ -8,12 +9,12 @@
 //   node playbook/tools/verify-locators.mjs LoginPage    (one page)
 import fs from 'node:fs';
 import path from 'node:path';
-import { openPage, countOf, BASE_URL, PLAYBOOK_DIR } from './locator-utils.mjs';
+import { openPage, countOf, BASE_URL, PLAYBOOK_DIR, LOCATORS_DIR, settle } from './locator-utils.mjs';
 
-const dir = path.join(PLAYBOOK_DIR, 'locators');
+const dir = LOCATORS_DIR;
 const only = process.argv.slice(2).map(a => a.replace(/\.json$/, ''));
-const files = fs.readdirSync(dir).filter(f => f.endsWith('.json') && (!only.length || only.includes(f.replace(/\.json$/, ''))));
-if (!files.length) { console.log('No locator files found in playbook/locators/.'); process.exit(0); }
+const files = (fs.existsSync(dir) ? fs.readdirSync(dir) : []).filter(f => f.endsWith('.json') && (!only.length || only.includes(f.replace(/\.json$/, ''))));
+if (!files.length) { console.log(`No locator files found in ${path.relative(PLAYBOOK_DIR, dir) || 'locators'}/.`); process.exit(0); }
 
 let problems = 0;
 for (const file of files) {
@@ -22,7 +23,7 @@ for (const file of files) {
   const { browser, page } = await openPage(setup);
   try {
     await page.goto(new URL(store.url || '/', BASE_URL).href);
-    await page.waitForLoadState('networkidle');
+    await settle(page);
     console.log(`\n${store.page} (${store.url})`);
     for (const [name, el] of Object.entries(store.elements || {})) {
       if (el.appearsAfter) { console.log(`  • ${name}: not counted, appears after ${el.appearsAfter}`); continue; }

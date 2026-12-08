@@ -1,0 +1,25 @@
+{
+  "page": "SearchNoResultsPage",
+  "url": "/",
+  "setup": "tools/setups/toolshop/search-no-results.mjs",
+  "elements": {
+    "searchCaption": {
+      "primary": "getByRole('heading', { name: /^Searched for:/ })",
+      "fallback": "getByTestId('search-caption')",
+      "description": "h3 'Searched for: zzqxhammerless' (same element as SearchResultsPage.searchCaption)",
+      "addedBy": "STORY-005"
+    },
+    "noResultsMessage": {
+      "primary": "getByText('There are no products found.', { exact: true })",
+      "fallback": "getByTestId('no-results')",
+      "description": "Message shown when a search matches nothing; 0 product cards are shown alongside it",
+      "addedBy": "STORY-005"
+    },
+    "searchResultCount": {
+      "primary": "getByText(/products? found for/)",
+      "fallback": "getByTestId('search-result-count')",
+      "description": "Paragraph \"0 products found for 'zzqxhammerless'\"",
+      "addedBy": "STORY-005"
+    }
+  }
+}

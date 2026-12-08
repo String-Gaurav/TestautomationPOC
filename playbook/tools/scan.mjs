@@ -5,9 +5,9 @@
 //   node playbook/tools/scan.mjs /cart --setup playbook/tools/setups/cart-with-items.mjs
 //   node playbook/tools/scan.mjs /products --json
 //
-// The app URL defaults to http://localhost:4100 (set APP_URL to change it).
+// The app is ShopLab at http://localhost:4100, or the website PLAYBOOK_SITE names in playbook/sites.json.
 // It never reads data-gt attributes: those are a hidden answer key for another project.
-import { openPage, countOf, q, BASE_URL } from './locator-utils.mjs';
+import { openPage, countOf, q, BASE_URL, settle, TEST_ID_ATTRIBUTE } from './locator-utils.mjs';
 
 const args = process.argv.slice(2);
 const flag = name => { const i = args.indexOf(name); return i >= 0 ? args[i + 1] : undefined; };
@@ -18,10 +18,10 @@ const target = args.find((a, i) => !a.startsWith('--') && args[i - 1] !== '--set
 const { browser, page } = await openPage(setup);
 try {
   await page.goto(new URL(target, BASE_URL).href);
-  await page.waitForLoadState('networkidle');
+  await settle(page);
 
-  const raw = await page.evaluate(() => {
-    const sel = 'a[href],button,input,select,textarea,[role=button],[role=link],[role=checkbox],[role=tab],[role=menuitem],[role=dialog],[role=alert],[role=status],[data-testid],h1,h2';
+  const raw = await page.evaluate(testIdAttr => {
+    const sel = `a[href],button,input,select,textarea,[role=button],[role=link],[role=checkbox],[role=tab],[role=menuitem],[role=dialog],[role=alert],[role=status],[${testIdAttr}],h1,h2`;
     const clean = s => (s || '').trim().replace(/\s+/g, ' ').slice(0, 80) || null;
     return [...document.querySelectorAll(sel)].map(el => {
       const labelEl = el.id ? document.querySelector(`label[for="${CSS.escape(el.id)}"]`) : el.closest('label');
@@ -29,11 +29,11 @@ try {
       return {
         tag: el.tagName.toLowerCase(), type: el.getAttribute('type'), roleAttr: el.getAttribute('role'),
         text: clean(el.innerText), ariaLabel: el.getAttribute('aria-label'), label: clean(labelEl?.innerText),
-        placeholder: el.getAttribute('placeholder'), testId: el.getAttribute('data-testid'),
+        placeholder: el.getAttribute('placeholder'), testId: el.getAttribute(testIdAttr),
         id: el.id || null, href: el.getAttribute('href'), visible,
       };
     });
-  });
+  }, TEST_ID_ATTRIBUTE);
 
   const implicitRole = e => {
     if (e.roleAttr) return e.roleAttr;

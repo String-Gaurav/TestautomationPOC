@@ -1,0 +1,84 @@
+{
+  "page": "CartPage",
+  "url": "/checkout",
+  "setup": "tools/setups/toolshop/cart-hammer-pliers.mjs",
+  "elements": {
+    "cartStep": {
+      "primary": "getByRole('listitem').filter({ hasText: /^\\s*Cart\\s*1\\s*$/ })",
+      "fallback": "getByRole('list').getByRole('listitem').filter({ hasText: 'Cart' })",
+      "description": "Step indicator 'Cart 1' (first of 4 checkout steps: Cart, Sign in, Billing Address, Payment). All four step labels are always listed; the step *content* is what changes",
+      "addedBy": "STORY-005"
+    },
+    "cartLine": {
+      "primary": "getByRole('row').filter({ has: page.getByTestId('product-title') })",
+      "fallback": "getByRole('row').filter({ has: page.getByTestId('line-price') })",
+      "many": true,
+      "description": "One table row per cart line (2 with the setup). Pick a line with .filter({ hasText: productName }); assert toHaveCount(2) for 'exactly 2 lines'",
+      "addedBy": "STORY-005"
+    },
+    "lineProductTitle": {
+      "primary": "getByTestId('product-title')",
+      "fallback": "getByRole('row').filter({ has: page.getByTestId('line-price') }).getByRole('cell').first()",
+      "many": true,
+      "description": "Product name in a cart line. From one line: line.getByTestId('product-title'). Fallback (page-wide) gives only the FIRST line; per line use line.getByRole('cell').first()",
+      "addedBy": "STORY-005"
+    },
+    "lineQuantity": {
+      "primary": "getByRole('spinbutton', { name: /^Quantity for / })",
+      "fallback": "getByTestId('product-quantity')",
+      "many": true,
+      "description": "Quantity input per line, labelled 'Quantity for <name>' (e.g. getByLabel('Quantity for Hammer')). Assert toHaveValue('1'). Do not change it",
+      "addedBy": "STORY-005"
+    },
+    "linePrice": {
+      "primary": "getByTestId('product-price')",
+      "fallback": "getByRole('row').filter({ has: page.getByTestId('product-title') }).getByRole('cell').nth(2)",
+      "many": true,
+      "description": "Unit price per line, text like '$12.58'. From one line: line.getByTestId('product-price'). Fallback (page-wide) gives only the FIRST line; per line use line.getByRole('cell').nth(2)",
+      "addedBy": "STORY-005"
+    },
+    "lineTotal": {
+      "primary": "getByTestId('line-price')",
+      "fallback": "getByRole('row').filter({ has: page.getByTestId('product-title') }).getByRole('cell').nth(3)",
+      "many": true,
+      "description": "Line total (price × quantity) per line, text like '$12.58'. From one line: line.getByTestId('line-price'). Fallback (page-wide) gives only the FIRST line; per line use line.getByRole('cell').nth(3)",
+      "addedBy": "STORY-005"
+    },
+    "cartTotal": {
+      "primary": "getByRole('row', { name: /^Total / }).getByRole('cell').nth(3)",
+      "fallback": "getByTestId('cart-total')",
+      "description": "Cart Total amount, text like '$26.73' (row 'Total $26.73'). Compare in cents with the sum of lineTotal values",
+      "addedBy": "STORY-005"
+    },
+    "continueShoppingButton": {
+      "primary": "getByRole('button', { name: 'Continue Shopping', exact: true })",
+      "fallback": "getByTestId('continue-shopping')",
+      "description": "Continue Shopping button on the Cart step",
+      "addedBy": "STORY-005"
+    },
+    "proceedToCheckoutButton": {
+      "primary": "getByRole('button', { name: 'Proceed to checkout', exact: true })",
+      "fallback": "getByTestId('proceed-1')",
+      "description": "Proceed button of the Cart step. NEVER click it (story: no checkout). Its visibility shows the Cart step is the current step. Note: a hidden second 'Proceed to checkout' (proceed-3, address step) exists; the role locator matches only the visible one",
+      "addedBy": "STORY-005"
+    },
+    "signInStepEmailInput": {
+      "primary": "getByTestId('email')",
+      "fallback": "getByPlaceholder('Your email').first()",
+      "description": "Email field of the (hidden) Sign in step. In the DOM but hidden while on the Cart step: assert toBeHidden to show no sign-in step is displayed",
+      "addedBy": "STORY-005"
+    },
+    "paymentMethodSelect": {
+      "primary": "getByLabel('Payment Method', { exact: true })",
+      "fallback": "getByTestId('payment-method')",
+      "description": "Payment method select of the (hidden) Payment step. Assert toBeHidden on the Cart step. Never use it",
+      "addedBy": "STORY-005"
+    },
+    "billingStreetInput": {
+      "primary": "getByLabel('Street', { exact: true })",
+      "fallback": "getByTestId('street')",
+      "description": "Street field of the (hidden) Billing Address step. Assert toBeHidden on the Cart step. Never fill it",
+      "addedBy": "STORY-005"
+    }
+  }
+}

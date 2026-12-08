@@ -1,0 +1,38 @@
+{
+  "page": "ProductPage",
+  "url": "/product/01M9B2Q0M58SAJ7SZN79A8E7KH",
+  "setup": null,
+  "elements": {
+    "productName": {
+      "primary": "getByRole('heading', { level: 1 })",
+      "fallback": "getByTestId('product-name')",
+      "description": "Product name h1 (e.g. 'Hammer'). Compare with the result-card name",
+      "addedBy": "STORY-005"
+    },
+    "unitPrice": {
+      "primary": "getByLabel('unit-price', { exact: true })",
+      "fallback": "getByTestId('unit-price')",
+      "description": "Unit price number WITHOUT the $ sign, text like '12.58' (the '$' is a separate text node outside this span). Parse as a number; compare with the card's '$12.58' after stripping '$'",
+      "addedBy": "STORY-005"
+    },
+    "quantityInput": {
+      "primary": "getByLabel('Quantity', { exact: true })",
+      "fallback": "getByTestId('quantity')",
+      "description": "Quantity number field, defaults to 1. Leave it at 1 for this story",
+      "addedBy": "STORY-005"
+    },
+    "addToCartButton": {
+      "primary": "getByRole('button', { name: 'Add to cart', exact: true })",
+      "fallback": "getByTestId('add-to-cart')",
+      "description": "Add to cart button. Disabled for out-of-stock products (check toBeEnabled)",
+      "addedBy": "STORY-005"
+    },
+    "addedToCartToast": {
+      "primary": "getByRole('alert', { name: 'Product added to shopping cart.', exact: true })",
+      "fallback": "getByText('Product added to shopping cart.', { exact: true })",
+      "appearsAfter": "clicking addToCartButton (toast disappears after a few seconds; assert toBeVisible right after the click, no fixed wait)",
+      "description": "Toast confirming the add. Checked live with setups/toolshop/add-to-cart-toast.mjs: both locators matched exactly 1",
+      "addedBy": "STORY-005"
+    }
+  }
+}

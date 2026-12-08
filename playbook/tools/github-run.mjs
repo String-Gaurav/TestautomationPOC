@@ -66,6 +66,12 @@ const outDir = path.resolve(ROOT, String(opts.out));
 const rel = p => path.relative(ROOT, p) || '.';
 const branch = `playbook/${story}`;
 
+// A story for another website names it in tests/<STORY-ID>/site.json (see playbook/sites.json).
+const marker = path.join(ROOT, 'playbook/tests', story, 'site.json');
+const siteKey = story !== 'all' && fs.existsSync(marker) ? JSON.parse(fs.readFileSync(marker, 'utf8')).site : '';
+const site = siteKey ? JSON.parse(fs.readFileSync(path.join(ROOT, 'playbook/sites.json'), 'utf8'))[siteKey] : null;
+const target = site ? `${site.name} (${site.url})` : `ShopLab ${release}${switches ? ` + ${switches}` : ''}`;
+
 // ---------- helpers ----------
 
 function sh(cmd, args, { env, allowFail = false } = {}) {
@@ -108,7 +114,7 @@ try {
     commit = head;
   } else {
     commit = git(['commit-tree', tree, '-p', head, '-m',
-      `Playbook ${story}: run on GitHub (ShopLab ${release}${switches ? ` + ${switches}` : ''})\n\nMade by playbook/tools/github-run.mjs. Not on main.`]);
+      `Playbook ${story}: run on GitHub (${target})\n\nMade by playbook/tools/github-run.mjs. Not on main.`]);
     changed = git(['diff', '--name-status', head, commit]).split('\n').filter(Boolean);
   }
 } finally {
@@ -197,13 +203,12 @@ const stats = { passed: count('passed'), failed: count('failed'), flaky: count('
 const htmlReport = path.join(reportDir, 'results', 'html', 'index.html');
 
 const result = {
-  story, release, switches, branch, commit, runId, url: info.url, conclusion: info.conclusion,
+  story, release, switches, site: siteKey || 'shoplab', branch, commit, runId, url: info.url, conclusion: info.conclusion,
   finishedAt: new Date().toISOString(), stats, tests,
   report: fs.existsSync(htmlReport) ? rel(htmlReport) : null,
 };
 fs.writeFileSync(path.join(outDir, 'github.json'), JSON.stringify(result, null, 2) + '\n');
 
-const target = `ShopLab ${release}${switches ? ` + ${switches}` : ''}`;
 const md = [
   `# GitHub Actions run: ${story} on ${target}`,
   '',

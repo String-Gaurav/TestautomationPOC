@@ -1,0 +1,67 @@
+{
+  "page": "ProductsPage",
+  "url": "/products",
+  "setup": null,
+  "elements": {
+    "pageHeading": {
+      "primary": "getByRole('heading', { name: 'Products', exact: true })",
+      "fallback": "getByRole('main').getByText('Products', { exact: true })",
+      "description": "Products page h1",
+      "addedBy": "STORY-004"
+    },
+    "productCard": {
+      "primary": "getByRole('article')",
+      "fallback": "getByTestId('product-card')",
+      "many": true,
+      "description": "Repeated product card (4 on v1). Pick one with .filter({ has: page.getByRole('heading', { name: '<product name>', exact: true }) }) or .filter({ hasText: '<product name>' }); count with toHaveCount(4). Never use position",
+      "addedBy": "STORY-004"
+    },
+    "productCardName": {
+      "primary": "getByRole('article').getByRole('heading', { level: 3 })",
+      "fallback": "getByTestId('product-card').getByRole('heading')",
+      "many": true,
+      "description": "Child of productCard: the product name heading (h3). Use inside a filtered productCard",
+      "addedBy": "STORY-004"
+    },
+    "productCardPrice": {
+      "primary": "getByRole('article').getByRole('paragraph')",
+      "fallback": "getByTestId('product-card').getByText(/^€\\d+\\.\\d{2}$/)",
+      "many": true,
+      "description": "Child of productCard: the price text, e.g. '€30.00'. Use inside a productCard filtered by product name",
+      "addedBy": "STORY-004"
+    },
+    "productCardAddToCartButton": {
+      "primary": "getByRole('article').getByRole('button', { name: 'Add to cart', exact: true })",
+      "fallback": "getByTestId('product-card').getByRole('button', { name: 'Add to cart' })",
+      "many": true,
+      "description": "Child of productCard: Add to cart button (4 identical buttons). Always scope to a productCard filtered by product name",
+      "addedBy": "STORY-004"
+    },
+    "rainJacketAddToCartButton": {
+      "primary": "getByRole('article').filter({ has: page.getByRole('heading', { name: 'Rain Jacket', exact: true }) }).getByRole('button', { name: 'Add to cart', exact: true })",
+      "fallback": "getByTestId('product-card').filter({ hasText: 'Rain Jacket' }).getByRole('button', { name: 'Add to cart' })",
+      "description": "Add to cart on the Rain Jacket card (productCard filtered by name)",
+      "addedBy": "STORY-004"
+    },
+    "dayPackAddToCartButton": {
+      "primary": "getByRole('article').filter({ has: page.getByRole('heading', { name: 'Day Pack', exact: true }) }).getByRole('button', { name: 'Add to cart', exact: true })",
+      "fallback": "getByTestId('product-card').filter({ hasText: 'Day Pack' }).getByRole('button', { name: 'Add to cart' })",
+      "description": "Add to cart on the Day Pack card (productCard filtered by name)",
+      "addedBy": "STORY-004"
+    },
+    "cityWalkerAddToCartButton": {
+      "primary": "getByRole('article').filter({ has: page.getByRole('heading', { name: 'City Walker', exact: true }) }).getByRole('button', { name: 'Add to cart', exact: true })",
+      "fallback": "getByTestId('product-card').filter({ hasText: 'City Walker' }).getByRole('button', { name: 'Add to cart' })",
+      "description": "Add to cart on the City Walker card (productCard filtered by name)",
+      "addedBy": "STORY-004"
+    },
+    "addedToCartToast": {
+      "primary": "getByRole('status').filter({ hasText: 'Added to cart' })",
+      "fallback": "getByText('Added to cart', { exact: true })",
+      "appearsAfter": "clicking an Add to cart button (each toast shows ~2.5 s)",
+      "many": true,
+      "description": "'Added to cart' toast (role=status). Checked live in attempt 2: every click adds a NEW toast and they stack, so 3 quick clicks show 3 toasts at once. Never assert toHaveCount(1) or toBeVisible() on the plain locator (strict-mode error after the 2nd click). Use .last() for the newest toast, or toHaveCount(n) right after the n-th click",
+      "addedBy": "STORY-004"
+    }
+  }
+}
