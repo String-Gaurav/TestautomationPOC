@@ -1,0 +1,38 @@
+{
+  "page": "LoginPage",
+  "url": "/login",
+  "setup": null,
+  "elements": {
+    "loginHeading": {
+      "primary": "getByRole('heading', { name: 'Log in', exact: true })",
+      "fallback": "getByRole('heading', { level: 1 })",
+      "description": "Page H1 'Log in'; use to assert the shopper is still on the Login page. Fallback is the only level-1 heading (getByText('Log in') is ambiguous — also matches the Log in button).",
+      "addedBy": "STORY-002"
+    },
+    "emailInput": {
+      "primary": "getByRole('textbox', { name: 'Email', exact: true })",
+      "fallback": "getByTestId('login-email')",
+      "description": "Email input on the Login form",
+      "addedBy": "STORY-002"
+    },
+    "passwordInput": {
+      "primary": "getByLabel('Password', { exact: true })",
+      "fallback": "getByTestId('login-password')",
+      "description": "Password input (type=password has no role, so getByLabel is primary)",
+      "addedBy": "STORY-002"
+    },
+    "loginButton": {
+      "primary": "getByRole('button', { name: 'Log in', exact: true })",
+      "fallback": "getByTestId('login-submit')",
+      "description": "Log in submit button",
+      "addedBy": "STORY-002"
+    },
+    "loginError": {
+      "primary": "getByTestId('login-error')",
+      "fallback": "getByText('Wrong email or password', { exact: true })",
+      "description": "Error banner (role=alert). Appears only after a failed login submit. NOTE: current build (bug B01) suppresses this message, so it may stay empty/hidden.",
+      "addedBy": "STORY-002",
+      "appearsAfter": "a failed login submit"
+    }
+  }
+}

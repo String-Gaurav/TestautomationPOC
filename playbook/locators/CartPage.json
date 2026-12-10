@@ -1,0 +1,68 @@
+{
+  "page": "CartPage",
+  "url": "/cart",
+  "setup": "tools/setups/logged-in-cart.mjs",
+  "elements": {
+    "cartHeading": {
+      "primary": "getByRole('heading', { name: 'Your cart', exact: true })",
+      "fallback": "getByText('Your cart', { exact: true })",
+      "description": "Cart page H1 'Your cart'",
+      "addedBy": "STORY-002"
+    },
+    "cartBadge": {
+      "primary": "getByTestId('cart-count')",
+      "fallback": null,
+      "description": "Header cart badge showing the number of items in the cart. getByTestId is the only stable unique locator: the badge is a bare <span> with no role/label, and its text is just the count digit (dynamic, not unique), so there is no role/label/text fallback.",
+      "addedBy": "STORY-002"
+    },
+    "orderSummaryHeading": {
+      "primary": "getByRole('heading', { name: 'Order summary', exact: true })",
+      "fallback": "getByText('Order summary', { exact: true })",
+      "description": "H2 'Order summary' in the summary panel",
+      "addedBy": "STORY-002"
+    },
+    "summarySubtotal": {
+      "primary": "getByTestId('summary-subtotal')",
+      "fallback": null,
+      "description": "Subtotal amount in the order summary (expected €70.00). getByTestId only: the amount is a bare <span> with no role/label, and the only other handle is its text value — which is the thing under assertion, so a text locator would be circular and is intentionally not used as a fallback.",
+      "addedBy": "STORY-002"
+    },
+    "summaryVat": {
+      "primary": "getByTestId('summary-vat')",
+      "fallback": null,
+      "description": "VAT amount in the order summary. Story expects €13.30 (19%); current build (bug CX9) shows €11.20 (16%). The 'VAT 19%' label text sits in the same paragraph. getByTestId only — the only other handle is the amount text, which is the value under assertion, so no text fallback.",
+      "addedBy": "STORY-002"
+    },
+    "summaryTotal": {
+      "primary": "getByTestId('summary-total')",
+      "fallback": null,
+      "description": "Total amount in the order summary (a <strong>). Story expects €83.30; current build shows €81.20. getByTestId only — the only other handle is the amount text, which is the value under assertion, so no text fallback.",
+      "addedBy": "STORY-002"
+    },
+    "checkoutButton": {
+      "primary": "getByRole('link', { name: 'Proceed to checkout', exact: true })",
+      "fallback": "getByTestId('checkout')",
+      "description": "Checkout action on the Cart page (labelled 'Proceed to checkout'); navigates to /checkout",
+      "addedBy": "STORY-002"
+    },
+    "cartRow": {
+      "primary": "getByRole('row')",
+      "fallback": "locator('tbody tr')",
+      "description": "Table rows. Primary getByRole('row') matches 3 (one header row 'Product Qty Total' plus one row per line item). Fallback locator('tbody tr') matches only the body line rows (2 here) — use it for the 'exactly two product lines' assertion. Filter by hasText product name, e.g. getByRole('row', { name: 'City Walker' }).",
+      "addedBy": "STORY-002",
+      "many": true
+    },
+    "cartRowCityWalker": {
+      "primary": "getByRole('row', { name: 'City Walker' })",
+      "fallback": "getByRole('row').filter({ hasText: 'City Walker' })",
+      "description": "Cart line row for City Walker; contains the qty (1) and line total (€40.00) cells",
+      "addedBy": "STORY-002"
+    },
+    "cartRowDayPack": {
+      "primary": "getByRole('row', { name: 'Day Pack' })",
+      "fallback": "getByRole('row').filter({ hasText: 'Day Pack' })",
+      "description": "Cart line row for Day Pack; contains the qty (1) and line total (€30.00) cells",
+      "addedBy": "STORY-002"
+    }
+  }
+}

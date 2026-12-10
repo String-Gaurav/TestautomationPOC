@@ -1,0 +1,45 @@
+{
+  "page": "ProductsPage",
+  "url": "/products",
+  "setup": "tools/setups/logged-in.mjs",
+  "elements": {
+    "productsHeading": {
+      "primary": "getByRole('heading', { name: 'Products', exact: true })",
+      "fallback": "getByRole('heading', { level: 1 })",
+      "description": "Page H1 'Products'; use to assert login landed on the Products page. Fallback is the only level-1 heading (getByText('Products') is ambiguous — also matches the nav link).",
+      "addedBy": "STORY-002"
+    },
+    "cartBadge": {
+      "primary": "getByTestId('cart-count')",
+      "fallback": null,
+      "description": "Header cart badge showing the number of items in the cart. getByTestId is the only stable unique locator: the badge is a bare <span> with no role/label, and its text is just the current count digit (dynamic, not unique), so there is no role/label/text fallback.",
+      "addedBy": "STORY-002"
+    },
+    "productCard": {
+      "primary": "getByTestId('product-card')",
+      "fallback": "locator('main article')",
+      "description": "Repeated product card (4 on the page). Filter by hasText product name, e.g. getByTestId('product-card').filter({ hasText: 'City Walker' }); the price (€40.00) and the Add to cart button live inside each card. Fallback is the CSS article container (no role/label on the card).",
+      "addedBy": "STORY-002",
+      "many": true
+    },
+    "addToCartButton": {
+      "primary": "getByRole('button', { name: 'Add to cart', exact: true })",
+      "fallback": "getByText('Add to cart', { exact: true })",
+      "description": "Repeated 'Add to cart' button (one per card, 4 total). Scope via a product card filtered by name before clicking.",
+      "addedBy": "STORY-002",
+      "many": true
+    },
+    "addToCartCityWalker": {
+      "primary": "getByTestId('product-card').filter({ hasText: 'City Walker' }).getByRole('button', { name: 'Add to cart' })",
+      "fallback": "locator('main article').filter({ hasText: 'City Walker' }).getByRole('button', { name: 'Add to cart' })",
+      "description": "Add to cart button inside the City Walker (€40.00) card",
+      "addedBy": "STORY-002"
+    },
+    "addToCartDayPack": {
+      "primary": "getByTestId('product-card').filter({ hasText: 'Day Pack' }).getByRole('button', { name: 'Add to cart' })",
+      "fallback": "locator('main article').filter({ hasText: 'Day Pack' }).getByRole('button', { name: 'Add to cart' })",
+      "description": "Add to cart button inside the Day Pack (€30.00) card",
+      "addedBy": "STORY-002"
+    }
+  }
+}

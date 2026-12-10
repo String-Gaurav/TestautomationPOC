@@ -1,0 +1,25 @@
+{
+  "page": "CheckoutPage",
+  "url": "/checkout",
+  "setup": "tools/setups/logged-in-cart.mjs",
+  "elements": {
+    "checkoutHeading": {
+      "primary": "getByRole('heading', { name: 'Checkout', exact: true })",
+      "fallback": "getByText('Checkout', { exact: true })",
+      "description": "Checkout page H1 'Checkout'",
+      "addedBy": "STORY-002"
+    },
+    "checkoutStep": {
+      "primary": "getByText('Step 1 of 4: Address', { exact: true })",
+      "fallback": "locator('main p')",
+      "description": "Step indicator paragraph 'Step 1 of 4: Address'. Fallback is the only paragraph in main (no role/testid on it).",
+      "addedBy": "STORY-002"
+    },
+    "cartBadge": {
+      "primary": "getByTestId('cart-count')",
+      "fallback": null,
+      "description": "Header cart badge showing the number of items in the cart (still 2 after entering checkout). getByTestId is the only stable unique locator: the badge is a bare <span> with no role/label, and its text is just the count digit (dynamic, not unique).",
+      "addedBy": "STORY-002"
+    }
+  }
+}
