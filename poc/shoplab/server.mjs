@@ -3,6 +3,7 @@
 import http from 'node:http';
 import { seed } from './seed.mjs';
 import { activeSwitches, SWITCHES } from './switches.mjs';
+import { createApi } from './api.mjs';
 
 const PORT = Number(process.env.SHOPLAB_PORT || 4100);
 const { release, on } = activeSwitches();
@@ -203,8 +204,11 @@ const routes = {
     body: JSON.stringify({ release, switches: [...on].map(id => ({ id, ...SWITCHES[id] })) }, null, 2) }),
 };
 
-http.createServer((req, res) => {
+const handleApi = createApi(on);
+
+http.createServer(async (req, res) => {
   const { pathname, searchParams } = new URL(req.url, 'http://x');
+  if (await handleApi(req, res, pathname, searchParams)) return;
   // CX7: the session "expired", so the cart sends the browser to Login.
   if (pathname === '/cart' && on.has('CX7')) { res.writeHead(302, { Location: '/login?expired=1' }); res.end(); return; }
   const route = routes[pathname];

@@ -13,7 +13,8 @@
 // --list      list the tests without running them
 // --release / --switches   the ShopLab version. Default: SHOPLAB_RELEASE / SHOPLAB_SWITCHES, which the console sets, else v1.
 //
-// Playwright starts its own ShopLab on port 4110. The exit code is Playwright's: 1 means a test failed.
+// Playwright starts its own ShopLab on port 4110 (not needed for a story that tests another website, see sites.json).
+// The exit code is Playwright's: 1 means a test failed.
 import { spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -52,13 +53,19 @@ if (outDir && !outDir.startsWith(ROOT + path.sep)) fail('--out must be a folder 
 
 const args = ['playwright', 'test'];
 if (tests !== 'all') args.push(`tests/${tests}`);
-if (grep) args.push('--grep', grep);
+if (grep) args.push(`--grep=${grep}`);
 if (list) args.push('--list');
 
 const env = { ...process.env, SHOPLAB_RELEASE: release, SHOPLAB_SWITCHES: switches };
 if (outDir) env.PLAYBOOK_RESULTS_DIR = outDir;
 
-console.log(`${list ? 'Listing' : 'Running'} ${tests === 'all' ? 'all tests' : `tests/${tests}`}${grep ? ` matching "${grep}"` : ''} on ShopLab ${release}${switches ? ` + ${switches}` : ''}` +
+// A story for another website names it in tests/<STORY-ID>/site.json; its tests run against that site, not ShopLab.
+const marker = path.join(PLAYBOOK, 'tests', tests, 'site.json');
+const siteKey = tests !== 'all' && fs.existsSync(marker) ? JSON.parse(fs.readFileSync(marker, 'utf8')).site : '';
+const site = siteKey ? JSON.parse(fs.readFileSync(path.join(PLAYBOOK, 'sites.json'), 'utf8'))[siteKey] : null;
+const appLabel = site ? `${site.name} (${site.url})` : `ShopLab ${release}${switches ? ` + ${switches}` : ''}`;
+
+console.log(`${list ? 'Listing' : 'Running'} ${tests === 'all' ? 'all tests' : `tests/${tests}`}${grep ? ` matching "${grep}"` : ''} on ${appLabel}` +
   (outDir && !list ? `; results → ${path.relative(ROOT, outDir)}/` : ''));
 
 const res = spawnSync('npx', args, { cwd: PLAYBOOK, env, stdio: 'inherit' });

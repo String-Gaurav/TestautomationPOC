@@ -1,0 +1,8 @@
+{
+  "toolshop": {
+    "name": "Practice Software Testing (Toolshop)",
+    "url": "https://practicesoftwaretesting.com",
+    "testIdAttribute": "data-test",
+    "about": "A public demo tool shop made for test-automation practice. Searching, product pages and the cart work without signing in. The cart page is /checkout (step 1, Cart) and shows each line's price and total, plus the cart Total. Prices and stock can change, so compute totals from the prices shown instead of hard-coding them."
+  }
+}

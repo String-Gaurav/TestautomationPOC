@@ -1,0 +1,139 @@
+{
+  "area": "Cart",
+  "setup": "tools/setups/api-login.mjs",
+  "endpoints": {
+    "addItem": {
+      "method": "POST", "path": "/api/cart/items", "auth": true,
+      "description": "Adds a quantity of a product (1 to 99); replies with the whole cart. Same sku again adds to the same line.",
+      "example": { "body": { "sku": "TR2", "quantity": 2 } },
+      "status": 201,
+      "fields": { "itemQuantity": "$.items[?(@.sku=='TR2')].quantity", "lineTotal": "$.items[?(@.sku=='TR2')].lineTotal", "subtotal": "$.subtotal", "vat": "$.vat", "total": "$.total", "currency": "$.currency", "itemName": "$.items[?(@.sku=='TR2')].name", "itemPrice": "$.items[?(@.sku=='TR2')].price", "itemsLength": "$.items.length", "itemCount": "$.itemCount", "vatRate": "$.vatRate" },
+      "addedBy": "starter"
+    },
+    "get": {
+      "method": "GET", "path": "/api/cart", "auth": true,
+      "description": "The logged-in user's cart",
+      "status": 200,
+      "fields": { "items": "$.items", "itemCount": "$.itemCount", "vatRate": "$.vatRate", "total": "$.total", "itemQuantity": "$.items[?(@.sku=='TR2')].quantity", "lineTotal": "$.items[?(@.sku=='TR2')].lineTotal", "itemsLength": "$.items.length", "subtotal": "$.subtotal", "vat": "$.vat", "currency": "$.currency" },
+      "addedBy": "starter"
+    },
+    "getWithoutToken": {
+      "method": "GET", "path": "/api/cart", "auth": false,
+      "description": "Without a token the cart is refused",
+      "status": 401,
+      "fields": { "error": "$.error" },
+      "addedBy": "starter"
+    },
+    "empty": {
+      "method": "DELETE", "path": "/api/cart", "auth": true,
+      "description": "Empties the cart; no body",
+      "status": 204,
+      "fields": {},
+      "addedBy": "starter"
+    },
+    "getEmpty": {
+      "method": "GET", "path": "/api/cart", "auth": true,
+      "description": "Cart with no items (new login, or after empty): items [], itemCount/subtotal/vat/total 0",
+      "status": 200,
+      "fields": { "items": "$.items", "itemsLength": "$.items.length", "itemCount": "$.itemCount", "subtotal": "$.subtotal", "vatRate": "$.vatRate", "vat": "$.vat", "total": "$.total", "currency": "$.currency" },
+      "addedBy": "STORY-006"
+    },
+    "addItemWithoutToken": {
+      "method": "POST", "path": "/api/cart/items", "auth": false,
+      "description": "Adding without a token is refused; body is only { error }",
+      "example": { "body": { "sku": "TR2", "quantity": 1 } },
+      "status": 401,
+      "fields": { "error": "$.error" },
+      "addedBy": "STORY-006"
+    },
+    "addItemUnknownSku": {
+      "method": "POST", "path": "/api/cart/items", "auth": true,
+      "description": "Unknown sku is refused; body is only { error }, cart unchanged",
+      "example": { "body": { "sku": "XX9", "quantity": 1 } },
+      "status": 404,
+      "fields": { "error": "$.error" },
+      "addedBy": "STORY-006"
+    },
+    "addItemZeroQuantity": {
+      "method": "POST", "path": "/api/cart/items", "auth": true,
+      "description": "Quantity 0 must be refused with 400 { error } (AC-3). NOT verified: the console build (switch AB1) wrongly answers 201 and adds a line with quantity 0. Error shape confirmed on the other 400 entries below.",
+      "example": { "body": { "sku": "TR2", "quantity": 0 } },
+      "status": 400,
+      "fields": { "error": "$.error" },
+      "verify": false,
+      "addedBy": "STORY-006"
+    },
+    "addItemNegativeQuantity": {
+      "method": "POST", "path": "/api/cart/items", "auth": true,
+      "description": "Quantity below 1 is refused; body is only { error }, cart unchanged",
+      "example": { "body": { "sku": "CW1", "quantity": -1 } },
+      "status": 400,
+      "fields": { "error": "$.error" },
+      "addedBy": "STORY-006"
+    },
+    "addItemQuantityTooHigh": {
+      "method": "POST", "path": "/api/cart/items", "auth": true,
+      "description": "Quantity above 99 in one request is refused",
+      "example": { "body": { "sku": "CW1", "quantity": 100 } },
+      "status": 400,
+      "fields": { "error": "$.error" },
+      "addedBy": "STORY-006"
+    },
+    "addItemDecimalQuantity": {
+      "method": "POST", "path": "/api/cart/items", "auth": true,
+      "description": "A quantity that is not a whole number is refused",
+      "example": { "body": { "sku": "CW1", "quantity": 1.5 } },
+      "status": 400,
+      "fields": { "error": "$.error" },
+      "addedBy": "STORY-006"
+    },
+    "addItemQuantityAsText": {
+      "method": "POST", "path": "/api/cart/items", "auth": true,
+      "description": "A quantity sent as text (\"2\") is refused",
+      "example": { "body": { "sku": "CW1", "quantity": "2" } },
+      "status": 400,
+      "fields": { "error": "$.error" },
+      "addedBy": "STORY-006"
+    },
+    "addItemMissingQuantity": {
+      "method": "POST", "path": "/api/cart/items", "auth": true,
+      "description": "No quantity in the body is refused",
+      "example": { "body": { "sku": "TR2" } },
+      "status": 400,
+      "fields": { "error": "$.error" },
+      "addedBy": "STORY-006"
+    },
+    "addItemNullQuantity": {
+      "method": "POST", "path": "/api/cart/items", "auth": true,
+      "description": "quantity: null is refused",
+      "example": { "body": { "sku": "TR2", "quantity": null } },
+      "status": 400,
+      "fields": { "error": "$.error" },
+      "addedBy": "STORY-006"
+    },
+    "addItemOneTR2": {
+      "method": "POST", "path": "/api/cart/items", "auth": true,
+      "description": "Adds the lowest quantity (1) of TR2 to the (now empty) cart",
+      "example": { "body": { "sku": "TR2", "quantity": 1 } },
+      "status": 201,
+      "fields": { "trQuantity": "$.items[?(@.sku=='TR2')].quantity", "trLineTotal": "$.items[?(@.sku=='TR2')].lineTotal", "subtotal": "$.subtotal", "vat": "$.vat", "total": "$.total" },
+      "addedBy": "STORY-006"
+    },
+    "addItemSecondSku": {
+      "method": "POST", "path": "/api/cart/items", "auth": true,
+      "description": "Adds a second product (3 × CW1); the reply has one line per sku",
+      "example": { "body": { "sku": "CW1", "quantity": 3 } },
+      "status": 201,
+      "fields": { "itemsLength": "$.items.length", "cwName": "$.items[?(@.sku=='CW1')].name", "cwPrice": "$.items[?(@.sku=='CW1')].price", "cwQuantity": "$.items[?(@.sku=='CW1')].quantity", "cwLineTotal": "$.items[?(@.sku=='CW1')].lineTotal", "trQuantity": "$.items[?(@.sku=='TR2')].quantity", "itemCount": "$.itemCount", "subtotal": "$.subtotal", "vat": "$.vat", "total": "$.total" },
+      "addedBy": "STORY-006"
+    },
+    "addItemMaxQuantity": {
+      "method": "POST", "path": "/api/cart/items", "auth": true,
+      "description": "Adds the highest quantity (99) of DP4 in one request",
+      "example": { "body": { "sku": "DP4", "quantity": 99 } },
+      "status": 201,
+      "fields": { "dpQuantity": "$.items[?(@.sku=='DP4')].quantity", "dpLineTotal": "$.items[?(@.sku=='DP4')].lineTotal", "itemCount": "$.itemCount", "subtotal": "$.subtotal", "vat": "$.vat", "total": "$.total" },
+      "addedBy": "STORY-006"
+    }
+  }
+}

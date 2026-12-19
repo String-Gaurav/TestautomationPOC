@@ -1,0 +1,53 @@
+{
+  "page": "HomePage",
+  "url": "/",
+  "setup": null,
+  "elements": {
+    "searchInput": {
+      "primary": "getByRole('textbox', { name: 'Search', exact: true })",
+      "fallback": "getByTestId('search-query')",
+      "description": "Search text field in the left filter panel. Use fill() (it replaces the old term, so it also works for the second search)",
+      "addedBy": "STORY-005"
+    },
+    "searchButton": {
+      "primary": "getByRole('button', { name: 'Search', exact: true })",
+      "fallback": "getByTestId('search-submit')",
+      "description": "Search submit button. Search is client-side: the URL stays '/', so wait for SearchResultsPage.searchCaption to show the new term",
+      "addedBy": "STORY-005"
+    },
+    "searchResetButton": {
+      "primary": "getByRole('button', { name: 'X', exact: true })",
+      "fallback": "getByTestId('search-reset')",
+      "description": "'X' button that clears the search field and results",
+      "addedBy": "STORY-005"
+    },
+    "productCard": {
+      "primary": "getByRole('link').filter({ has: page.getByTestId('product-name') })",
+      "fallback": "getByRole('link').filter({ has: page.getByTestId('product-price') })",
+      "many": true,
+      "description": "Repeated product card (an <a href='/product/<id>'>) in the product grid; 9 per page on the unfiltered home page. Pick one with .filter({ hasText: name }) or .nth(i); click it to open the product page",
+      "addedBy": "STORY-005"
+    },
+    "productCardName": {
+      "primary": "getByRole('link').filter({ has: page.getByTestId('product-price') }).getByRole('heading')",
+      "fallback": "getByTestId('product-name')",
+      "many": true,
+      "description": "Product name heading (h5) inside each card. Chain from a single card: card.getByTestId('product-name')",
+      "addedBy": "STORY-005"
+    },
+    "productCardPrice": {
+      "primary": "getByTestId('product-price')",
+      "fallback": "getByRole('link').filter({ has: page.getByTestId('product-name') }).getByText(/^\\$\\d+\\.\\d{2}$/)",
+      "many": true,
+      "description": "Price inside each card, text like '$12.58' (with $). Chain from a single card: card.getByTestId('product-price')",
+      "addedBy": "STORY-005"
+    },
+    "productCardOutOfStock": {
+      "primary": "getByTestId('out-of-stock')",
+      "fallback": "getByText('Out of stock', { exact: true })",
+      "appearsAfter": "a listed product is out of stock (only on some cards; stock changes on the live site)",
+      "description": "'Out of stock' label inside a card. To pick the first in-stock card: productCard.filter({ hasNot: page.getByTestId('out-of-stock') }).first()",
+      "addedBy": "STORY-005"
+    }
+  }
+}

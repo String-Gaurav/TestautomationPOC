@@ -1,0 +1,107 @@
+{
+  "page": "CartPage",
+  "url": "/cart",
+  "setup": "tools/setups/cart-rj-dp2.mjs",
+  "elements": {
+    "pageHeading": {
+      "primary": "getByRole('heading', { name: 'Your cart', exact: true })",
+      "fallback": "getByText('Your cart', { exact: true })",
+      "description": "Cart page h1",
+      "addedBy": "STORY-004"
+    },
+    "cartTable": {
+      "primary": "getByRole('table')",
+      "fallback": "getByRole('main').locator('table')",
+      "description": "Cart lines table (columns Product, Qty, Total)",
+      "addedBy": "STORY-004"
+    },
+    "cartRow": {
+      "primary": "getByRole('row').filter({ has: page.getByRole('cell') })",
+      "fallback": "getByRole('table').getByRole('rowgroup').nth(1).getByRole('row')",
+      "many": true,
+      "description": "Cart line rows only (header row excluded). Count with toHaveCount(n). Pick one with .filter({ hasText: '<product name>' }); cells: getByRole('cell').nth(0)=name, nth(1)=qty, nth(2)=line total",
+      "addedBy": "STORY-004"
+    },
+    "rainJacketRow": {
+      "primary": "getByRole('row').filter({ has: page.getByRole('cell', { name: 'Rain Jacket', exact: true }) })",
+      "fallback": "getByRole('row').filter({ hasText: 'Rain Jacket' })",
+      "description": "Cart row for Rain Jacket (cartRow filtered by name). Qty = .getByRole('cell').nth(1), line total = .getByRole('cell').nth(2)",
+      "addedBy": "STORY-004"
+    },
+    "dayPackRow": {
+      "primary": "getByRole('row').filter({ has: page.getByRole('cell', { name: 'Day Pack', exact: true }) })",
+      "fallback": "getByRole('row').filter({ hasText: 'Day Pack' })",
+      "description": "Cart row for Day Pack (cartRow filtered by name). Qty = .getByRole('cell').nth(1), line total = .getByRole('cell').nth(2)",
+      "addedBy": "STORY-004"
+    },
+    "orderSummary": {
+      "primary": "getByRole('complementary').filter({ has: page.getByRole('heading', { name: 'Order summary', exact: true }) })",
+      "fallback": "getByRole('complementary')",
+      "description": "Order summary panel (aside). Contains Subtotal, VAT 19% and Total lines and the Proceed to checkout link",
+      "addedBy": "STORY-004"
+    },
+    "orderSummaryHeading": {
+      "primary": "getByRole('heading', { name: 'Order summary', exact: true })",
+      "fallback": "getByText('Order summary', { exact: true })",
+      "description": "Order summary h2",
+      "addedBy": "STORY-004"
+    },
+    "subtotalAmount": {
+      "primary": "getByTestId('summary-subtotal')",
+      "fallback": "getByRole('complementary').getByRole('paragraph').filter({ hasText: 'Subtotal' }).locator('span')",
+      "description": "Subtotal amount only, e.g. '€140.00' (line reads 'Subtotal: €140.00')",
+      "addedBy": "STORY-004"
+    },
+    "vatLine": {
+      "primary": "getByRole('complementary').getByRole('paragraph').filter({ hasText: 'VAT 19%' })",
+      "fallback": "getByText(/^VAT 19%:/)",
+      "description": "Whole VAT line incl. label, e.g. 'VAT 19%: €26.60' — use to check the label says 19%",
+      "addedBy": "STORY-004"
+    },
+    "vatAmount": {
+      "primary": "getByTestId('summary-vat')",
+      "fallback": "getByRole('complementary').getByRole('paragraph').filter({ hasText: 'VAT' }).locator('span')",
+      "description": "VAT amount only, e.g. '€26.60'",
+      "addedBy": "STORY-004"
+    },
+    "totalAmount": {
+      "primary": "getByLabel('Order total', { exact: true })",
+      "fallback": "getByTestId('summary-total')",
+      "description": "Order total amount (strong, aria-label 'Order total'), e.g. '€166.60'",
+      "addedBy": "STORY-004"
+    },
+    "proceedToCheckoutLink": {
+      "primary": "getByRole('link', { name: 'Proceed to checkout', exact: true })",
+      "fallback": "getByTestId('checkout')",
+      "description": "Proceed to checkout link (href /checkout), inside the order summary",
+      "addedBy": "STORY-004"
+    },
+    "emptyCartButton": {
+      "primary": "getByRole('button', { name: 'Empty cart', exact: true })",
+      "fallback": "getByTestId('empty-cart')",
+      "description": "Empty cart button; opens the 'Empty cart?' confirm dialog. Only visible when the cart has items",
+      "addedBy": "STORY-004"
+    },
+    "emptyCartDialog": {
+      "primary": "getByRole('dialog', { name: 'Empty cart?', exact: true })",
+      "fallback": "getByText('Remove all items from your cart? Yes, empty cart Keep items', { exact: true })",
+      "appearsAfter": "clicking emptyCartButton",
+      "description": "'Empty cart?' confirm dialog (text 'Remove all items from your cart?'). Present in DOM but hidden until opened. Role primary confirmed live in attempt 2 (opened, then confirmed with confirmEmptyCartButton by role)",
+      "addedBy": "STORY-004"
+    },
+    "confirmEmptyCartButton": {
+      "primary": "getByRole('button', { name: 'Yes, empty cart', exact: true })",
+      "fallback": "getByText('Yes, empty cart', { exact: true })",
+      "appearsAfter": "clicking emptyCartButton",
+      "description": "'Yes, empty cart' button in the confirm dialog",
+      "addedBy": "STORY-004"
+    },
+    "keepItemsButton": {
+      "primary": "getByRole('button', { name: 'Keep items', exact: true })",
+      "fallback": "getByText('Keep items', { exact: true })",
+      "appearsAfter": "clicking emptyCartButton",
+      "description": "'Keep items' (cancel) button in the confirm dialog",
+      "addedBy": "STORY-004"
+    }
+  }
+}

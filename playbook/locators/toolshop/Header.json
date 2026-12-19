@@ -1,0 +1,31 @@
+{
+  "page": "Header",
+  "url": "/product/01M9B2Q0M58SAJ7SZN79A8E7KH",
+  "setup": "tools/setups/toolshop/product-hammer-in-cart.mjs",
+  "elements": {
+    "homeLink": {
+      "primary": "getByRole('link', { name: 'Home', exact: true })",
+      "fallback": "getByTestId('nav-home')",
+      "description": "Header nav link to the home page (/), where the Search box is",
+      "addedBy": "STORY-005"
+    },
+    "signInLink": {
+      "primary": "getByRole('link', { name: 'Sign in', exact: true })",
+      "fallback": "getByTestId('nav-sign-in')",
+      "description": "Header 'Sign in' link (/auth/login). Visible while the user is a guest; never click it (polite-visitor rule). On /checkout getByText('Sign in') matches 3, so use these locators",
+      "addedBy": "STORY-005"
+    },
+    "cartLink": {
+      "primary": "getByRole('link', { name: 'cart', exact: true })",
+      "fallback": "getByTestId('nav-cart')",
+      "description": "Header cart icon link to /checkout. ONLY rendered once the cart has at least 1 item: on a fresh (empty) cart it matches 0 elements, so assert toHaveCount(0) / toBeHidden for 'empty cart'",
+      "addedBy": "STORY-005"
+    },
+    "cartCount": {
+      "primary": "getByTestId('cart-quantity')",
+      "fallback": "getByTestId('nav-cart').getByText(/^\\d+$/)",
+      "description": "Number badge inside the header cart link, e.g. '1' or '2'. Not shown at all while the cart is empty. Updates after the add-to-cart request finishes: use expect(...).toHaveText('1') (auto-wait), not a one-off read",
+      "addedBy": "STORY-005"
+    }
+  }
+}

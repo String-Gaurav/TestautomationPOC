@@ -26,8 +26,8 @@
       "agent": "locator-scout",
       "after": ["cases"],
       "approval": true,
-      "outputs": ["locator-report.md", "playbook/locators/"],
-      "task": "Visit every page the test cases touch and save the locators they need in playbook/locators/. Run verify-locators before you finish."
+      "outputs": ["locator-report.md", "{{locatorsDir}}"],
+      "task": "Visit every page the test cases touch and save the locators they need in {{locatorsDir}}. Run verify-locators before you finish."
     },
     {
       "id": "scripts",
@@ -35,7 +35,7 @@
       "agent": "script-writer",
       "after": ["locators"],
       "approval": true,
-      "outputs": ["scripts-report.md", "playbook/pages/", "playbook/tests/{{storyId}}/"],
+      "outputs": ["scripts-report.md", "{{pagesDir}}", "playbook/tests/{{storyId}}/"],
       "task": "Write page objects and specs for {{storyId}}: one test per test case, specs in playbook/tests/{{storyId}}/."
     },
     {

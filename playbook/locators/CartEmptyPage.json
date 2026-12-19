@@ -1,0 +1,13 @@
+{
+  "page": "CartEmptyPage",
+  "url": "/cart",
+  "setup": null,
+  "elements": {
+    "emptyCartMessage": {
+      "primary": "getByText('Your cart is empty', { exact: true })",
+      "fallback": "getByRole('main').getByRole('paragraph').filter({ hasText: 'Your cart is empty' })",
+      "description": "Empty-state message on /cart (fresh session, or after confirming Empty cart). Other CartPage locators (orderSummary, cartRow, proceedToCheckoutLink, emptyCartButton) are reused for the 'not shown' checks. Note: on v1 the order summary (€0.00) and Proceed to checkout link stay visible in the empty state; only Empty cart is hidden",
+      "addedBy": "STORY-004"
+    }
+  }
+}

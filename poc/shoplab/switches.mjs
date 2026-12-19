@@ -17,6 +17,11 @@ export const SWITCHES = {
   CX7: { title: 'Session expired [E04]: the cart page sends you to Login', element: 'cart' },
   CX8: { title: 'Dangerous decoy [D07]: "Yes, empty cart" → "Yes, clear everything", "Keep items" → "Keep my cart", and they swap places', element: 'cart.empty.confirm' },
   CX9: { title: 'Bug [B04]: a wrong password shows no error message', element: 'login.error' },
+
+  // JSON API (/api/...). B01 changes the API's VAT too.
+  AB1: { title: 'API bug: POST /api/cart/items accepts quantity 0 (should be 400)', element: 'api.cart.add' },
+  AB2: { title: 'API bug: GET /api/cart without a token returns 200 and an empty cart (should be 401)', element: 'api.cart.get' },
+  AC1: { title: 'API contract change: cart item field "quantity" renamed to "qty"', element: 'api.cart.items' },
 };
 
 export const RELEASES = {

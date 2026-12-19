@@ -1,0 +1,19 @@
+{
+  "page": "CheckoutPage",
+  "url": "/checkout",
+  "setup": "tools/setups/cart-rj-dp2.mjs",
+  "elements": {
+    "pageHeading": {
+      "primary": "getByRole('heading', { name: 'Checkout', exact: true })",
+      "fallback": "getByRole('main').getByText('Checkout', { exact: true })",
+      "description": "Checkout page h1",
+      "addedBy": "STORY-004"
+    },
+    "stepIndicator": {
+      "primary": "getByText('Step 1 of 4: Address', { exact: true })",
+      "fallback": "getByRole('main').getByRole('paragraph').filter({ hasText: /^Step \\d of 4/ })",
+      "description": "Checkout step text; on arrival it reads 'Step 1 of 4: Address'",
+      "addedBy": "STORY-004"
+    }
+  }
+}

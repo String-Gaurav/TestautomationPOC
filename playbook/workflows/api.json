@@ -1,0 +1,75 @@
+{
+  "name": "API playbook",
+  "description": "User story → plan → API test cases → endpoints → API scripts → review → pipeline → triage and defects. No browser. Your own checks (UC-n) are kept word for word, and automatic checks prove it.",
+  "kind": "api",
+  "steps": [
+    {
+      "id": "plan",
+      "title": "Analyse story and plan",
+      "agent": "qa-lead",
+      "after": [],
+      "approval": true,
+      "outputs": ["plan.md"],
+      "task": "Read the user story and write plan.md as your instructions describe. This is an API run: list the endpoints instead of pages, and copy every check the story asks for (a \"Validate:\" list, or any \"check that …\" line) into a \"User checks\" section as UC-1, UC-2, … word for word."
+    },
+    {
+      "id": "cases",
+      "title": "Write API test cases",
+      "agent": "test-case-writer",
+      "after": ["plan"],
+      "approval": true,
+      "outputs": ["test-cases.json", "test-cases.md"],
+      "gate": "node playbook/tools/check-user-checks.mjs --story={{storyId}} --stage=cases",
+      "task": "Write API test cases (the format with \"calls\" in your instructions) for every acceptance criterion in plan.md. Every UC-n in plan.md becomes a check with \"source\": \"user\" and \"ref\": \"UC-n\", exactly as written."
+    },
+    {
+      "id": "endpoints",
+      "title": "Scan API endpoints",
+      "agent": "api-scout",
+      "after": ["cases"],
+      "approval": true,
+      "outputs": ["endpoint-report.md", "{{endpointsDir}}"],
+      "gate": "node playbook/tools/verify-endpoints.mjs",
+      "task": "Call every endpoint the test cases use, confirm every JSONPath in them against the real replies, and save the endpoints in {{endpointsDir}}. Run verify-endpoints before you finish."
+    },
+    {
+      "id": "scripts",
+      "title": "Write API scripts",
+      "agent": "api-script-writer",
+      "after": ["endpoints"],
+      "approval": true,
+      "outputs": ["scripts-report.md", "{{clientsDir}}", "playbook/tests/{{storyId}}/"],
+      "gate": "node playbook/tools/check-user-checks.mjs --story={{storyId}} --stage=scripts",
+      "task": "Write API clients and specs for {{storyId}}: one test per test case, specs in playbook/tests/{{storyId}}/."
+    },
+    {
+      "id": "review",
+      "title": "Review the code",
+      "agent": "code-reviewer",
+      "after": ["scripts"],
+      "approval": true,
+      "outputs": ["review.md"],
+      "loopBack": { "to": "scripts", "file": "review.md", "when": "VERDICT: CHANGES_NEEDED", "max": 2 },
+      "task": "Review the {{storyId}} API code against your checklist (including the API checklist) and run it once."
+    },
+    {
+      "id": "pipeline",
+      "title": "Run in the pipeline",
+      "agent": "pipeline-runner",
+      "after": ["review"],
+      "approval": true,
+      "outputs": ["results/summary.md", "results/github/summary.md", "results/", ".github/workflows/playbook.yml"],
+      "task": "Make sure the CI files exist, then run the {{storyId}} tests the way CI does and collect the results. These are API tests: there are no screenshots, the request and reply of each call are attached to each test instead.\nThen run the same tests on GitHub Actions with this exact command (use a 20-minute timeout):\nnode playbook/tools/github-run.mjs --story={{storyId}} --release={{release}} --switches={{switches}} --out={{runDir}}/results/github\nIn results/summary.md, compare your Mac's results with GitHub's and give the GitHub run link."
+    },
+    {
+      "id": "triage",
+      "title": "Triage and draft defects",
+      "agent": "defect-triager",
+      "after": ["pipeline"],
+      "approval": true,
+      "outputs": ["triage.md", "defects-draft.json"],
+      "onApprove": "publish-defects",
+      "task": "Triage every failed test and draft defects for real product bugs only. These are API tests: use the API classes in your instructions (an API contract change is not a product bug by itself)."
+    }
+  ]
+}

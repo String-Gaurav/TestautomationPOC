@@ -1,0 +1,52 @@
+{
+  "page": "SearchResultsPage",
+  "url": "/",
+  "setup": "tools/setups/toolshop/search-hammer.mjs",
+  "elements": {
+    "searchCaption": {
+      "primary": "getByRole('heading', { name: /^Searched for:/ })",
+      "fallback": "getByTestId('search-caption')",
+      "description": "h3 'Searched for: <term>' shown after a search (same page '/', no URL change). Assert toHaveText('Searched for: hammer') to wait for the new results",
+      "addedBy": "STORY-005"
+    },
+    "searchTerm": {
+      "primary": "getByTestId('search-term')",
+      "fallback": "getByTestId('search-caption').getByText('hammer', { exact: true })",
+      "description": "Just the searched term inside the caption (e.g. 'hammer'). Fallback is tied to the term 'hammer'; prefer the primary",
+      "addedBy": "STORY-005"
+    },
+    "searchResultCount": {
+      "primary": "getByText(/products? found for/)",
+      "fallback": "getByTestId('search-result-count')",
+      "description": "Paragraph like \"6 products found for 'hammer'\"",
+      "addedBy": "STORY-005"
+    },
+    "searchResults": {
+      "primary": "getByTestId('search_completed')",
+      "fallback": "locator('[data-test=\"search_completed\"]')",
+      "description": "Container that holds the result cards (or the no-results message). Appears only when a search has finished. Scope cards to it: searchResults.getByRole('link').filter({ has: page.getByTestId('product-name') })",
+      "addedBy": "STORY-005"
+    },
+    "resultCard": {
+      "primary": "getByTestId('search_completed').getByRole('link').filter({ has: page.getByTestId('product-name') })",
+      "fallback": "getByTestId('search_completed').getByRole('link').filter({ has: page.getByTestId('product-price') })",
+      "many": true,
+      "description": "Repeated result card (<a href='/product/<id>'>). First in-stock: .filter({ hasNot: page.getByTestId('out-of-stock') }).first(). Filter by name with .filter({ hasText: name })",
+      "addedBy": "STORY-005"
+    },
+    "resultCardName": {
+      "primary": "getByTestId('search_completed').getByRole('heading')",
+      "fallback": "getByTestId('search_completed').getByTestId('product-name')",
+      "many": true,
+      "description": "Name heading (h5) of each result card; use allInnerTexts() to check every name contains the term. From one card: card.getByTestId('product-name')",
+      "addedBy": "STORY-005"
+    },
+    "resultCardPrice": {
+      "primary": "getByTestId('search_completed').getByTestId('product-price')",
+      "fallback": "getByTestId('search_completed').getByText(/^\\$\\d+\\.\\d{2}$/)",
+      "many": true,
+      "description": "Price of each result card, text like '$12.58'. From one card: card.getByTestId('product-price')",
+      "addedBy": "STORY-005"
+    }
+  }
+}

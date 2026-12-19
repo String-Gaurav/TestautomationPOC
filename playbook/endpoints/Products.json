@@ -1,0 +1,21 @@
+{
+  "area": "Products",
+  "setup": null,
+  "endpoints": {
+    "list": {
+      "method": "GET", "path": "/api/products", "auth": false,
+      "description": "All products; ?search=text filters by name",
+      "example": { "query": { "search": "trail" } },
+      "status": 200,
+      "fields": { "items": "$.data", "count": "$.total", "names": "$.data[*].name", "prices": "$.data[*].price" },
+      "addedBy": "starter"
+    },
+    "get": {
+      "method": "GET", "path": "/api/products/TR2", "auth": false,
+      "description": "One product by sku",
+      "status": 200,
+      "fields": { "sku": "$.sku", "name": "$.name", "price": "$.price" },
+      "addedBy": "starter"
+    }
+  }
+}
